@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; Documentation — Clearbrook Ops</title>
+  <meta name="description" content="Technical support, setup guides, and troubleshooting for Clearbrook Ops Atlassian Forge apps, Apify Store tools, and agency services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --bg-2: #eae6dc;
+      --surface: #ffffff;
+      --surface-2: #faf9f5;
+      --line: rgba(19, 19, 17, 0.09);
+      --line-hi: rgba(19, 19, 17, 0.2);
+      --ink: #131311;
+      --ink-2: #55524a;
+      --ink-3: #868277;
+      --green: #166534;
+      --green-soft: rgba(22, 101, 52, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    main, section, header, footer, article, div { min-width: 0; }
+
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+    .wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 clamp(18px, 3vw, 32px); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(244, 241, 234, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--surface);
+      display: grid;
+      place-items: center;
+      font-size: 0.62rem;
+      font-weight: 600;
+    }
+
+    .brand-txt { font-size: 0.88rem; font-weight: 600; letter-spacing: -0.02em; }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.81rem; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+    .hero {
+      padding: clamp(44px, 6.5vh, 72px) 0 38px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+      font-weight: 500;
+      letter-spacing: -0.038em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      font-size: 0.95rem;
+      color: var(--ink-2);
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 17px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid transparent;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-dark { background: var(--ink); color: var(--surface); }
+    .btn-dark:hover { background: #2b2b25; }
+    .btn-line { background: var(--surface); color: var(--ink); border-color: var(--line-hi); }
+    .btn-line:hover { border-color: var(--ink); }
+
+    .band-white {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: clamp(40px, 6vh, 64px) 0;
+    }
+
+    .band-stone {
+      padding: clamp(40px, 6vh, 64px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-3);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 760px) { .steps-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .card-white {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .step-n {
+      font-size: 0.68rem;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card h3, .card-white h3 {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card p, .card-white p {
+      font-size: 0.85rem;
+      color: var(--ink-2);
+    }
+
+    .faq-list { border-top: 1px solid var(--line); }
+
+    details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-family: "JetBrains Mono", monospace; color: var(--ink-3); }
+    details[open] summary::after { content: "−"; color: var(--green); }
+    details p { margin-top: 9px; font-size: 0.86rem; color: var(--ink-2); }
+
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 720px) { .prod-grid { grid-template-columns: 1fr; } }
+
+    .link-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.8rem;
+    }
+
+    .link-row a { color: var(--green); text-decoration: none; font-weight: 500; }
+    .link-row a:hover { text-decoration: underline; }
+
+    footer {
+      padding: 28px 0 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--ink-3);
+    }
+
+    footer a { color: var(--ink-2); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./">
+        <span class="mark">CB</span>
+        <span class="brand-txt">Clearbrook Ops</span>
+      </a>
+      <nav class="nav-links" aria-label="Secondary">
+        <a href="./">Home</a>
+        <a class="active" href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker mono">Technical Support &amp; Docs</div>
+        <h1>How can we help?</h1>
+        <p class="lead">
+          Direct founder-led support for Clearbrook Ops Confluence Cloud apps, Apify Store tools, and agency deliverables. Support hours: Mon–Fri (response within 1–2 business days).
+        </p>
+        <div class="actions">
+          <a class="btn btn-dark" href="mailto:harsh@clearbrookops.com?subject=Clearbrook%20Ops%20Support%20Request">Email harsh@clearbrookops.com</a>
+          <button class="btn btn-line mono" id="copyBtn" onclick="copySupport()">Copy Email</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-white" id="confluence">
+      <div class="wrap">
+        <div class="sec-tag mono">Atlassian Confluence Cloud</div>
+        <h2>Dead Link &amp; Stale Page Scanner — Quick Start</h2>
+
+        <div class="steps-grid">
+          <div class="card">
+            <div class="step-n mono">STEP 01</div>
+            <h3>Open Any Space</h3>
+            <p>After installing from Atlassian Marketplace, open any Confluence space and click <strong>Apps → Dead Link Scanner</strong> in the left sidebar.</p>
+          </div>
+          <div class="card">
+            <div class="step-n mono">STEP 02</div>
+            <h3>Pick Stale Age &amp; Scan</h3>
+            <p>Choose your stale-page rule (<strong>90, 180, or 365 days</strong>) and click <strong>Scan Space Now</strong>. Large spaces run smoothly in async 8-page batches.</p>
+          </div>
+          <div class="card">
+            <div class="step-n mono">STEP 03</div>
+            <h3>Review or Export CSV</h3>
+            <p>Fix broken external links directly from the report, or click <strong>Export CSV</strong> to share findings with page owners. Click <strong>Reset</strong> anytime to clear stored results.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Why does a link behind a login wall (HTTP 401/403) not show up as broken?</summary>
+            <p>Many private SaaS dashboards and bot-protected websites return 401 or 403 to automated HEAD/GET checks even though they work fine for signed-in humans. To eliminate false alarms, the scanner only flags definitive failures: 400, 404, 410, 5xx server errors, DNS errors, and timeouts (&gt;4.2s).</p>
+          </details>
+          <details>
+            <summary>Will scanning a large Confluence space time out?</summary>
+            <p>No. Scans are queued asynchronously via Atlassian Forge Events in small cursor-paginated batches (8 pages per batch, bounded concurrency) so even large spaces finish cleanly without hitting Forge's 25-second invocation limit.</p>
+          </details>
+          <details>
+            <summary>Where are my scan results stored?</summary>
+            <p>All findings stay exclusively inside your Atlassian Cloud Forge storage (<code>@forge/kvs</code>). See our <a href="./privacy.html" style="color:var(--green);font-weight:500;">Privacy Policy</a> for full details.</p>
+          </details>
+          <details>
+            <summary>How do I report a bug or request a feature?</summary>
+            <p>Email <a href="mailto:harsh@clearbrookops.com?subject=Confluence%20Dead%20Link%20Scanner%20Support" style="color:var(--green);font-weight:500;">harsh@clearbrookops.com</a> with your Confluence space size, any error banner text shown in the app, and what you expected to happen.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-stone" id="apify">
+      <div class="wrap">
+        <div class="sec-tag mono">Apify Store &amp; Agency Packs</div>
+        <h2>Other Clearbrook Ops Products</h2>
+        <div class="prod-grid">
+          <div class="card-white">
+            <h3>Greenhouse, Lever &amp; Ashby Jobs Scraper + Tech-Stack Diff</h3>
+            <p>Pulls live roles from public career boards, tags 30+ software tools, and detects new or reposted openings.</p>
+            <div class="link-row mono">
+              <a href="https://apify.com/clearbrookops/greenhouse-lever-ashby-jobs-scraper-tech-stack-diff" target="_blank" rel="noopener">Apify Store ↗</a>
+              <a href="https://github.com/clearbrookops/multi-ats-hiring-diff/issues" target="_blank" rel="noopener">GitHub Issues ↗</a>
+            </div>
+          </div>
+          <div class="card-white">
+            <h3>SaaS Pricing &amp; Plan Change Monitor</h3>
+            <p>Monitors competitor SaaS pricing pages, extracts normalized plan tiers and prices, and alerts on exact diffs.</p>
+            <div class="link-row mono">
+              <a href="https://apify.com/clearbrookops/saas-pricing-plan-change-monitor" target="_blank" rel="noopener">Apify Store ↗</a>
+              <a href="https://github.com/clearbrookops/saas-pricing-plan-change-monitor/issues" target="_blank" rel="noopener">GitHub Issues ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <footer>
+        <span>© 2026 Clearbrook Ops</span>
+        <span>
+          <a href="./">Home</a>
+          &nbsp;·&nbsp;
+          <a href="./privacy.html">Privacy</a>
+          &nbsp;·&nbsp;
+          <a href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a>
+        </span>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    function copySupport() {
+      const btn = document.getElementById("copyBtn");
+      navigator.clipboard.writeText("harsh@clearbrookops.com").then(() => {
+        btn.textContent = "Copied ✓";
+        setTimeout(() => { btn.textContent = "Copy Email"; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
