@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clearbrook Ops — White-Label AI Search (GEO) &amp; Automation Studio</title>
+  <meta name="description" content="Quiet backend fulfillment studio for boutique marketing agencies and B2B GTM teams. Source-verified AI-Search Visibility (GEO) packs, JSON-LD schema, and public ATS data tools." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Clearbrook Ops",
+    "url": "https://clearbrookops.com",
+    "email": "harsh@clearbrookops.com",
+    "description": "White-label AI-Search Visibility (GEO) fulfillment and public B2B data automation studio.",
+    "sameAs": [
+      "https://github.com/clearbrookops",
+      "https://apify.com/clearbrookops/multi-ats-hiring-diff"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f0e8;
+      --surface: #ffffff;
+      --border: rgba(20, 20, 17, 0.08);
+      --border-hi: rgba(20, 20, 17, 0.18);
+      --ink: #141411;
+      --ink-2: #5e5b52;
+      --ink-3: #8c887d;
+      --green: #166534;
+      --green-soft: rgba(22, 101, 52, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 56px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: var(--surface);
+      display: grid;
+      place-items: center;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.82rem;
+    }
+
+    .nav-links a {
+      color: var(--ink-2);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero {
+      max-width: 680px;
+      margin-bottom: 56px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 2.85rem);
+      font-weight: 600;
+      letter-spacing: -0.038em;
+      line-height: 1.12;
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      font-size: 1.04rem;
+      color: var(--ink-2);
+      line-height: 1.65;
+      margin-bottom: 26px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .btn-primary:hover { background: #2a2a24; }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover { border-color: var(--border-hi); }
+
+    /* Section Headings */
+    .sec-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      margin-bottom: 16px;
+    }
+
+    section { margin-bottom: 52px; }
+
+    /* Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      nav { margin-bottom: 36px; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 1px 2px rgba(20, 20, 17, 0.025), 0 10px 26px -16px rgba(20, 20, 17, 0.06);
+    }
+
+    .card-num {
+      font-size: 0.72rem;
+      color: var(--green);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.86rem;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    .card-link:hover { text-decoration: underline; }
+
+    /* Standards Strip */
+    .standards {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) { .standards { grid-template-columns: 1fr; } }
+
+    .std-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .std-desc {
+      font-size: 0.82rem;
+      color: var(--ink-2);
+    }
+
+    /* Footer */
+    footer {
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--ink-3);
+    }
+
+    footer a {
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#">
+        <span class="mark">CB</span>
+        <span class="brand-name">Clearbrook Ops</span>
+      </a>
+      <div class="nav-links">
+        <a href="#agency-geo">White-Label GEO</a>
+        <a href="#tools">Data Tools</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="eyebrow mono">White-Label Fulfillment &amp; B2B Data Tools</span>
+      <h1>Quiet backend ops for agencies and GTM teams.</h1>
+      <p class="lead">
+        Clearbrook Ops builds source-verified AI-Search Visibility (GEO) packs behind the scenes for boutique marketing agencies, alongside lightweight public data scrapers and workflow automations.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:harsh@clearbrookops.com?subject=Sample%20GEO%20Pack%20Request">Request Sample Pack</a>
+        <a class="btn btn-ghost" href="https://apify.com/clearbrookops/multi-ats-hiring-diff" target="_blank" rel="noopener">View Apify Store Tool ↗</a>
+      </div>
+    </header>
+
+    <section id="agency-geo">
+      <div class="sec-label mono">01 · White-Label Agency Fulfillment</div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-num mono">DELIVERABLE 01</div>
+          <h3>AI-Search Citation Audit</h3>
+          <p>10 high-intent buyer queries audited across ChatGPT &amp; Perplexity with exact competitor gaps and live official source URLs.</p>
+        </div>
+        <div class="card">
+          <div class="card-num mono">DELIVERABLE 02</div>
+          <h3>Comparison Copy (Markdown)</h3>
+          <p>Neutral, publish-ready competitor comparison tables and answer-first FAQs structured for clean AI extraction.</p>
+        </div>
+        <div class="card">
+          <div class="card-num mono">DELIVERABLE 03</div>
+          <h3>Validated JSON-LD Schema</h3>
+          <p>Ready-to-paste Schema.org Software, Product, and FAQPage JSON-LD blocks — QA-checked offline before delivery.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="standards">
+      <div class="sec-label mono">02 · Operating Standards</div>
+      <div class="standards">
+        <div>
+          <div class="std-title">No Source URL, No Claim</div>
+          <div class="std-desc">Every pricing figure, feature limit, and competitor comparison is anchored to a live official URL.</div>
+        </div>
+        <div>
+          <div class="std-title">100% Unbranded Delivery</div>
+          <div class="std-desc">Delivered offline as clean PDF, Markdown, and JSON-LD so your agency rebrands and ships in minutes.</div>
+        </div>
+        <div>
+          <div class="std-title">Zero Production Risk</div>
+          <div class="std-desc">All files and automation workflows are tested cleanly offline before handover — no live site breakages.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="sec-label mono">03 · Public Data &amp; Automation Tools</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-num mono">APIFY STORE · LIVE</div>
+          <h3>Greenhouse, Lever &amp; Ashby Jobs Scraper</h3>
+          <p>Direct public ATS JSON monitor with 30+ tech-stack tags, ghost/no-agency filters, and stateful NEW / REPOSTED / REMOVED hiring diffs. MCP &amp; n8n ready.</p>
+          <a class="card-link mono" href="https://apify.com/clearbrookops/multi-ats-hiring-diff" target="_blank" rel="noopener">Run on Apify Store →</a>
+        </div>
+        <div class="card">
+          <div class="card-num mono">OPEN SOURCE · GITHUB</div>
+          <h3>Public Engineering &amp; Workflow Repos</h3>
+          <p>Clean, modular Python scrapers, schema validators, and offline-tested workflow blueprints published under Clearbrook Ops.</p>
+          <a class="card-link mono" href="https://github.com/clearbrookops/multi-ats-hiring-diff" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <span>© 2026 Clearbrook Ops</span>
+      <span>
+        <a href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/clearbrookops" target="_blank" rel="noopener">GitHub</a>
+        &nbsp;·&nbsp;
+        <a href="https://apify.com/clearbrookops/multi-ats-hiring-diff" target="_blank" rel="noopener">Apify</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
