@@ -276,93 +276,109 @@
       margin-top: 2px;
     }
 
-    /* Sculpted Hero Deliverable Artifact Preview (Real Document Feel) */
+    /* Sculpted Hero Handover Bundle Visual */
     .artifact-stage {
       position: relative;
-      padding: 18px;
+      padding: 16px;
       background: var(--bg-2);
       border: 1px solid var(--line);
       border-radius: 14px;
     }
 
-    .doc-sheet {
+    .bundle-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 22px 24px;
-      box-shadow: 0 2px 4px rgba(19, 19, 17, 0.03), 0 18px 36px -18px rgba(19, 19, 17, 0.12);
+      box-shadow: 0 2px 4px rgba(19, 19, 17, 0.03), 0 18px 36px -18px rgba(19, 19, 17, 0.11);
     }
 
-    .doc-top {
+    .bundle-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.63rem;
-      letter-spacing: 0.06em;
+      font-size: 0.65rem;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--ink-3);
-      padding-bottom: 10px;
-      border-bottom: 1.5px solid var(--ink);
-      margin-bottom: 14px;
-    }
-
-    .doc-h {
-      font-size: 0.96rem;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-
-    .doc-callout {
-      border-left: 2px solid var(--green);
-      background: var(--surface-2);
-      padding: 9px 11px;
-      font-size: 0.74rem;
-      color: var(--ink-2);
-      line-height: 1.48;
-      margin-bottom: 14px;
-    }
-
-    .doc-callout strong { color: var(--ink); font-weight: 600; }
-
-    .mini-tbl {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.7rem;
-      margin-bottom: 14px;
-    }
-
-    .mini-tbl th, .mini-tbl td {
-      text-align: left;
-      padding: 6px 6px 6px 0;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
     }
 
-    .mini-tbl th {
-      font-size: 0.61rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-3);
-      font-weight: 600;
-    }
+    .bundle-top strong { color: var(--green); font-weight: 500; }
 
-    .mini-tbl tr:last-child td { border-bottom: none; }
-
-    .doc-checks {
+    .file-stack {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .file-row {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .file-ext {
+      height: 28px;
+      border-radius: 6px;
+      background: var(--bg-2);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .file-ext.green { background: var(--green-soft); color: var(--green); }
+
+    .file-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .file-desc {
+      font-size: 0.71rem;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    .file-ok {
       font-size: 0.67rem;
       color: var(--green);
       font-weight: 500;
+      white-space: nowrap;
     }
 
-    .doc-checks span:last-child { color: var(--ink-3); font-weight: 400; }
+    .bundle-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+      font-size: 0.71rem;
+      color: var(--ink-2);
+    }
+
+    .bundle-foot a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .bundle-foot a:hover { text-decoration: underline; }
 
     /* White Editorial Band (Interactive Deliverable Inspector) */
     .white-band {
@@ -903,47 +919,46 @@
           </div>
         </div>
 
-        <!-- Tactile Artifact Preview -->
-        <aside class="artifact-stage" aria-label="Sample deliverable preview">
-          <div class="doc-sheet">
-            <div class="doc-top mono">
-              <span>AI Search Visibility Brief</span>
-              <span>Sample: Omnisend · 2026</span>
+        <!-- Clean White-Label Deliverable Bundle Visual -->
+        <aside class="artifact-stage" aria-label="What your agency receives">
+          <div class="bundle-card">
+            <div class="bundle-top mono">
+              <span>Per-Client Handover · Unbranded</span>
+              <strong>72h Offline QA</strong>
             </div>
-            <div class="doc-h">Omnisend vs. Klaviyo vs. Mailchimp: Citation Audit &amp; Fix Pack</div>
-            <div class="doc-callout">
-              <strong>Verified Gap:</strong> AI models default to Klaviyo while missing Omnisend's <strong>$16/mo Standard (6,000 emails · 12x)</strong> and <strong>full abandoned-cart automations + 24/7 live chat on $0 Free</strong>.
+
+            <div class="file-stack">
+              <div class="file-row">
+                <span class="file-ext mono">PDF</span>
+                <div>
+                  <div class="file-name">01 · Executive Citation Audit</div>
+                  <div class="file-desc">10 buyer prompts audited across ChatGPT &amp; Perplexity</div>
+                </div>
+                <span class="file-ok mono">✓ Cited</span>
+              </div>
+
+              <div class="file-row">
+                <span class="file-ext mono">MD</span>
+                <div>
+                  <div class="file-name">02 · Competitor Comparison Page</div>
+                  <div class="file-desc">Publish-ready Markdown tables &amp; answer-first FAQs</div>
+                </div>
+                <span class="file-ok mono">✓ Cited</span>
+              </div>
+
+              <div class="file-row">
+                <span class="file-ext green mono">LD</span>
+                <div>
+                  <div class="file-name">03 · Validated JSON-LD Schema</div>
+                  <div class="file-desc">Ready-to-paste Schema.org Product &amp; FAQPage block</div>
+                </div>
+                <span class="file-ok mono">✓ Valid</span>
+              </div>
             </div>
-            <div class="tbl-scroll">
-            <table class="mini-tbl">
-              <thead>
-                <tr><th>Tier</th><th>Omnisend</th><th>Klaviyo</th><th>Mailchimp</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Free</strong></td>
-                  <td>$0 · Full flows + chat</td>
-                  <td>$0 · 250 active</td>
-                  <td>$0 · 250/day cap</td>
-                </tr>
-                <tr>
-                  <td><strong>500 List</strong></td>
-                  <td>$16/mo (12x)</td>
-                  <td>$20/mo (10x)</td>
-                  <td>$13–$20/mo</td>
-                </tr>
-                <tr>
-                  <td><strong>Billing</strong></td>
-                  <td>Store contacts</td>
-                  <td>Active only</td>
-                  <td>Incl. unsubscribed</td>
-                </tr>
-              </tbody>
-            </table>
-            </div>
-            <div class="doc-checks mono">
-              <span>✓ 6/6 Official URLs · Valid JSON-LD</span>
-              <span>2-page white-label PDF</span>
+
+            <div class="bundle-foot mono">
+              <span>Live Tool · Greenhouse, Lever &amp; Ashby</span>
+              <a href="#software">Inspect JSON →</a>
             </div>
           </div>
         </aside>
