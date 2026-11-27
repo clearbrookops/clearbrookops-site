@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live B2B SaaS Pricing Radar — Clearbrook Ops</title>
+  <meta name="description" content="Live automated index tracking visible pricing tiers, free plans, and enterprise packaging across 27 popular B2B SaaS products. Powered by Clearbrook Ops." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #ffffff;
+      --surface-2: #faf9f5;
+      --dark: #11110f;
+      --line: rgba(19, 19, 17, 0.09);
+      --line-hi: rgba(19, 19, 17, 0.22);
+      --ink: #131311;
+      --ink-2: #55524a;
+      --ink-3: #868277;
+      --green: #166534;
+      --green-soft: rgba(22, 101, 52, 0.09);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: clip; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    main, section, header, footer, div { min-width: 0; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 clamp(18px, 3vw, 36px); }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(244, 241, 234, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .mark { width: 24px; height: 24px; border-radius: 6px; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-size: 0.62rem; font-weight: 600; }
+    .brand-txt { font-size: 0.88rem; font-weight: 600; letter-spacing: -0.02em; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.81rem; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-btn { padding: 7px 14px; border-radius: 7px; background: var(--ink); color: var(--surface) !important; font-size: 0.77rem; }
+    .hero { padding: clamp(44px, 6vh, 72px) 0 36px; border-bottom: 1px solid var(--line); }
+    .kicker { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--green); margin-bottom: 14px; }
+    h1 { font-size: clamp(2rem, 3.8vw, 2.85rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.08; margin-bottom: 14px; }
+    .lead { font-size: 0.95rem; color: var(--ink-2); max-width: 640px; margin-bottom: 24px; }
+    .kpi-row { display: flex; flex-wrap: wrap; gap: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .kpi-v { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
+    .kpi-l { font-size: 0.72rem; color: var(--ink-3); }
+    .table-band { background: var(--surface); border-bottom: 1px solid var(--line); padding: 36px 0 56px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .search-box {
+      width: min(340px, 100%);
+      padding: 9px 13px;
+      border: 1px solid var(--line-hi);
+      border-radius: 8px;
+      background: var(--surface-2);
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .f-btn {
+      border: 1px solid var(--line-hi);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .f-btn.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); background: var(--surface-2); }
+    tr:last-child td { border-bottom: none; }
+    .v-name { font-weight: 600; color: var(--ink); text-decoration: none; }
+    .v-name:hover { color: var(--green); text-decoration: underline; }
+    .v-cat { font-size: 0.72rem; color: var(--ink-3); margin-top: 2px; }
+    .p-pill {
+      display: inline-block;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 0.73rem;
+      margin: 0 4px 4px 0;
+    }
+    .tiers-col { color: var(--ink-2); font-size: 0.81rem; }
+    .flag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .flag { font-size: 0.68rem; font-weight: 500; padding: 2px 8px; border-radius: 5px; background: var(--bg); color: var(--ink-2); }
+    .flag.green { background: var(--green-soft); color: var(--green); }
+    .flag.changed { background: var(--ink); color: var(--surface); }
+    .muted { color: var(--ink-3); font-size: 0.78rem; }
+    .cta-band { background: var(--dark); color: #f4f1ea; padding: 48px 0; }
+    .cta-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .cta-flex h2 { font-size: 1.45rem; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 6px; }
+    .cta-flex p { font-size: 0.88rem; color: #a4a095; max-width: 540px; }
+    .btn-cream {
+      display: inline-flex; align-items: center; padding: 11px 18px; border-radius: 8px;
+      background: #f4f1ea; color: #11110f; text-decoration: none; font-size: 0.83rem; font-weight: 600;
+    }
+    .btn-cream:hover { background: #ffffff; }
+    footer { padding: 26px 0 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--ink-3); }
+    footer a { color: var(--ink-2); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./"><span class="mark">CB</span><span class="brand-txt">Clearbrook Ops</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./">Home</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+        <a class="nav-btn" href="https://apify.com/clearbrookops/saas-pricing-plan-change-monitor" target="_blank" rel="noopener">Track Your Competitors ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker mono">Auto-Updated Weekly · Powered by Clearbrook Ops Apify Actor</div>
+        <h1>Live B2B SaaS Pricing Radar</h1>
+        <p class="lead">
+          Verified visible pricing points, plan tiers, and free/enterprise flags pulled directly from live public <code>/pricing</code> pages—zero hand-copied spreadsheets, zero stale blog tables.
+        </p>
+        <div class="kpi-row mono">
+          <div><div class="kpi-v">27</div><div class="kpi-l">Live Verified SaaS Pages</div></div>
+          <div><div class="kpi-v">24</div><div class="kpi-l">Offer a Free Tier</div></div>
+          <div><div class="kpi-v">24</div><div class="kpi-l">List Enterprise Plans</div></div>
+          <div><div class="kpi-v">18</div><div class="kpi-l">Changed Since Last Scan</div></div>
+          <div><div class="kpi-v">2026-11-27 UTC</div><div class="kpi-l">Last Automated Scan</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-band">
+      <div class="wrap">
+        <div class="toolbar">
+          <input class="search-box" id="searchInput" type="search" placeholder="Filter vendor, category, or tier (e.g. Linear, Dev, Pro)..." oninput="applyFilter()" />
+          <div class="filter-row">
+            <button class="f-btn active" onclick="setMode('all', this)">All (27)</button>
+            <button class="f-btn" onclick="setMode('free', this)">Free Tier (24)</button>
+            <button class="f-btn" onclick="setMode('ent', this)">Enterprise (24)</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:24%">Vendor</th>
+                <th style="width:30%">Visible Prices Extracted</th>
+                <th style="width:28%">Detected Plan Tiers</th>
+                <th style="width:18%">Signals</th>
+              </tr>
+            </thead>
+            <tbody id="radarBody">
+          <tr data-search="loom async video &amp; comms starter team business enterprise custom" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://www.loom.com/pricing" target="_blank" rel="noopener">Loom ↗</a>
+              <div class="v-cat">Async Video &amp; Comms</div>
+            </td>
+            <td><span class="p-pill mono">$0</span> <span class="p-pill mono">$18</span> <span class="p-pill mono">$24</span></td>
+            <td class="tiers-col">Starter · Team · Business · Enterprise · Custom</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span></div></td>
+          </tr>
+          <tr data-search="clerk auth &amp; identity hobby pro business enterprise" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://clerk.com/pricing" target="_blank" rel="noopener">Clerk ↗</a>
+              <div class="v-cat">Auth &amp; Identity</div>
+            </td>
+            <td><span class="p-pill mono">$0/mo</span> <span class="p-pill mono">$1/mo</span> <span class="p-pill mono">$5</span> <span class="p-pill mono">$10/mo</span> <span class="p-pill mono">$20/mo</span></td>
+            <td class="tiers-col">Hobby · Pro · Business · Enterprise</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="airtable database &amp; ops organization" data-free="false" data-ent="true">
+            <td>
+              <a class="v-name" href="https://airtable.com/pricing" target="_blank" rel="noopener">Airtable ↗</a>
+              <div class="v-cat">Database &amp; Ops</div>
+            </td>
+            <td><span class="p-pill mono">$20/user</span> <span class="p-pill mono">$45/user</span></td>
+            <td class="tiers-col">Organization</td>
+            <td><div class="flag-row"><span class="flag">Enterprise</span></div></td>
+          </tr>
+          <tr data-search="figma design &amp; prototyping free starter organization enterprise" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://www.figma.com/pricing/" target="_blank" rel="noopener">Figma ↗</a>
+              <div class="v-cat">Design &amp; Prototyping</div>
+            </td>
+            <td><span class="p-pill mono">$3/mo</span> <span class="p-pill mono">$5/mo</span> <span class="p-pill mono">$12/mo</span> <span class="p-pill mono">$16/mo</span> <span class="p-pill mono">$25/mo</span></td>
+            <td class="tiers-col">Free · Starter · Organization · Enterprise</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="neon developer infrastructure free scale" data-free="true" data-ent="false">
+            <td>
+              <a class="v-name" href="https://neon.com/pricing" target="_blank" rel="noopener">Neon ↗</a>
+              <div class="v-cat">Developer Infrastructure</div>
+            </td>
+            <td><span class="p-pill mono">$0/mo</span> <span class="p-pill mono">$1.50</span> <span class="p-pill mono">$5</span> <span class="p-pill mono">$15/mo</span> <span class="p-pill mono">$85</span></td>
+            <td class="tiers-col">Free · Scale</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="railway developer infrastructure free hobby pro enterprise" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://railway.com/pricing" target="_blank" rel="noopener">Railway ↗</a>
+              <div class="v-cat">Developer Infrastructure</div>
+            </td>
+            <td><span class="p-pill mono">$0</span> <span class="p-pill mono">$1</span> <span class="p-pill mono">$4.5</span> <span class="p-pill mono">$5</span> <span class="p-pill mono">$20</span></td>
+            <td class="tiers-col">Free · Hobby · Pro · Enterprise</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="render developer infrastructure free pro scale" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://render.com/pricing" target="_blank" rel="noopener">Render ↗</a>
+              <div class="v-cat">Developer Infrastructure</div>
+            </td>
+            <td><span class="p-pill mono">$0/mo</span> <span class="p-pill mono">$1.00</span> <span class="p-pill mono">$1.50</span> <span class="p-pill mono">$2.50</span> <span class="p-pill mono">$5</span></td>
+            <td class="tiers-col">Free · Pro · Scale</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="resend developer infrastructure free pro scale custom" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://resend.com/pricing" target="_blank" rel="noopener">Resend ↗</a>
+              <div class="v-cat">Developer Infrastructure</div>
+            </td>
+            <td><span class="p-pill mono">$0</span> <span class="p-pill mono">$1</span> <span class="p-pill mono">$20</span> <span class="p-pill mono">$30</span> <span class="p-pill mono">$90</span></td>
+            <td class="tiers-col">Free · Pro · Scale · Custom</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="supabase developer infrastructure free pro team scale enterprise custom" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://supabase.com/pricing" target="_blank" rel="noopener">Supabase ↗</a>
+              <div class="v-cat">Developer Infrastructure</div>
+            </td>
+            <td><span class="p-pill mono">$0/mo</span> <span class="p-pill mono">$2</span> <span class="p-pill mono">$2.50</span> <span class="p-pill mono">$3.00</span> <span class="p-pill mono">$5</span></td>
+            <td class="tiers-col">Free · Pro · Team · Scale · Enterprise</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="vercel developer infrastructure scale" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://vercel.com/pricing" target="_blank" rel="noopener">Vercel ↗</a>
+              <div class="v-cat">Developer Infrastructure</div>
+            </td>
+            <td><span class="p-pill mono">$0/mo</span> <span class="p-pill mono">$1</span> <span class="p-pill mono">$1.20</span> <span class="p-pill mono">$2</span> <span class="p-pill mono">$3</span></td>
+            <td class="tiers-col">Scale</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="notion docs &amp; workspace free essentials plus business enterprise" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://www.notion.com/pricing" target="_blank" rel="noopener">Notion ↗</a>
+              <div class="v-cat">Docs &amp; Workspace</div>
+            </td>
+            <td><span class="p-pill mono">$0</span> <span class="p-pill mono">$8/mo</span> <span class="p-pill mono">$10/mo</span> <span class="p-pill mono">$20</span></td>
+            <td class="tiers-col">Free · Essentials · Plus · Business · Enterprise</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span></div></td>
+          </tr>
+          <tr data-search="klaviyo email &amp; e-com marketing free custom" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://www.klaviyo.com/pricing" target="_blank" rel="noopener">Klaviyo ↗</a>
+              <div class="v-cat">Email &amp; E-Com Marketing</div>
+            </td>
+            <td><span class="p-pill mono">$0</span> <span class="p-pill mono">$1/mo</span> <span class="p-pill mono">$5</span> <span class="p-pill mono">$10</span> <span class="p-pill mono">$20/mo</span></td>
+            <td class="tiers-col">Free · Custom</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span></div></td>
+          </tr>
+          <tr data-search="mailchimp email &amp; e-com marketing free basic essentials standard growth scale" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://mailchimp.com/pricing/marketing/" target="_blank" rel="noopener">Mailchimp ↗</a>
+              <div class="v-cat">Email &amp; E-Com Marketing</div>
+            </td>
+            <td><span class="p-pill mono">$299</span></td>
+            <td class="tiers-col">Free · Basic · Essentials · Standard · Growth</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span></div></td>
+          </tr>
+          <tr data-search="omnisend email &amp; e-com marketing free standard pro" data-free="true" data-ent="false">
+            <td>
+              <a class="v-name" href="https://www.omnisend.com/pricing/" target="_blank" rel="noopener">Omnisend ↗</a>
+              <div class="v-cat">Email &amp; E-Com Marketing</div>
+            </td>
+            <td><span class="p-pill mono">$0/mo</span> <span class="p-pill mono">$10</span> <span class="p-pill mono">$11.20/mo</span> <span class="p-pill mono">$15</span> <span class="p-pill mono">$20</span></td>
+            <td class="tiers-col">Free · Standard · Pro</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="retool internal tools free team business enterprise" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://retool.com/en-IN/pricing" target="_blank" rel="noopener">Retool ↗</a>
+              <div class="v-cat">Internal Tools</div>
+            </td>
+            <td><span class="p-pill mono">$0</span> <span class="p-pill mono">$4/mo</span> <span class="p-pill mono">$5/mo</span> <span class="p-pill mono">$6/mo</span> <span class="p-pill mono">$8/mo</span></td>
+            <td class="tiers-col">Free · Team · Business · Enterprise</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="better stack monitoring &amp; observability enterprise" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://betterstack.com/pricing" target="_blank" rel="noopener">Better Stack ↗</a>
+              <div class="v-cat">Monitoring &amp; Observability</div>
+            </td>
+            <td><span class="p-pill mono">$0</span> <span class="p-pill mono">$1</span> <span class="p-pill mono">$1.75</span> <span class="p-pill mono">$4</span> <span class="p-pill mono">$5</span></td>
+            <td class="tiers-col">Enterprise</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="sentry monitoring &amp; observability team business enterprise custom" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://sentry.io/pricing/" target="_blank" rel="noopener">Sentry ↗</a>
+              <div class="v-cat">Monitoring &amp; Observability</div>
+            </td>
+            <td><span class="p-pill mono">$0</span> <span class="p-pill mono">$1.00</span> <span class="p-pill mono">$26/mo</span> <span class="p-pill mono">$80/mo</span> <span class="p-pill mono">$312.00/yr</span></td>
+            <td class="tiers-col">Team · Business · Enterprise · Custom</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="stripe payments &amp; billing starter standard custom" data-free="false" data-ent="true">
+            <td>
+              <a class="v-name" href="https://stripe.com/in/pricing" target="_blank" rel="noopener">Stripe ↗</a>
+              <div class="v-cat">Payments &amp; Billing</div>
+            </td>
+            <td><span class="p-pill mono">$1</span> <span class="p-pill mono">$10</span> <span class="p-pill mono">$50</span> <span class="p-pill mono">$500.00</span></td>
+            <td class="tiers-col">Starter · Standard · Custom</td>
+            <td><div class="flag-row"><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="linear product &amp; issue tracking free basic business enterprise" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://linear.app/pricing" target="_blank" rel="noopener">Linear ↗</a>
+              <div class="v-cat">Product &amp; Issue Tracking</div>
+            </td>
+            <td><span class="p-pill mono">$0</span> <span class="p-pill mono">$10</span> <span class="p-pill mono">$16</span></td>
+            <td class="tiers-col">Free · Basic · Business · Enterprise</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span></div></td>
+          </tr>
+          <tr data-search="posthog product analytics free" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://posthog.com/pricing" target="_blank" rel="noopener">PostHog ↗</a>
+              <div class="v-cat">Product Analytics</div>
+            </td>
+            <td><span class="p-pill mono">$0</span> <span class="p-pill mono">$2</span> <span class="p-pill mono">$5</span> <span class="p-pill mono">$20</span> <span class="p-pill mono">$25</span></td>
+            <td class="tiers-col">Free</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="basecamp project management free plus pro business" data-free="true" data-ent="false">
+            <td>
+              <a class="v-name" href="https://basecamp.com/pricing" target="_blank" rel="noopener">Basecamp ↗</a>
+              <div class="v-cat">Project Management</div>
+            </td>
+            <td><span class="p-pill mono">$29/mo</span> <span class="p-pill mono">$50/mo</span> <span class="p-pill mono">$79/mo</span> <span class="p-pill mono">$99/mo</span> <span class="p-pill mono">$199/mo</span></td>
+            <td class="tiers-col">Free · Plus · Pro · Business</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span></div></td>
+          </tr>
+          <tr data-search="clickup project management free team business enterprise" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://clickup.com/pricing" target="_blank" rel="noopener">ClickUp ↗</a>
+              <div class="v-cat">Project Management</div>
+            </td>
+            <td><span class="p-pill mono">$0</span> <span class="p-pill mono">$9</span> <span class="p-pill mono">$10</span> <span class="p-pill mono">$12</span> <span class="p-pill mono">$17</span></td>
+            <td class="tiers-col">Free · Team · Business · Enterprise</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="cal.com scheduling &amp; sales enterprise" data-free="false" data-ent="true">
+            <td>
+              <a class="v-name" href="https://cal.com/pricing" target="_blank" rel="noopener">Cal.com ↗</a>
+              <div class="v-cat">Scheduling &amp; Sales</div>
+            </td>
+            <td><span class="p-pill mono">$12</span> <span class="p-pill mono">$28</span></td>
+            <td class="tiers-col">Enterprise</td>
+            <td><div class="flag-row"><span class="flag">Enterprise</span></div></td>
+          </tr>
+          <tr data-search="framer web &amp; design free basic pro scale enterprise" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://www.framer.com/pricing" target="_blank" rel="noopener">Framer ↗</a>
+              <div class="v-cat">Web &amp; Design</div>
+            </td>
+            <td><span class="p-pill mono">$0</span> <span class="p-pill mono">$10</span> <span class="p-pill mono">$20</span> <span class="p-pill mono">$30</span> <span class="p-pill mono">$40</span></td>
+            <td class="tiers-col">Free · Basic · Pro · Scale · Enterprise</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="webflow web &amp; design free starter basic standard plus growth" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://webflow.com/pricing" target="_blank" rel="noopener">Webflow ↗</a>
+              <div class="v-cat">Web &amp; Design</div>
+            </td>
+            <td><span class="p-pill mono">$0/mo</span> <span class="p-pill mono">$2</span> <span class="p-pill mono">$6</span> <span class="p-pill mono">$9/mo</span> <span class="p-pill mono">$15/mo</span></td>
+            <td class="tiers-col">Free · Starter · Basic · Standard · Plus</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+          <tr data-search="n8n workflow automation free starter pro business enterprise" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://n8n.io/pricing/" target="_blank" rel="noopener">n8n ↗</a>
+              <div class="v-cat">Workflow Automation</div>
+            </td>
+            <td><span class="muted">Custom / Contact</span></td>
+            <td class="tiers-col">Free · Starter · Pro · Business · Enterprise</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span></div></td>
+          </tr>
+          <tr data-search="zapier workflow automation free pro team scale enterprise custom" data-free="true" data-ent="true">
+            <td>
+              <a class="v-name" href="https://zapier.com/pricing" target="_blank" rel="noopener">Zapier ↗</a>
+              <div class="v-cat">Workflow Automation</div>
+            </td>
+            <td><span class="p-pill mono">$0/mo</span> <span class="p-pill mono">$13.33/mo</span> <span class="p-pill mono">$19.99/mo</span> <span class="p-pill mono">$33.33/mo</span> <span class="p-pill mono">$66.67/mo</span></td>
+            <td class="tiers-col">Free · Pro · Team · Scale · Enterprise</td>
+            <td><div class="flag-row"><span class="flag green">Free Tier</span><span class="flag">Enterprise</span><span class="flag changed">Changed</span></div></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap cta-flex">
+        <div>
+          <h2>Want automated diff alerts on your own competitors?</h2>
+          <p>Run the exact engine behind this page on any list of SaaS pricing URLs via Apify Store (<code>$5 / 1,000</code> pages checked, API &amp; MCP ready)—or email us for white-label competitor comparison packs.</p>
+        </div>
+        <a class="btn-cream" href="https://apify.com/clearbrookops/saas-pricing-plan-change-monitor" target="_blank" rel="noopener">Run Pricing Monitor on Apify ↗</a>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <footer>
+        <span>© 2026 Clearbrook Ops</span>
+        <span>
+          <a href="./">Home</a> ·
+          <a href="./support.html">Support</a> ·
+          <a href="./privacy.html">Privacy</a> ·
+          <a href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a>
+        </span>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    let filterMode = "all";
+    function setMode(m, btn) {
+      filterMode = m;
+      document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      applyFilter();
+    }
+    function applyFilter() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      document.querySelectorAll("#radarBody tr").forEach(tr => {
+        const matchesQ = !q || tr.dataset.search.includes(q);
+        const matchesM =
+          filterMode === "all" ||
+          (filterMode === "free" && tr.dataset.free === "true") ||
+          (filterMode === "ent" && tr.dataset.ent === "true");
+        tr.style.display = (matchesQ && matchesM) ? "" : "none";
+      });
+    }
+  </script>
+</body>
+</html>

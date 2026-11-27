@@ -1,0 +1,613 @@
+{
+  "updatedAt": "2026-11-27 UTC",
+  "count": 27,
+  "vendors": [
+    {
+      "vendor": "Loom",
+      "category": "Async Video & Comms",
+      "url": "https://www.loom.com/pricing",
+      "prices": [
+        "$0",
+        "$18",
+        "$24"
+      ],
+      "tiers": [
+        "Starter",
+        "Team",
+        "Business",
+        "Enterprise",
+        "Custom"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "53ab8444dfa6",
+      "status": "LIVE"
+    },
+    {
+      "vendor": "Clerk",
+      "category": "Auth & Identity",
+      "url": "https://clerk.com/pricing",
+      "prices": [
+        "$0/mo",
+        "$1/mo",
+        "$5",
+        "$10/mo",
+        "$20/mo",
+        "$25/mo"
+      ],
+      "tiers": [
+        "Hobby",
+        "Pro",
+        "Business",
+        "Enterprise"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "e829343ca4d8",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Airtable",
+      "category": "Database & Ops",
+      "url": "https://airtable.com/pricing",
+      "prices": [
+        "$20/user",
+        "$45/user"
+      ],
+      "tiers": [
+        "Organization"
+      ],
+      "hasFreeTier": false,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "467e53385fe5",
+      "status": "LIVE"
+    },
+    {
+      "vendor": "Figma",
+      "category": "Design & Prototyping",
+      "url": "https://www.figma.com/pricing/",
+      "prices": [
+        "$3/mo",
+        "$5/mo",
+        "$12/mo",
+        "$16/mo",
+        "$25/mo",
+        "$35/mo"
+      ],
+      "tiers": [
+        "Free",
+        "Starter",
+        "Organization",
+        "Enterprise"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "e52c6779f738",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Neon",
+      "category": "Developer Infrastructure",
+      "url": "https://neon.com/pricing",
+      "prices": [
+        "$0/mo",
+        "$1.50",
+        "$5",
+        "$15/mo",
+        "$85",
+        "$100"
+      ],
+      "tiers": [
+        "Free",
+        "Scale"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": false,
+      "hasAnnualDiscount": false,
+      "fingerprint": "8263eada78c8",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Railway",
+      "category": "Developer Infrastructure",
+      "url": "https://railway.com/pricing",
+      "prices": [
+        "$0",
+        "$1",
+        "$4.5",
+        "$5",
+        "$20",
+        "$50"
+      ],
+      "tiers": [
+        "Free",
+        "Hobby",
+        "Pro",
+        "Enterprise"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": false,
+      "fingerprint": "ed15cdd7abdf",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Render",
+      "category": "Developer Infrastructure",
+      "url": "https://render.com/pricing",
+      "prices": [
+        "$0/mo",
+        "$1.00",
+        "$1.50",
+        "$2.50",
+        "$5",
+        "$6/mo"
+      ],
+      "tiers": [
+        "Free",
+        "Pro",
+        "Scale"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": false,
+      "fingerprint": "51dafb83a887",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Resend",
+      "category": "Developer Infrastructure",
+      "url": "https://resend.com/pricing",
+      "prices": [
+        "$0",
+        "$1",
+        "$20",
+        "$30",
+        "$90",
+        "$150"
+      ],
+      "tiers": [
+        "Free",
+        "Pro",
+        "Scale",
+        "Custom"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": false,
+      "fingerprint": "f0a2cd5e6c14",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Supabase",
+      "category": "Developer Infrastructure",
+      "url": "https://supabase.com/pricing",
+      "prices": [
+        "$0/mo",
+        "$2",
+        "$2.50",
+        "$3.00",
+        "$5",
+        "$10/mo"
+      ],
+      "tiers": [
+        "Free",
+        "Pro",
+        "Team",
+        "Scale",
+        "Enterprise",
+        "Custom"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": false,
+      "fingerprint": "65dc02a2d728",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Vercel",
+      "category": "Developer Infrastructure",
+      "url": "https://vercel.com/pricing",
+      "prices": [
+        "$0/mo",
+        "$1",
+        "$1.20",
+        "$2",
+        "$3",
+        "$4"
+      ],
+      "tiers": [
+        "Scale"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": false,
+      "fingerprint": "6b66b9ad8055",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Notion",
+      "category": "Docs & Workspace",
+      "url": "https://www.notion.com/pricing",
+      "prices": [
+        "$0",
+        "$8/mo",
+        "$10/mo",
+        "$20"
+      ],
+      "tiers": [
+        "Free",
+        "Essentials",
+        "Plus",
+        "Business",
+        "Enterprise"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "caafcbcb5d43",
+      "status": "LIVE"
+    },
+    {
+      "vendor": "Klaviyo",
+      "category": "Email & E-Com Marketing",
+      "url": "https://www.klaviyo.com/pricing",
+      "prices": [
+        "$0",
+        "$1/mo",
+        "$5",
+        "$10",
+        "$20/mo",
+        "$25"
+      ],
+      "tiers": [
+        "Free",
+        "Custom"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": false,
+      "fingerprint": "e773581ac8e0",
+      "status": "LIVE"
+    },
+    {
+      "vendor": "Mailchimp",
+      "category": "Email & E-Com Marketing",
+      "url": "https://mailchimp.com/pricing/marketing/",
+      "prices": [
+        "$299"
+      ],
+      "tiers": [
+        "Free",
+        "Basic",
+        "Essentials",
+        "Standard",
+        "Growth",
+        "Scale"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "56d44d1a37b9",
+      "status": "LIVE"
+    },
+    {
+      "vendor": "Omnisend",
+      "category": "Email & E-Com Marketing",
+      "url": "https://www.omnisend.com/pricing/",
+      "prices": [
+        "$0/mo",
+        "$10",
+        "$11.20/mo",
+        "$15",
+        "$20",
+        "$25"
+      ],
+      "tiers": [
+        "Free",
+        "Standard",
+        "Pro"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": false,
+      "hasAnnualDiscount": true,
+      "fingerprint": "1173ec6ad314",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Retool",
+      "category": "Internal Tools",
+      "url": "https://retool.com/en-IN/pricing",
+      "prices": [
+        "$0",
+        "$4/mo",
+        "$5/mo",
+        "$6/mo",
+        "$8/mo",
+        "$10/mo"
+      ],
+      "tiers": [
+        "Free",
+        "Team",
+        "Business",
+        "Enterprise"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "7dd86b1a1d39",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Better Stack",
+      "category": "Monitoring & Observability",
+      "url": "https://betterstack.com/pricing",
+      "prices": [
+        "$0",
+        "$1",
+        "$1.75",
+        "$4",
+        "$5",
+        "$9"
+      ],
+      "tiers": [
+        "Enterprise"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "10987552d064",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Sentry",
+      "category": "Monitoring & Observability",
+      "url": "https://sentry.io/pricing/",
+      "prices": [
+        "$0",
+        "$1.00",
+        "$26/mo",
+        "$80/mo",
+        "$312.00/yr"
+      ],
+      "tiers": [
+        "Team",
+        "Business",
+        "Enterprise",
+        "Custom"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "3f7e754e82b0",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Stripe",
+      "category": "Payments & Billing",
+      "url": "https://stripe.com/in/pricing",
+      "prices": [
+        "$1",
+        "$10",
+        "$50",
+        "$500.00"
+      ],
+      "tiers": [
+        "Starter",
+        "Standard",
+        "Custom"
+      ],
+      "hasFreeTier": false,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": false,
+      "fingerprint": "1d824eccc2de",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Linear",
+      "category": "Product & Issue Tracking",
+      "url": "https://linear.app/pricing",
+      "prices": [
+        "$0",
+        "$10",
+        "$16"
+      ],
+      "tiers": [
+        "Free",
+        "Basic",
+        "Business",
+        "Enterprise"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "6e5b692f3cd4",
+      "status": "LIVE"
+    },
+    {
+      "vendor": "PostHog",
+      "category": "Product Analytics",
+      "url": "https://posthog.com/pricing",
+      "prices": [
+        "$0",
+        "$2",
+        "$5",
+        "$20",
+        "$25",
+        "$80"
+      ],
+      "tiers": [
+        "Free"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": false,
+      "fingerprint": "8816c9ef4047",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Basecamp",
+      "category": "Project Management",
+      "url": "https://basecamp.com/pricing",
+      "prices": [
+        "$29/mo",
+        "$50/mo",
+        "$79/mo",
+        "$99/mo",
+        "$199/mo",
+        "$329/mo"
+      ],
+      "tiers": [
+        "Free",
+        "Plus",
+        "Pro",
+        "Business"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": false,
+      "hasAnnualDiscount": true,
+      "fingerprint": "eb809a69469e",
+      "status": "LIVE"
+    },
+    {
+      "vendor": "ClickUp",
+      "category": "Project Management",
+      "url": "https://clickup.com/pricing",
+      "prices": [
+        "$0",
+        "$9",
+        "$10",
+        "$12",
+        "$17",
+        "$20"
+      ],
+      "tiers": [
+        "Free",
+        "Team",
+        "Business",
+        "Enterprise"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "f4c928babf76",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Cal.com",
+      "category": "Scheduling & Sales",
+      "url": "https://cal.com/pricing",
+      "prices": [
+        "$12",
+        "$28"
+      ],
+      "tiers": [
+        "Enterprise"
+      ],
+      "hasFreeTier": false,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "7ca637c6c861",
+      "status": "LIVE"
+    },
+    {
+      "vendor": "Framer",
+      "category": "Web & Design",
+      "url": "https://www.framer.com/pricing",
+      "prices": [
+        "$0",
+        "$10",
+        "$20",
+        "$30",
+        "$40",
+        "$50"
+      ],
+      "tiers": [
+        "Free",
+        "Basic",
+        "Pro",
+        "Scale",
+        "Enterprise"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "7ceb70e44a8c",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "Webflow",
+      "category": "Web & Design",
+      "url": "https://webflow.com/pricing",
+      "prices": [
+        "$0/mo",
+        "$2",
+        "$6",
+        "$9/mo",
+        "$15/mo",
+        "$16/mo"
+      ],
+      "tiers": [
+        "Free",
+        "Starter",
+        "Basic",
+        "Standard",
+        "Plus",
+        "Growth"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "c970c60dd579",
+      "status": "CHANGED"
+    },
+    {
+      "vendor": "n8n",
+      "category": "Workflow Automation",
+      "url": "https://n8n.io/pricing/",
+      "prices": [],
+      "tiers": [
+        "Free",
+        "Starter",
+        "Pro",
+        "Business",
+        "Enterprise"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "337ffea724d3",
+      "status": "LIVE"
+    },
+    {
+      "vendor": "Zapier",
+      "category": "Workflow Automation",
+      "url": "https://zapier.com/pricing",
+      "prices": [
+        "$0/mo",
+        "$13.33/mo",
+        "$19.99/mo",
+        "$33.33/mo",
+        "$66.67/mo",
+        "$69/mo"
+      ],
+      "tiers": [
+        "Free",
+        "Pro",
+        "Team",
+        "Scale",
+        "Enterprise",
+        "Custom"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "ae8e85bc9c8b",
+      "status": "CHANGED"
+    }
+  ]
+}

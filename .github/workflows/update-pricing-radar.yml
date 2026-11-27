@@ -1,0 +1,27 @@
+name: Refresh Live SaaS Pricing Radar
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Every Monday 06:00 UTC (₹0 free GitHub Actions)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests beautifulsoup4
+      - run: python scripts/build_pricing_radar.py
+      - name: Commit updated radar if changed
+        run: |
+          git config user.name "clearbrookops-bot"
+          git config user.email "harsh@clearbrookops.com"
+          git add data/pricing_radar.json pricing-radar.html
+          git diff --cached --quiet || git commit -m "chore: weekly live SaaS pricing radar refresh"
+          git push
