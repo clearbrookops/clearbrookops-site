@@ -229,14 +229,26 @@
         </article>
 
         <article class="doc-sec">
-          <h2>2. Apify Store Data Tools</h2>
+          <h2>2. Stale Issue &amp; Blocked Ticket Radar for Jira (Atlassian Forge)</h2>
           <p>
-            Our published Apify Store Actors (<em>Greenhouse, Lever &amp; Ashby Jobs Scraper + Tech-Stack Diff</em> and <em>SaaS Pricing &amp; Plan Change Monitor</em>) process only public web pages and public JSON endpoints explicitly provided by the user. Run outputs are stored inside the user's own Apify account according to Apify's platform terms and retention settings. Clearbrook Ops does not harvest, resell, or independently store end-user Apify run datasets.
+            Our Jira Cloud app runs 100% natively on Atlassian Forge with <strong>zero external network egress</strong>:
+          </p>
+          <ul>
+            <li><strong>Minimal Permissions:</strong> Only <code>read:jira-work</code> (read open project issues via Jira REST API v3) and <code>storage:app</code> (store latest project radar findings inside Atlassian Forge storage).</li>
+            <li><strong>Zero Data Leaves Atlassian Cloud:</strong> No issue summaries, assignees, comments, or metadata are ever transmitted outside your Atlassian Cloud environment.</li>
+            <li><strong>Instant Deletion:</strong> Click <strong>Reset</strong> in the app to delete stored project results immediately, or uninstall the app to purge Forge storage.</li>
+          </ul>
+        </article>
+
+        <article class="doc-sec">
+          <h2>3. Apify Store Data Tools</h2>
+          <p>
+            Our published Apify Store Actors (<em>Greenhouse, Lever &amp; Ashby Jobs Scraper + Tech-Stack Diff</em>, <em>SaaS Pricing &amp; Plan Change Monitor</em>, and <em>NIH Grants &amp; ClinicalTrials.gov v2 Biotech Funding Monitor</em>) process only public web pages and official public JSON APIs explicitly requested by the user. Run outputs are stored inside the user's own Apify account according to Apify's platform terms and retention settings. Clearbrook Ops does not harvest, resell, or independently store end-user Apify run datasets.
           </p>
         </article>
 
         <article class="doc-sec">
-          <h2>3. Website &amp; Agency Services (clearbrookops.com)</h2>
+          <h2>4. Website &amp; Agency Services (clearbrookops.com)</h2>
           <ul>
             <li><strong>Zero Ad Tracking or Cookies:</strong> This website sets no advertising cookies, behavioral trackers, or third-party retargeting pixels.</li>
             <li><strong>Direct Email Correspondence:</strong> If you email <a class="inline" href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a> requesting a sample pack, agency partnership, or technical support, we use your email address and message solely to reply and deliver the requested work. We never sell or rent email lists.</li>
@@ -244,14 +256,14 @@
         </article>
 
         <article class="doc-sec">
-          <h2>4. Security &amp; Sub-Processors</h2>
+          <h2>5. Security &amp; Sub-Processors</h2>
           <p>
             Clearbrook Ops relies on established infrastructure providers for platform hosting and communication: Atlassian Cloud (Forge app compute and storage), GitHub Pages (static website hosting), Apify (cloud Actor execution), and Google Workspace (business email).
           </p>
         </article>
 
         <article class="doc-sec">
-          <h2>5. Your Rights &amp; Contact</h2>
+          <h2>6. Your Rights &amp; Contact</h2>
           <p>
             You may request access to, correction of, or deletion of any email correspondence you have sent to Clearbrook Ops at any time by writing to <a class="inline" href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a>. We respond to privacy and security inquiries within 2 business days.
           </p>
