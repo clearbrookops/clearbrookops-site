@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-27 UTC",
-  "count": 27,
+  "updatedAt": "2026-11-30 UTC",
+  "count": 28,
   "vendors": [
     {
       "vendor": "Loom",
@@ -46,7 +46,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
       "fingerprint": "e829343ca4d8",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Airtable",
@@ -87,7 +87,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
       "fingerprint": "e52c6779f738",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Neon",
@@ -109,7 +109,7 @@
       "hasEnterpriseTier": false,
       "hasAnnualDiscount": false,
       "fingerprint": "8263eada78c8",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Railway",
@@ -133,7 +133,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
       "fingerprint": "ed15cdd7abdf",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Render",
@@ -156,7 +156,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
       "fingerprint": "51dafb83a887",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Resend",
@@ -180,7 +180,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
       "fingerprint": "f0a2cd5e6c14",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Supabase",
@@ -206,7 +206,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
       "fingerprint": "65dc02a2d728",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Vercel",
@@ -227,7 +227,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
       "fingerprint": "6b66b9ad8055",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Notion",
@@ -279,21 +279,24 @@
       "category": "Email & E-Com Marketing",
       "url": "https://mailchimp.com/pricing/marketing/",
       "prices": [
-        "$299"
+        "$0/mo",
+        "$13",
+        "$20",
+        "$299",
+        "$350"
       ],
       "tiers": [
         "Free",
         "Basic",
         "Essentials",
         "Standard",
-        "Growth",
-        "Scale"
+        "Growth"
       ],
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
-      "fingerprint": "56d44d1a37b9",
-      "status": "LIVE"
+      "fingerprint": "b92ad75c8504",
+      "status": "CHANGED"
     },
     {
       "vendor": "Omnisend",
@@ -316,12 +319,12 @@
       "hasEnterpriseTier": false,
       "hasAnnualDiscount": true,
       "fingerprint": "1173ec6ad314",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Retool",
       "category": "Internal Tools",
-      "url": "https://retool.com/en-IN/pricing",
+      "url": "https://retool.com/pricing",
       "prices": [
         "$0",
         "$4/mo",
@@ -340,7 +343,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
       "fingerprint": "7dd86b1a1d39",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Better Stack",
@@ -361,7 +364,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
       "fingerprint": "10987552d064",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Sentry",
@@ -384,27 +387,30 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
       "fingerprint": "3f7e754e82b0",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Stripe",
       "category": "Payments & Billing",
-      "url": "https://stripe.com/in/pricing",
+      "url": "https://stripe.com/pricing",
       "prices": [
-        "$1",
-        "$10",
-        "$50",
-        "$500.00"
+        "$0.00",
+        "$1.00",
+        "$1.50",
+        "$2.00",
+        "$2.50",
+        "$3.50"
       ],
       "tiers": [
         "Starter",
+        "Basic",
         "Standard",
         "Custom"
       ],
-      "hasFreeTier": false,
+      "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
-      "fingerprint": "1d824eccc2de",
+      "fingerprint": "82366a9ac1b8",
       "status": "CHANGED"
     },
     {
@@ -429,6 +435,28 @@
       "status": "LIVE"
     },
     {
+      "vendor": "Plausible",
+      "category": "Product Analytics",
+      "url": "https://plausible.io/#pricing",
+      "prices": [
+        "$9/mo",
+        "$14/mo",
+        "$19/mo"
+      ],
+      "tiers": [
+        "Free",
+        "Starter",
+        "Growth",
+        "Business",
+        "Enterprise"
+      ],
+      "hasFreeTier": true,
+      "hasEnterpriseTier": true,
+      "hasAnnualDiscount": true,
+      "fingerprint": "72fb066b9b80",
+      "status": "LIVE"
+    },
+    {
       "vendor": "PostHog",
       "category": "Product Analytics",
       "url": "https://posthog.com/pricing",
@@ -447,7 +475,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
       "fingerprint": "8816c9ef4047",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Basecamp",
@@ -495,7 +523,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
       "fingerprint": "f4c928babf76",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Cal.com",
@@ -537,7 +565,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
       "fingerprint": "7ceb70e44a8c",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Webflow",
@@ -563,7 +591,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
       "fingerprint": "c970c60dd579",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "n8n",
@@ -607,7 +635,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
       "fingerprint": "ae8e85bc9c8b",
-      "status": "CHANGED"
+      "status": "LIVE"
     }
   ]
 }
