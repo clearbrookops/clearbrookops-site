@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confluence Hygiene &amp; Orphan Stub Radar — Documentation | Clearbrook Ops</title>
+  <meta name="description" content="Setup guide, hygiene rules, zero-egress security posture, and support for Confluence Hygiene &amp; Orphan Stub Radar for Confluence Cloud by Clearbrook Ops." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #ffffff;
+      --surface-2: #faf9f5;
+      --line: rgba(19, 19, 17, 0.09);
+      --ink: #131311;
+      --ink-2: #55524a;
+      --ink-3: #868277;
+      --green: #166534;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: clip; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    main, section, header, footer, article, div { min-width: 0; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+    .wrap { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 clamp(18px, 3vw, 32px); }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(244, 241, 234, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .mark { width: 24px; height: 24px; border-radius: 6px; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-size: 0.62rem; font-weight: 600; }
+    .brand-txt { font-size: 0.88rem; font-weight: 600; letter-spacing: -0.02em; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.81rem; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .hero { padding: clamp(44px, 6.5vh, 72px) 0 36px; border-bottom: 1px solid var(--line); }
+    .kicker { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--green); margin-bottom: 14px; }
+    h1 { font-size: clamp(1.85rem, 3.5vw, 2.55rem); font-weight: 500; letter-spacing: -0.038em; line-height: 1.1; margin-bottom: 14px; }
+    .lead { font-size: 0.94rem; color: var(--ink-2); max-width: 650px; }
+    .band { background: var(--surface); border-bottom: 1px solid var(--line); padding: clamp(36px, 5.5vh, 60px) 0; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+    @media (max-width: 740px) { .steps { grid-template-columns: 1fr; } }
+    .card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+    .step-n { font-size: 0.68rem; color: var(--green); font-weight: 600; margin-bottom: 8px; }
+    .card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+    .card p { font-size: 0.84rem; color: var(--ink-2); }
+    .doc-sec { padding: 22px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 10px; }
+    p { font-size: 0.89rem; color: var(--ink-2); margin-bottom: 10px; }
+    ul { margin: 8px 0 10px 18px; color: var(--ink-2); font-size: 0.88rem; }
+    li { margin-bottom: 6px; }
+    li strong { color: var(--ink); }
+    code { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; background: var(--bg); padding: 2px 6px; border-radius: 5px; color: var(--ink); }
+    a.inline { color: var(--green); text-decoration: none; font-weight: 500; }
+    a.inline:hover { text-decoration: underline; }
+    footer { padding: 28px 0 44px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--ink-3); }
+    footer a { color: var(--ink-2); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./"><span class="mark">CB</span><span class="brand-txt">Clearbrook Ops</span></a>
+      <nav class="nav-links" aria-label="Secondary">
+        <a href="./">Home</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker mono">Confluence Cloud Documentation · Runs on Atlassian</div>
+        <h1>Confluence Hygiene &amp; Orphan Stub Radar</h1>
+        <p class="lead">
+          Zero-egress Atlassian Forge app for Confluence Cloud. Surface empty/thin stub pages, abandoned single-version drafts, and duplicate or untitled clutter across any space—with one-click CSV export.
+        </p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="steps">
+          <div class="card">
+            <div class="step-n mono">STEP 01</div>
+            <h3>Open Any Confluence Space</h3>
+            <p>After installation from the Atlassian Marketplace, open any Confluence space and click <strong>Hygiene Radar</strong> in the left sidebar.</p>
+          </div>
+          <div class="card">
+            <div class="step-n mono">STEP 02</div>
+            <h3>Pick Thresholds &amp; Scan</h3>
+            <p>Select your thin-stub word threshold (<code>&lt;25</code>, <code>&lt;50</code>, or <code>&lt;100</code> words) and abandoned <code>v1</code> age (<code>90d</code>, <code>180d</code>, <code>365d</code>), then click <strong>Scan Space Hygiene</strong>.</p>
+          </div>
+          <div class="card">
+            <div class="step-n mono">STEP 03</div>
+            <h3>Clean Up or Export CSV</h3>
+            <p>Jump straight into flagged pages, copy a spreadsheet-safe CSV report for wiki cleanup sprints, or clear stored results anytime with <strong>Reset</strong>.</p>
+          </div>
+        </div>
+
+        <div class="doc-sec">
+          <h2>What Hygiene Radar Detects</h2>
+          <ul>
+            <li><strong>Empty &amp; Thin Stub Pages:</strong> Blank pages, WIP/TBD placeholders, and thin pages below your chosen word count that degrade search and AI/Rovo answers.</li>
+            <li><strong>Abandoned Single-Version (v1) Pages:</strong> Pages created once and never edited or reviewed again for <code>90</code>, <code>180</code>, or <code>365+</code> days.</li>
+            <li><strong>Duplicate Titles &amp; Draft Clutter:</strong> Normalized duplicate titles inside the same space plus <code>Copy of</code> / <code>Untitled</code> draft sprawl.</li>
+          </ul>
+        </div>
+
+        <div class="doc-sec">
+          <h2>Security, Permissions &amp; Zero-Egress Posture</h2>
+          <p>Confluence Hygiene &amp; Orphan Stub Radar runs <strong>100% inside Atlassian Forge</strong> (<code>Runs on Atlassian</code> eligible) with zero external servers, zero external databases, and zero outbound network egress.</p>
+          <ul>
+            <li><strong>Minimal Scopes:</strong> Strictly <code>read:page:confluence</code>, <code>read:space:confluence</code>, and <code>storage:app</code> (read-only on your content).</li>
+            <li><strong>User Permission Verification:</strong> Every interactive action checks user space read access via <code>api.asUser()</code> calling <code>/wiki/api/v2/spaces</code> before reading storage or queuing async scans.</li>
+            <li><strong>Data Retention &amp; Deletion:</strong> Scan summaries stay inside Atlassian-hosted Forge KVS per space and can be deleted instantly via the in-app <strong>Reset</strong> button or app uninstallation.</li>
+          </ul>
+          <p>Read our full <a class="inline" href="./privacy.html">Privacy Policy</a> or reach out via <a class="inline" href="./support.html">Support</a> (<code>harsh@clearbrookops.com</code>).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>&copy; 2026 Clearbrook Ops. Built natively on Atlassian Forge.</span>
+    <span><a href="./support.html">Support</a> &middot; <a href="./privacy.html">Privacy</a></span>
+  </footer>
+</body>
+</html>
