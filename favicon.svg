@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#131311"/>
+  <rect x="20" y="20" width="472" height="472" rx="94" fill="none" stroke="#f4f1ea" stroke-opacity="0.14" stroke-width="6"/>
+  <!-- Clean geometric CB monogram -->
+  <text x="242" y="328" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="228" font-weight="700" letter-spacing="-14" fill="#f4f1ea">CB</text>
+  <!-- Signature Clearbrook Forest-Emerald precision dot -->
+  <circle cx="408" cy="116" r="30" fill="#4ab97a"/>
+</svg>

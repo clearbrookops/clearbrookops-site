@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <title>Indian D2C Shiprocket Weight &amp; COD-RTO Leak Calculator — Clearbrook Ops</title>
+  <meta name="description" content="Free 100% client-side Indian D2C logistics leak calculator. Audit Shiprocket weight discrepancies (inside the 7-day auto-accept window), COD-RTO freight burn, and WhatsApp COD confirmation savings locally in your browser." />
+  <meta property="og:title" content="Indian D2C Shiprocket Weight & COD-RTO Leak Calculator — Clearbrook Ops" />
+  <meta property="og:description" content="Find hidden Shiprocket weight-slab overcharges and COD-RTO freight leaks in 30 seconds. Zero upload — 100% processed locally in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://clearbrookops.com/shiprocket-leak-calculator.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --bg-2: #eae6dc;
+      --surface: #ffffff;
+      --surface-2: #faf9f5;
+      --dark: #11110f;
+      --dark-2: #191916;
+      --line: rgba(19, 19, 17, 0.09);
+      --line-hi: rgba(19, 19, 17, 0.22);
+      --ink: #131311;
+      --ink-2: #55524a;
+      --ink-3: #868277;
+      --green: #166534;
+      --green-mid: #1a7a40;
+      --green-soft: rgba(22, 101, 52, 0.09);
+      --amber: #92400e;
+      --amber-soft: rgba(180, 83, 9, 0.1);
+      --red: #991b1b;
+      --red-soft: rgba(153, 27, 27, 0.09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: clip; scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    main, section, header, footer, article, aside, div { min-width: 0; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 clamp(18px, 3vw, 36px); }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(244, 241, 234, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .mark {
+      width: 24px; height: 24px; border-radius: 6px;
+      background: var(--ink); color: var(--surface);
+      display: grid; place-items: center; font-size: 0.62rem; font-weight: 600;
+    }
+    .brand-txt { font-size: 0.88rem; font-weight: 600; letter-spacing: -0.02em; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.81rem; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-btn {
+      padding: 7px 14px; border-radius: 7px;
+      background: var(--ink); color: var(--surface) !important; font-size: 0.77rem;
+    }
+
+    /* Hero */
+    .hero { padding: clamp(38px, 5.5vh, 64px) 0 32px; border-bottom: 1px solid var(--line); }
+    .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .kicker {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em;
+      color: var(--green); font-weight: 600;
+    }
+    .privacy-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 500; color: var(--green);
+      background: var(--green-soft); border: 1px solid rgba(22, 101, 52, 0.22);
+      padding: 3px 10px; border-radius: 99px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-mid); }
+    h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 500;
+      letter-spacing: -0.04em; line-height: 1.09; margin-bottom: 14px; max-width: 820px;
+    }
+    .lead { font-size: 0.95rem; color: var(--ink-2); max-width: 700px; margin-bottom: 22px; }
+
+    /* Mode Tabs */
+    .mode-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .tabs {
+      display: inline-flex; background: var(--bg-2); padding: 4px;
+      border-radius: 9px; border: 1px solid var(--line);
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--ink-2);
+      font-family: inherit; font-size: 0.81rem; font-weight: 500;
+      padding: 8px 15px; border-radius: 6px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab-btn.active { background: var(--ink); color: var(--surface); }
+    .quick-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 14px; border-radius: 8px; font-family: inherit;
+      font-size: 0.8rem; font-weight: 500; cursor: pointer; text-decoration: none;
+      border: 1px solid var(--line-hi); background: var(--surface); color: var(--ink);
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--ink); background: var(--surface-2); }
+    .btn-primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+    .btn-primary:hover { background: #262622; }
+    .btn-green { background: var(--green); color: #ffffff; border-color: var(--green); }
+    .btn-green:hover { background: var(--green-mid); }
+
+    /* Main Workspace Band */
+    .band { background: var(--surface); border-bottom: 1px solid var(--line); padding: 34px 0 48px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Dropzone */
+    .dropzone {
+      border: 1.5px dashed var(--line-hi); border-radius: 12px;
+      background: var(--surface-2); padding: 28px 22px;
+      text-align: center; cursor: pointer; transition: all 0.15s ease;
+      margin-bottom: 22px;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--green); background: rgba(22, 101, 52, 0.04); }
+    .dz-title { font-size: 0.94rem; font-weight: 600; margin-bottom: 5px; }
+    .dz-sub { font-size: 0.8rem; color: var(--ink-2); margin-bottom: 14px; }
+    .dz-meta { font-size: 0.72rem; color: var(--ink-3); }
+    .status-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: 9px; margin-bottom: 22px;
+      background: var(--bg); border: 1px solid var(--line); font-size: 0.8rem;
+    }
+    .status-strip.ok { background: var(--green-soft); border-color: rgba(22, 101, 52, 0.24); color: var(--green); }
+    .status-strip.warn { background: var(--amber-soft); border-color: rgba(180, 83, 9, 0.28); color: var(--amber); }
+
+    /* Sliders Grid */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; }
+    .card {
+      background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 11px; padding: 18px 20px;
+    }
+    .card-white { background: var(--surface); }
+    .card h3 {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--ink-3); margin-bottom: 14px; font-weight: 600;
+    }
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; gap: 8px; }
+    .field-label { font-size: 0.82rem; font-weight: 500; color: var(--ink); }
+    .field-val { font-size: 0.82rem; font-weight: 600; color: var(--green); }
+    input[type="range"] { width: 100%; accent-color: var(--ink); cursor: pointer; }
+    .hint { font-size: 0.72rem; color: var(--ink-3); margin-top: 2px; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 11px; padding: 16px 18px;
+    }
+    .kpi.danger { background: var(--red-soft); border-color: rgba(153, 27, 27, 0.22); }
+    .kpi.good { background: var(--green-soft); border-color: rgba(22, 101, 52, 0.24); }
+    .kpi-label { font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-3); margin-bottom: 6px; font-weight: 600; }
+    .kpi.danger .kpi-label { color: var(--red); }
+    .kpi.good .kpi-label { color: var(--green); }
+    .kpi-num { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+    .kpi.danger .kpi-num { color: var(--red); }
+    .kpi.good .kpi-num { color: var(--green); }
+    .kpi-sub { font-size: 0.74rem; color: var(--ink-2); margin-top: 6px; }
+
+    /* WhatsApp Recovery Box */
+    .wa-box {
+      background: var(--dark); color: #f4f1ea; border-radius: 12px;
+      padding: 20px 22px; margin-bottom: 24px;
+    }
+    .wa-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .wa-head h3 { font-size: 0.94rem; font-weight: 600; letter-spacing: -0.01em; color: #ffffff; }
+    .wa-head p { font-size: 0.79rem; color: #a8a499; max-width: 560px; margin-top: 2px; }
+    .wa-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; }
+    .wa-slider-row { margin-bottom: 10px; }
+    .wa-slider-row label { display: flex; justify-content: space-between; font-size: 0.78rem; color: #d6d2c7; margin-bottom: 4px; }
+    .wa-slider-row input[type="range"] { accent-color: #4ab97a; }
+    .wa-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .wa-tile { background: var(--dark-2); border: 1px solid rgba(244, 241, 234, 0.11); border-radius: 9px; padding: 12px 14px; }
+    .wa-tile-l { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: #9c988d; }
+    .wa-tile-v { font-size: 1.15rem; font-weight: 600; color: #4ab97a; margin-top: 3px; }
+    .wa-tile-s { font-size: 0.71rem; color: #a8a499; margin-top: 2px; }
+
+    /* Tables */
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin: 22px 0 12px;
+    }
+    .section-head h2 { font-size: 1rem; font-weight: 600; letter-spacing: -0.02em; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 0.81rem; }
+    th, td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    th { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-3); background: var(--surface-2); }
+    tr:last-child td { border-bottom: none; }
+    .pill {
+      display: inline-block; font-size: 0.69rem; font-weight: 600;
+      padding: 2px 8px; border-radius: 99px;
+    }
+    .pill.red { background: var(--red-soft); color: var(--red); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); }
+    .pill.green { background: var(--green-soft); color: var(--green); }
+    .pill.neutral { background: var(--bg); color: var(--ink-2); }
+
+    /* Breakdown Bar */
+    .bar-row { margin-bottom: 10px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; }
+    .bar-track { height: 8px; border-radius: 99px; background: var(--bg-2); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: var(--ink); transition: width 0.25s ease; }
+    .bar-fill.red { background: #b91c1c; }
+    .bar-fill.amber { background: #b45309; }
+    .bar-fill.green { background: var(--green-mid); }
+
+    /* CTA Band */
+    .cta-band { background: var(--dark); color: #f4f1ea; padding: 48px 0; }
+    .cta-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 22px; }
+    .cta-flex h2 { font-size: 1.45rem; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 8px; }
+    .cta-flex p { font-size: 0.88rem; color: #a8a499; max-width: 590px; }
+    .cta-note { font-size: 0.75rem; color: #868277; margin-top: 10px; }
+    .btn-cream {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 8px;
+      background: #f4f1ea; color: #11110f; text-decoration: none;
+      font-size: 0.84rem; font-weight: 600;
+    }
+    .btn-cream:hover { background: #ffffff; }
+
+    footer {
+      padding: 24px 0 38px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.77rem; color: var(--ink-3);
+    }
+    footer a { color: var(--ink-2); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .wa-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .nav-links a:not(.nav-btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./favicon.svg" alt="Clearbrook Ops logo" width="24" height="24" style="border-radius:6px;display:block;flex-shrink:0;" />
+        <span class="brand-txt">Clearbrook Ops</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./pricing-radar.html">Pricing Radar</a>
+        <a href="#audit-cta" class="nav-btn">Free 30-Day Audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="badge-row">
+        <span class="kicker mono">Indian D2C Logistics Tool · Free</span>
+        <span class="privacy-pill"><span class="dot"></span>100% Local Browser Processing — Zero CSV Upload</span>
+      </div>
+      <h1>Shiprocket Weight Discrepancy &amp; COD-RTO Leak Calculator</h1>
+      <p class="lead">
+        Drop your Shiprocket, NimbusPost, Pickrr, or Delhivery shipping export CSV (or use the quick estimator below) to spot <strong>weight-slab overcharges before the 7-working-day auto-accept window closes</strong>, measure monthly COD-RTO freight burn, and simulate WhatsApp COD-confirmation recovery.
+      </p>
+      <div class="mode-bar">
+        <div class="tabs" role="tablist">
+          <button id="tabCsv" class="tab-btn active" type="button" role="tab" aria-selected="true">1. Audit Shipping CSV</button>
+          <button id="tabQuick" class="tab-btn" type="button" role="tab" aria-selected="false">2. Quick Estimate (No CSV)</button>
+        </div>
+        <div class="quick-actions">
+          <button id="btnDemo" class="btn btn-primary" type="button">Load Demo Indian Apparel CSV (120 Orders)</button>
+          <button id="btnSampleDl" class="btn" type="button">Download Sample CSV</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="band">
+    <div class="wrap">
+      <!-- MODE 1: CSV UPLOAD & AUDIT -->
+      <section id="panelCsv" class="panel active" aria-label="CSV Audit Mode">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload shipping CSV file">
+          <input id="fileInput" type="file" accept=".csv,text/csv" style="display:none;" />
+          <div class="dz-title">Drop your Shiprocket / courier CSV here, or click to select</div>
+          <div class="dz-sub">Auto-maps Shiprocket columns: Order ID, AWB, Courier, Payment Mode (COD/Prepaid), Status (Delivered/RTO), Entered vs Charged Weight, Freight &amp; RTO Charges, State, Pincode, SKU.</div>
+          <div class="dz-meta mono">Runs 100% offline in JavaScript inside your browser · Customer PII never leaves your laptop</div>
+        </div>
+
+        <div id="csvStatus" class="status-strip">
+          <span>Showing <strong>120-order Indian D2C Apparel Demo Dataset</strong> — drop your own Shiprocket CSV above to audit your real store.</span>
+          <span class="mono" id="csvRowsTag">120 rows parsed</span>
+        </div>
+
+        <div class="kpi-grid" id="csvKpis">
+          <div class="kpi danger">
+            <div class="kpi-label">Est. Monthly Logistics Leak</div>
+            <div class="kpi-num mono" id="kMonthlyLeak">₹0</div>
+            <div class="kpi-sub" id="kAnnualLeak">₹0 / year annualized</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Weight Discrepancy Overcharge</div>
+            <div class="kpi-num mono" id="kWeightLeak">₹0</div>
+            <div class="kpi-sub" id="kWeightCount">0 flagged orders (0 open &lt;7d)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">COD-RTO Freight Burn</div>
+            <div class="kpi-num mono" id="kRtoLeak">₹0</div>
+            <div class="kpi-sub" id="kRtoRate">0% COD RTO rate</div>
+          </div>
+          <div class="kpi good">
+            <div class="kpi-label">Recoverable / Mo (Disputes + WA)</div>
+            <div class="kpi-num mono" id="kRecoverable">₹0</div>
+            <div class="kpi-sub" id="kRecSub">Weight disputes + COD confirm</div>
+          </div>
+        </div>
+
+        <!-- WhatsApp COD Confirmation Recovery Simulator (linked live to CSV COD metrics) -->
+        <div class="wa-box">
+          <div class="wa-head">
+            <div>
+              <h3>WhatsApp COD-Confirmation &amp; RTO Reduction Simulator</h3>
+              <p>Modeled directly on your CSV's COD volume and average round-trip RTO cost (forward + reverse freight + packaging). Adjust the confirmation lift below.</p>
+            </div>
+            <span class="mono" style="font-size:0.74rem;color:#4ab97a;" id="waSourceTag">Synced to CSV COD data</span>
+          </div>
+          <div class="wa-grid">
+            <div>
+              <div class="wa-slider-row">
+                <label><span>RTO drop from WhatsApp / IVR COD confirm</span><strong class="mono" id="waDropLbl">30%</strong></label>
+                <input id="waDropSlider" type="range" min="10" max="55" step="5" value="30" />
+              </div>
+              <div class="wa-slider-row">
+                <label><span>WhatsApp utility message cost per COD order</span><strong class="mono" id="waCostLbl">₹1.00</strong></label>
+                <input id="waCostSlider" type="range" min="0.5" max="2.5" step="0.25" value="1.0" />
+              </div>
+              <div class="wa-slider-row" style="margin-bottom:0;">
+                <label><span>Packaging + handling burn per RTO order</span><strong class="mono" id="waPackLbl">₹25</strong></label>
+                <input id="waPackSlider" type="range" min="0" max="80" step="5" value="25" />
+              </div>
+            </div>
+            <div class="wa-metrics">
+              <div class="wa-tile">
+                <div class="wa-tile-l">Net Monthly WA Savings</div>
+                <div class="wa-tile-v mono" id="waNetSave">₹0</div>
+                <div class="wa-tile-s" id="waOrdersSaved">0 RTOs prevented / mo</div>
+              </div>
+              <div class="wa-tile">
+                <div class="wa-tile-l">WA Msg Spend / Mo</div>
+                <div class="wa-tile-v mono" style="color:#f4f1ea;" id="waMsgSpend">₹0</div>
+                <div class="wa-tile-s" id="waRoiMultiple">0× ROI on messaging cost</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdown Grids -->
+        <div class="grid-2">
+          <div class="card card-white">
+            <h3>Worst RTO Couriers (COD Orders)</h3>
+            <div class="tbl-wrap" style="border:none;">
+              <table style="min-width:100%;">
+                <thead>
+                  <tr><th>Courier</th><th>COD Orders</th><th>RTO %</th><th>Freight Burn</th></tr>
+                </thead>
+                <tbody id="courierTbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card card-white">
+            <h3>High-RTO States / Zones</h3>
+            <div class="tbl-wrap" style="border:none;">
+              <table style="min-width:100%;">
+                <thead>
+                  <tr><th>State</th><th>COD Orders</th><th>RTO %</th><th>Freight Burn</th></tr>
+                </thead>
+                <tbody id="stateTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>Flagged Weight-Discrepancy Orders (Slab Jumps &gt; 0.05 kg)</h2>
+          <button id="btnExportDisputes" class="btn btn-green" type="button">Download Dispute-Ready CSV</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>AWB</th>
+                <th>Courier</th>
+                <th>SKU</th>
+                <th>Declared → Charged</th>
+                <th>Est. Overcharge</th>
+                <th>7-Day Window</th>
+              </tr>
+            </thead>
+            <tbody id="disputeTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MODE 2: QUICK ESTIMATE (NO CSV) -->
+      <section id="panelQuick" class="panel" aria-label="Quick Estimate Mode">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Store Volume &amp; COD Profile</h3>
+            <div class="field">
+              <div class="field-head">
+                <span class="field-label">Monthly Shipped Orders</span>
+                <span class="field-val mono" id="qOrdersVal">1,500</span>
+              </div>
+              <input id="qOrders" type="range" min="200" max="15000" step="100" value="1500" />
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <span class="field-label">COD Share of Total Orders</span>
+                <span class="field-val mono" id="qCodPctVal">68%</span>
+              </div>
+              <input id="qCodPct" type="range" min="15" max="90" step="1" value="68" />
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <span class="field-label">COD RTO Rate</span>
+                <span class="field-val mono" id="qRtoPctVal">24%</span>
+              </div>
+              <input id="qRtoPct" type="range" min="5" max="50" step="1" value="24" />
+              <div class="hint">Indian D2C apparel/beauty typical COD RTO range: 18%–35%.</div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <span class="field-label">Avg Round-Trip Cost per RTO (Fwd + Rev + Pack)</span>
+                <span class="field-val mono" id="qRtoCostVal">₹145</span>
+              </div>
+              <input id="qRtoCost" type="range" min="75" max="280" step="5" value="145" />
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Weight Discrepancies &amp; Recovery Levers</h3>
+            <div class="field">
+              <div class="field-head">
+                <span class="field-label">Orders Hit by Weight Slab Jumps</span>
+                <span class="field-val mono" id="qWtPctVal">7%</span>
+              </div>
+              <input id="qWtPct" type="range" min="1" max="25" step="1" value="7" />
+              <div class="hint">e.g. 0.5 kg SKU billed at 1.0 kg / 1.5 kg volumetric weight.</div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <span class="field-label">Avg Overcharge per Discrepancy</span>
+                <span class="field-val mono" id="qWtCostVal">₹58</span>
+              </div>
+              <input id="qWtCost" type="range" min="25" max="220" step="5" value="58" />
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <span class="field-label">RTO Drop with WhatsApp COD Confirm + Pincode Rules</span>
+                <span class="field-val mono" id="qWaDropVal">30%</span>
+              </div>
+              <input id="qWaDrop" type="range" min="10" max="50" step="5" value="30" />
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <span class="field-label">Weight Disputes Won Inside 7-Day Window</span>
+                <span class="field-val mono" id="qWtWinVal">75%</span>
+              </div>
+              <input id="qWtWin" type="range" min="30" max="95" step="5" value="75" />
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi danger">
+            <div class="kpi-label">Total Monthly Logistics Leak</div>
+            <div class="kpi-num mono" id="qTotalLeak">₹0</div>
+            <div class="kpi-sub" id="qAnnualLeak">₹0 / year burned</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">COD-RTO Burn / Mo</div>
+            <div class="kpi-num mono" id="qRtoBurn">₹0</div>
+            <div class="kpi-sub" id="qRtoOrders">0 RTO orders / mo</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Weight Overcharges / Mo</div>
+            <div class="kpi-num mono" id="qWtBurn">₹0</div>
+            <div class="kpi-sub" id="qWtOrders">0 flagged orders / mo</div>
+          </div>
+          <div class="kpi good">
+            <div class="kpi-label">Est. Monthly Cash Recovered</div>
+            <div class="kpi-num mono" id="qRecovered">₹0</div>
+            <div class="kpi-sub" id="qNetRoi">Net after WhatsApp msg cost</div>
+          </div>
+        </div>
+
+        <div class="card card-white">
+          <h3>Leak Breakdown Share</h3>
+          <div class="bar-row">
+            <div class="bar-head"><span>COD-RTO Forward + Reverse + Packaging Burn</span><strong class="mono" id="qBarRtoTxt">0%</strong></div>
+            <div class="bar-track"><div class="bar-fill red" id="qBarRto" style="width:0%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>Weight-Discrepancy Slab Overcharges</span><strong class="mono" id="qBarWtTxt">0%</strong></div>
+            <div class="bar-track"><div class="bar-fill amber" id="qBarWt" style="width:0%"></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom:0;">
+            <div class="bar-head"><span>Recoverable Monthly Cash (7-Day Disputes + WhatsApp COD Confirm)</span><strong class="mono" id="qBarRecTxt">₹0</strong></div>
+            <div class="bar-track"><div class="bar-fill green" id="qBarRec" style="width:0%"></div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section id="audit-cta" class="cta-band">
+    <div class="wrap cta-flex">
+      <div>
+        <h2>Want a Free 30-Day Historical Shiprocket Leak Audit?</h2>
+        <p>
+          Send your last 30 days of Shiprocket Weight Discrepancy + Order/Remittance CSVs (strip customer phone/address columns first if you prefer). Within 48 hours we return a ready-to-file weight-dispute evidence sheet + courier &amp; pincode RTO kill-list — zero dashboard logins required.
+        </p>
+        <div class="cta-note mono">Ongoing 48-hr automated dispute protection: ₹15,000/mo or No-Savings-No-Fee · UPI / NEFT · Zero CMS/admin access needed</div>
+      </div>
+      <div>
+        <a class="btn-cream" href="mailto:clearbrookops@gmail.com?subject=Free%2030-Day%20Shiprocket%20Leak%20Audit&amp;body=Hi%20Harsh%2C%0A%0AOur%20D2C%20brand%20ships%20around%20____%20orders%2Fmonth%20on%20Shiprocket%20(COD%20share%20~___%25).%20We%27d%20like%20to%20run%20the%20free%2030-day%20leak%20audit.%0A%0ABrand%20URL%3A%20">
+          Request Free 30-Day Audit →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <div>© 2026 Clearbrook Ops · Privacy-first offline logistics &amp; B2B ops tools.</div>
+    <div style="display:flex;gap:18px;">
+      <a href="./index.html">Home</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./support.html">Support</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const INR = (n) => "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN");
+      const PCT = (n) => (Number(n) || 0).toFixed(1) + "%";
+
+      // State
+      let parsedRows = [];
+      let currentDisputes = [];
+      let csvMetrics = { codOrders: 0, codRtoOrders: 0, avgRtoFreight: 120, daysSpan: 30, weightLeakTotal: 0 };
+
+      // Robust RFC4180 CSV parser (handles quoted commas & CRLF)
+      function parseCSV(text) {
+        const rows = [];
+        let cur = [], field = "", inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (text[i + 1] === '"') { field += '"'; i++; }
+              else inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') inQuotes = true;
+            else if (ch === ",") { cur.push(field.trim()); field = ""; }
+            else if (ch === "\n" || ch === "\r") {
+              if (ch === "\r" && text[i + 1] === "\n") i++;
+              cur.push(field.trim());
+              if (cur.some((c) => c !== "")) rows.push(cur);
+              cur = []; field = "";
+            } else {
+              field += ch;
+            }
+          }
+        }
+        cur.push(field.trim());
+        if (cur.some((c) => c !== "")) rows.push(cur);
+        if (rows.length < 2) return [];
+        const headers = rows[0].map((h) => h.replace(/^\uFEFF/, "").trim());
+        return rows.slice(1).map((cols) => {
+          const obj = {};
+          headers.forEach((h, idx) => { obj[h] = cols[idx] !== undefined ? cols[idx] : ""; });
+          return obj;
+        });
+      }
+
+      function pickCol(headers, patterns) {
+        const lowerMap = headers.map((h) => ({ raw: h, low: h.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() }));
+        for (const p of patterns) {
+          const found = lowerMap.find((h) => p.test(h.low));
+          if (found) return found.raw;
+        }
+        return null;
+      }
+
+      function parseNum(v, fallback = 0) {
+        if (v === null || v === undefined || v === "") return fallback;
+        const cleaned = String(v).replace(/[₹,\s]/g, "").replace(/kg$/i, "").trim();
+        const n = parseFloat(cleaned);
+        return Number.isFinite(n) ? n : fallback;
+      }
+
+      function parseDateSafe(v) {
+        if (!v) return null;
+        const s = String(v).trim();
+        // Support YYYY-MM-DD or DD-MM-YYYY / DD/MM/YYYY
+        let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+        if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+        if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+        const d = new Date(s);
+        return Number.isNaN(d.getTime()) ? null : d;
+      }
+
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Generate a realistic 120-order Indian D2C Apparel Shiprocket CSV (30-day window)
+      function buildDemoCSV() {
+        const couriers = [
+          { name: "Delhivery Surface", rtoBias: 0.29, wtBias: 0.14, fwd: 62, rev: 56 },
+          { name: "Xpressbees 0.5kg", rtoBias: 0.25, wtBias: 0.12, fwd: 58, rev: 54 },
+          { name: "BlueDart Air", rtoBias: 0.14, wtBias: 0.06, fwd: 78, rev: 70 },
+          { name: "DTDC Surface", rtoBias: 0.34, wtBias: 0.18, fwd: 60, rev: 55 },
+          { name: "Shadowfax Surface", rtoBias: 0.31, wtBias: 0.10, fwd: 57, rev: 52 }
+        ];
+        const states = [
+          { name: "Uttar Pradesh", rtoBoost: 1.45 },
+          { name: "Bihar", rtoBoost: 1.65 },
+          { name: "Rajasthan", rtoBoost: 1.25 },
+          { name: "Maharashtra", rtoBoost: 0.78 },
+          { name: "Karnataka", rtoBoost: 0.72 },
+          { name: "Delhi NCR", rtoBoost: 0.92 },
+          { name: "Gujarat", rtoBoost: 1.08 },
+          { name: "Tamil Nadu", rtoBoost: 0.68 }
+        ];
+        const skus = [
+          { sku: "TEE-OVRSZ-BLK-L", wt: 0.35, price: 899 },
+          { sku: "HOODIE-FLC-OLV-M", wt: 0.65, price: 1699 },
+          { sku: "LINEN-SHRT-WHT-L", wt: 0.32, price: 1299 },
+          { sku: "CARGO-PNT-KHK-32", wt: 0.55, price: 1499 },
+          { sku: "CO-ORD-SET-BGE-S", wt: 0.48, price: 1899 }
+        ];
+
+        // Deterministic PRNG so demo numbers stay crisp and reproducible
+        let seed = 42069;
+        const rand = () => {
+          seed = (seed * 1664525 + 1013904223) % 4294967296;
+          return seed / 4294967296;
+        };
+
+        const header = [
+          "Order ID", "Order Date", "AWB Code", "Courier Name", "Payment Method",
+          "Order Status", "SKU", "Customer State", "Entered Weight (kg)",
+          "Charged Weight (kg)", "Freight Total Amount", "RTO Charges", "Excess Weight Charges", "Order Total"
+        ];
+        const lines = [header.join(",")];
+        const baseDate = new Date();
+
+        for (let i = 1; i <= 120; i++) {
+          const daysAgo = Math.floor(rand() * 29);
+          const dt = new Date(baseDate.getTime() - daysAgo * 86400000);
+          const iso = dt.toISOString().slice(0, 10);
+          const c = couriers[Math.floor(rand() * couriers.length)];
+          const st = states[Math.floor(rand() * states.length)];
+          const sk = skus[Math.floor(rand() * skus.length)];
+          const isCod = rand() < 0.70;
+          const rtoProb = isCod ? Math.min(0.62, c.rtoBias * st.rtoBoost) : 0.04;
+          const isRto = rand() < rtoProb;
+          const status = isRto ? "RTO Delivered" : "Delivered";
+
+          const declaredWt = sk.wt;
+          let chargedWt = Math.ceil(declaredWt * 2) / 2; // normal 0.5kg slab
+          let excessCharge = 0;
+          if (rand() < c.wtBias) {
+            const extraSlabs = rand() < 0.65 ? 1 : 2;
+            chargedWt = Number((chargedWt + extraSlabs * 0.5).toFixed(2));
+            excessCharge = extraSlabs * 48 + Math.round(rand() * 18);
+          }
+
+          const fwdCharge = c.fwd + (isCod ? 32 : 0);
+          const rtoCharge = isRto ? c.rev : 0;
+          const orderId = "ORD-" + (10400 + i);
+          const awb = "SR" + (89210000 + i * 13);
+
+          lines.push([
+            orderId, iso, awb, c.name, isCod ? "COD" : "Prepaid",
+            status, sk.sku, st.name, declaredWt.toFixed(2),
+            chargedWt.toFixed(2), fwdCharge, rtoCharge, excessCharge, sk.price
+          ].join(","));
+        }
+        return lines.join("\n");
+      }
+
+      function analyzeRows(rows, sourceLabel) {
+        parsedRows = rows;
+        if (!rows.length) {
+          const st = document.getElementById("csvStatus");
+          st.className = "status-strip warn";
+          st.innerHTML = `<span>Could not parse valid rows from <strong>${escapeHtml(sourceLabel)}</strong>. Ensure it has a header row and comma-separated values.</span><span class="mono">0 rows</span>`;
+          return;
+        }
+
+        const headers = Object.keys(rows[0]);
+        const cOrder = pickCol(headers, [/^order id$/, /order.?id/, /channel order/]);
+        const cDate = pickCol(headers, [/discrepancy.?date/, /order.?date/, /ship.?date/, /created/, /date/]);
+        const cAwb = pickCol(headers, [/awb/, /tracking/]);
+        const cCourier = pickCol(headers, [/courier/, /carrier/, /partner/]);
+        const cPay = pickCol(headers, [/payment/, /pay.?mode/, /cod/]);
+        const cStatus = pickCol(headers, [/order.?status/, /shipment.?status/, /status/]);
+        const cSku = pickCol(headers, [/sku/, /product/]);
+        const cState = pickCol(headers, [/customer.?state/, /delivery.?state/, /state/, /zone/]);
+        const cDecWt = pickCol(headers, [/entered.?weight/, /declared.?weight/, /dead.?weight/, /product.?weight/]);
+        const cChgWt = pickCol(headers, [/charged.?weight/, /applied.?weight/, /billed.?weight/, /courier.?weight/, /volumetric/]);
+        const cFwd = pickCol(headers, [/freight/, /shipping.?charge/, /forward.?charge/]);
+        const cRtoChg = pickCol(headers, [/rto.?charge/, /return.?charge/]);
+        const cExcess = pickCol(headers, [/excess.?weight/, /weight.?discrepancy.?charge/, /discrepancy.?amount/, /extra.?weight/]);
+
+        const now = new Date();
+        let minDt = null, maxDt = null;
+        let totalOrders = rows.length;
+        let codOrders = 0, codRtoOrders = 0, totalRtoOrders = 0;
+        let rtoFreightBurn = 0, weightLeakTotal = 0;
+        const disputes = [];
+        const courierStats = {};
+        const stateStats = {};
+
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          const orderId = (cOrder && r[cOrder]) || ("ROW-" + (i + 1));
+          const awb = (cAwb && r[cAwb]) || "—";
+          const courier = (cCourier && r[cCourier]) || "Unknown Courier";
+          const sku = (cSku && r[cSku]) || "—";
+          const state = (cState && r[cState]) || "Unknown";
+          const payRaw = String((cPay && r[cPay]) || "").toLowerCase();
+          const statusRaw = String((cStatus && r[cStatus]) || "").toLowerCase();
+          const dt = cDate ? parseDateSafe(r[cDate]) : null;
+          if (dt) {
+            if (!minDt || dt < minDt) minDt = dt;
+            if (!maxDt || dt > maxDt) maxDt = dt;
+          }
+
+          const isCod = payRaw.includes("cod") || payRaw.includes("cash");
+          const isRto = statusRaw.includes("rto") || statusRaw.includes("return") || statusRaw.includes("undelivered");
+
+          const fwd = cFwd ? parseNum(r[cFwd], 65) : 65;
+          const rtoChg = cRtoChg ? parseNum(r[cRtoChg], isRto ? 55 : 0) : (isRto ? 55 : 0);
+
+          if (isCod) {
+            codOrders++;
+            if (!courierStats[courier]) courierStats[courier] = { cod: 0, rto: 0, burn: 0 };
+            courierStats[courier].cod++;
+            if (!stateStats[state]) stateStats[state] = { cod: 0, rto: 0, burn: 0 };
+            stateStats[state].cod++;
+          }
+
+          if (isRto) {
+            totalRtoOrders++;
+            const orderBurn = fwd + (rtoChg > 0 ? rtoChg : Math.round(fwd * 0.85));
+            rtoFreightBurn += orderBurn;
+            if (isCod) {
+              codRtoOrders++;
+              courierStats[courier].rto++;
+              courierStats[courier].burn += orderBurn;
+              stateStats[state].rto++;
+              stateStats[state].burn += orderBurn;
+            }
+          }
+
+          const decWt = cDecWt ? parseNum(r[cDecWt], 0) : 0;
+          const chgWt = cChgWt ? parseNum(r[cChgWt], 0) : 0;
+          const explicitExcess = cExcess ? parseNum(r[cExcess], 0) : 0;
+          const expectedSlab = decWt > 0 ? Math.ceil(decWt * 2) / 2 : 0;
+          const wtJump = (chgWt > 0 && expectedSlab > 0 && chgWt - expectedSlab > 0.05)
+            ? Number((chgWt - expectedSlab).toFixed(2))
+            : 0;
+
+          if (wtJump > 0 || explicitExcess > 0) {
+            const estOvercharge = explicitExcess > 0 ? explicitExcess : Math.max(45, Math.ceil(wtJump / 0.5) * 52);
+            weightLeakTotal += estOvercharge;
+            const ageDays = dt ? Math.max(0, Math.round((now - dt) / 86400000)) : null;
+            let windowStatus = "Check Portal";
+            let windowTone = "neutral";
+            if (ageDays !== null) {
+              if (ageDays <= 9) { windowStatus = `OPEN (~${Math.max(1, 9 - ageDays)}d left)`; windowTone = "red"; }
+              else { windowStatus = `Auto-Accepted (${ageDays}d ago)`; windowTone = "amber"; }
+            }
+            disputes.push({
+              orderId, awb, courier, sku,
+              declaredWt: decWt, chargedWt: chgWt, overcharge: estOvercharge,
+              windowStatus, windowTone, isOpen: windowTone === "red"
+            });
+          }
+        }
+
+        // Normalize to 30-day monthly run rate if CSV spans != 30 days
+        let daysSpan = 30;
+        if (minDt && maxDt) {
+          const diff = Math.round((maxDt - minDt) / 86400000) + 1;
+          if (diff >= 5 && diff <= 365) daysSpan = diff;
+        }
+        const monthFactor = 30 / daysSpan;
+
+        const openDisputes = disputes.filter((d) => d.isOpen).length;
+        const avgRtoFreight = totalRtoOrders > 0 ? (rtoFreightBurn / totalRtoOrders) : 120;
+        csvMetrics = {
+          totalOrders,
+          codOrders,
+          codRtoOrders,
+          totalRtoOrders,
+          avgRtoFreight,
+          daysSpan,
+          monthFactor,
+          weightLeakTotal,
+          rtoFreightBurn,
+          disputesCount: disputes.length,
+          openDisputes
+        };
+        currentDisputes = disputes.sort((a, b) => (b.isOpen - a.isOpen) || (b.overcharge - a.overcharge));
+
+        // Update status strip
+        const stEl = document.getElementById("csvStatus");
+        stEl.className = "status-strip ok";
+        stEl.innerHTML = `<span>Audited <strong>${escapeHtml(sourceLabel)}</strong> (${daysSpan}-day span normalized to 30-day monthly run rate).</span><span class="mono">${totalOrders} rows · ${disputes.length} weight flags</span>`;
+
+        renderCsvTables(courierStats, stateStats);
+        updateCsvKpisAndWa();
+      }
+
+      function renderCsvTables(courierStats, stateStats) {
+        const cRows = Object.entries(courierStats)
+          .filter(([, v]) => v.cod > 0)
+          .sort((a, b) => (b[1].rto / b[1].cod) - (a[1].rto / a[1].cod))
+          .slice(0, 6);
+        document.getElementById("courierTbody").innerHTML = cRows.length
+          ? cRows.map(([name, v]) => {
+              const rate = (v.rto / v.cod) * 100;
+              const cls = rate >= 28 ? "red" : rate >= 18 ? "amber" : "green";
+              return `<tr><td><strong>${escapeHtml(name)}</strong></td><td class="mono">${v.cod}</td><td><span class="pill ${cls} mono">${PCT(rate)}</span></td><td class="mono">${INR(v.burn)}</td></tr>`;
+            }).join("")
+          : `<tr><td colspan="4" style="color:var(--ink-3);">No COD rows detected in CSV.</td></tr>`;
+
+        const sRows = Object.entries(stateStats)
+          .filter(([, v]) => v.cod > 0)
+          .sort((a, b) => (b[1].rto / b[1].cod) - (a[1].rto / a[1].cod))
+          .slice(0, 6);
+        document.getElementById("stateTbody").innerHTML = sRows.length
+          ? sRows.map(([name, v]) => {
+              const rate = (v.rto / v.cod) * 100;
+              const cls = rate >= 28 ? "red" : rate >= 18 ? "amber" : "green";
+              return `<tr><td><strong>${escapeHtml(name)}</strong></td><td class="mono">${v.cod}</td><td><span class="pill ${cls} mono">${PCT(rate)}</span></td><td class="mono">${INR(v.burn)}</td></tr>`;
+            }).join("")
+          : `<tr><td colspan="4" style="color:var(--ink-3);">No state/zone data detected in CSV.</td></tr>`;
+
+        const dBody = document.getElementById("disputeTbody");
+        if (!currentDisputes.length) {
+          dBody.innerHTML = `<tr><td colspan="7" style="color:var(--ink-3);">No weight discrepancies (&gt;0.05 kg slab jump) found in this file.</td></tr>`;
+        } else {
+          dBody.innerHTML = currentDisputes.slice(0, 25).map((d) => `
+            <tr>
+              <td class="mono"><strong>${escapeHtml(d.orderId)}</strong></td>
+              <td class="mono">${escapeHtml(d.awb)}</td>
+              <td>${escapeHtml(d.courier)}</td>
+              <td class="mono">${escapeHtml(d.sku)}</td>
+              <td class="mono">${d.declaredWt ? d.declaredWt.toFixed(2) + " kg" : "—"} → <strong>${d.chargedWt ? d.chargedWt.toFixed(2) + " kg" : "—"}</strong></td>
+              <td class="mono" style="color:var(--red);font-weight:600;">${INR(d.overcharge)}</td>
+              <td><span class="pill ${d.windowTone} mono">${escapeHtml(d.windowStatus)}</span></td>
+            </tr>
+          `).join("");
+        }
+      }
+
+      function updateCsvKpisAndWa() {
+        const m = csvMetrics;
+        const waDrop = parseFloat(document.getElementById("waDropSlider").value) / 100;
+        const waCost = parseFloat(document.getElementById("waCostSlider").value);
+        const packCost = parseFloat(document.getElementById("waPackSlider").value);
+
+        document.getElementById("waDropLbl").textContent = Math.round(waDrop * 100) + "%";
+        document.getElementById("waCostLbl").textContent = "₹" + waCost.toFixed(2);
+        document.getElementById("waPackLbl").textContent = "₹" + Math.round(packCost);
+
+        const monthlyWeightLeak = m.weightLeakTotal * m.monthFactor;
+        const monthlyRtoOrders = m.totalRtoOrders * m.monthFactor;
+        const monthlyCodOrders = m.codOrders * m.monthFactor;
+        const monthlyCodRto = m.codRtoOrders * m.monthFactor;
+        const monthlyRtoBurn = (m.rtoFreightBurn + m.totalRtoOrders * packCost) * m.monthFactor;
+        const totalMonthlyLeak = monthlyWeightLeak + monthlyRtoBurn;
+
+        const rtosSaved = monthlyCodRto * waDrop;
+        const grossWaSave = rtosSaved * (m.avgRtoFreight + packCost);
+        const waSpend = monthlyCodOrders * waCost;
+        const netWaSave = Math.max(0, grossWaSave - waSpend);
+        const weightRecovered = monthlyWeightLeak * 0.75;
+        const totalRecoverable = netWaSave + weightRecovered;
+        const codRtoRate = m.codOrders > 0 ? (m.codRtoOrders / m.codOrders) * 100 : 0;
+
+        document.getElementById("kMonthlyLeak").textContent = INR(totalMonthlyLeak);
+        document.getElementById("kAnnualLeak").textContent = `${INR(totalMonthlyLeak * 12)} / year annualized`;
+        document.getElementById("kWeightLeak").textContent = INR(monthlyWeightLeak);
+        document.getElementById("kWeightCount").textContent = `${m.disputesCount} flagged (${m.openDisputes} open in 7d window)`;
+        document.getElementById("kRtoLeak").textContent = INR(monthlyRtoBurn);
+        document.getElementById("kRtoRate").textContent = `${PCT(codRtoRate)} COD RTO (${Math.round(monthlyRtoOrders)} RTOs/mo)`;
+        document.getElementById("kRecoverable").textContent = INR(totalRecoverable);
+        document.getElementById("kRecSub").textContent = `${INR(weightRecovered)} disputes + ${INR(netWaSave)} WA confirm`;
+
+        document.getElementById("waNetSave").textContent = INR(netWaSave);
+        document.getElementById("waOrdersSaved").textContent = `${Math.round(rtosSaved)} COD RTOs prevented / mo`;
+        document.getElementById("waMsgSpend").textContent = INR(waSpend);
+        const roi = waSpend > 0 ? (netWaSave / waSpend).toFixed(1) : "0";
+        document.getElementById("waRoiMultiple").textContent = `${roi}× ROI on WhatsApp cost`;
+      }
+
+      // Quick Estimator (No CSV Mode)
+      function updateQuickEstimator() {
+        const orders = parseFloat(document.getElementById("qOrders").value);
+        const codPct = parseFloat(document.getElementById("qCodPct").value) / 100;
+        const rtoPct = parseFloat(document.getElementById("qRtoPct").value) / 100;
+        const rtoCost = parseFloat(document.getElementById("qRtoCost").value);
+        const wtPct = parseFloat(document.getElementById("qWtPct").value) / 100;
+        const wtCost = parseFloat(document.getElementById("qWtCost").value);
+        const waDrop = parseFloat(document.getElementById("qWaDrop").value) / 100;
+        const wtWin = parseFloat(document.getElementById("qWtWin").value) / 100;
+
+        document.getElementById("qOrdersVal").textContent = Math.round(orders).toLocaleString("en-IN");
+        document.getElementById("qCodPctVal").textContent = Math.round(codPct * 100) + "%";
+        document.getElementById("qRtoPctVal").textContent = Math.round(rtoPct * 100) + "%";
+        document.getElementById("qRtoCostVal").textContent = INR(rtoCost);
+        document.getElementById("qWtPctVal").textContent = Math.round(wtPct * 100) + "%";
+        document.getElementById("qWtCostVal").textContent = INR(wtCost);
+        document.getElementById("qWaDropVal").textContent = Math.round(waDrop * 100) + "%";
+        document.getElementById("qWtWinVal").textContent = Math.round(wtWin * 100) + "%";
+
+        const codOrders = orders * codPct;
+        const rtoOrders = codOrders * rtoPct;
+        const rtoBurn = rtoOrders * rtoCost;
+        const wtOrders = orders * wtPct;
+        const wtBurn = wtOrders * wtCost;
+        const totalLeak = rtoBurn + wtBurn;
+
+        const waSpend = codOrders * 1.0;
+        const waNetSave = Math.max(0, (rtoOrders * waDrop * rtoCost) - waSpend);
+        const wtSave = wtBurn * wtWin;
+        const totalRec = waNetSave + wtSave;
+
+        document.getElementById("qTotalLeak").textContent = INR(totalLeak);
+        document.getElementById("qAnnualLeak").textContent = `${INR(totalLeak * 12)} / year burned`;
+        document.getElementById("qRtoBurn").textContent = INR(rtoBurn);
+        document.getElementById("qRtoOrders").textContent = `${Math.round(rtoOrders)} COD RTOs / mo`;
+        document.getElementById("qWtBurn").textContent = INR(wtBurn);
+        document.getElementById("qWtOrders").textContent = `${Math.round(wtOrders)} slab jumps / mo`;
+        document.getElementById("qRecovered").textContent = INR(totalRec);
+        document.getElementById("qNetRoi").textContent = `${INR(wtSave)} disputes + ${INR(waNetSave)} WA confirm`;
+
+        const rtoShare = totalLeak > 0 ? (rtoBurn / totalLeak) * 100 : 0;
+        const wtShare = totalLeak > 0 ? (wtBurn / totalLeak) * 100 : 0;
+        const recShare = totalLeak > 0 ? Math.min(100, (totalRec / totalLeak) * 100) : 0;
+
+        document.getElementById("qBarRtoTxt").textContent = `${PCT(rtoShare)} (${INR(rtoBurn)})`;
+        document.getElementById("qBarRto").style.width = rtoShare.toFixed(1) + "%";
+        document.getElementById("qBarWtTxt").textContent = `${PCT(wtShare)} (${INR(wtBurn)})`;
+        document.getElementById("qBarWt").style.width = wtShare.toFixed(1) + "%";
+        document.getElementById("qBarRecTxt").textContent = `${INR(totalRec)} / mo (${PCT(recShare)} of leak)`;
+        document.getElementById("qBarRec").style.width = recShare.toFixed(1) + "%";
+      }
+
+      // Download helpers
+      function triggerDownload(filename, content) {
+        const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      // Tabs
+      const tabCsv = document.getElementById("tabCsv");
+      const tabQuick = document.getElementById("tabQuick");
+      const panelCsv = document.getElementById("panelCsv");
+      const panelQuick = document.getElementById("panelQuick");
+
+      function switchTab(mode) {
+        const isCsv = mode === "csv";
+        tabCsv.classList.toggle("active", isCsv);
+        tabQuick.classList.toggle("active", !isCsv);
+        tabCsv.setAttribute("aria-selected", String(isCsv));
+        tabQuick.setAttribute("aria-selected", String(!isCsv));
+        panelCsv.classList.toggle("active", isCsv);
+        panelQuick.classList.toggle("active", !isCsv);
+      }
+      tabCsv.addEventListener("click", () => switchTab("csv"));
+      tabQuick.addEventListener("click", () => switchTab("quick"));
+
+      // File upload & drag/drop
+      const dz = document.getElementById("dropzone");
+      const fileInput = document.getElementById("fileInput");
+      function handleFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const rows = parseCSV(String(e.target.result || ""));
+          switchTab("csv");
+          analyzeRows(rows, file.name);
+        };
+        reader.readAsText(file);
+      }
+      dz.addEventListener("click", () => fileInput.click());
+      dz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
+      fileInput.addEventListener("change", (e) => handleFile(e.target.files[0]));
+      dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("drag"); });
+      dz.addEventListener("dragleave", () => dz.classList.remove("drag"));
+      dz.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dz.classList.remove("drag");
+        if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+      });
+
+      // Buttons
+      const demoCsvText = buildDemoCSV();
+      document.getElementById("btnDemo").addEventListener("click", () => {
+        switchTab("csv");
+        analyzeRows(parseCSV(demoCsvText), "Indian D2C Apparel Demo (120 Orders)");
+      });
+      document.getElementById("btnSampleDl").addEventListener("click", () => {
+        triggerDownload("clearbrook_shiprocket_demo_120_orders.csv", demoCsvText);
+      });
+      document.getElementById("btnExportDisputes").addEventListener("click", () => {
+        if (!currentDisputes.length) return;
+        const cols = ["Order ID", "AWB Code", "Courier", "SKU", "Declared Weight (kg)", "Charged Weight (kg)", "Est. Overcharge (INR)", "Dispute Window"];
+        const lines = [cols.join(",")];
+        currentDisputes.forEach((d) => {
+          lines.push([
+            d.orderId, d.awb, `"${String(d.courier).replace(/"/g, '""')}"`, d.sku,
+            d.declaredWt.toFixed(2), d.chargedWt.toFixed(2), Math.round(d.overcharge), `"${d.windowStatus}"`
+          ].join(","));
+        });
+        triggerDownload("shiprocket_weight_disputes_ready.csv", lines.join("\n"));
+      });
+
+      // Sliders
+      ["waDropSlider", "waCostSlider", "waPackSlider"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateCsvKpisAndWa);
+      });
+      ["qOrders", "qCodPct", "qRtoPct", "qRtoCost", "qWtPct", "qWtCost", "qWaDrop", "qWtWin"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateQuickEstimator);
+      });
+
+      // Initial render (preload realistic demo immediately so page is alive on first paint)
+      analyzeRows(parseCSV(demoCsvText), "Indian D2C Apparel Demo (120 Orders)");
+      updateQuickEstimator();
+    })();
+  </script>
+</body>
+</html>
