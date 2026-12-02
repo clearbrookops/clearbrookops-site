@@ -8,118 +8,70 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <title>Privacy Policy — Clearbrook Ops</title>
-  <meta name="description" content="Plain-English privacy policy for Clearbrook Ops websites, Atlassian Confluence apps, Apify Store tools, and agency services." />
+  <link rel="canonical" href="https://clearbrookops.com/privacy.html" />
+  <title>Privacy Policy &amp; Data Handling — Clearbrook Ops</title>
+  <meta name="description" content="Plain-English privacy policy and security posture for Clearbrook Ops Atlassian Cloud Forge apps (Confluence &amp; Jira), browser-local utilities, Apify Store tools, and agency services." />
+  <meta property="og:title" content="Privacy Policy & Data Handling — Clearbrook Ops" />
+  <meta property="og:description" content="How Clearbrook Ops handles data across Atlassian Forge apps, browser-local tools, Apify monitors, and agency deliverables." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://clearbrookops.com/privacy.html" />
+  <meta property="og:image" content="https://clearbrookops.com/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f1ea;
-      --bg-2: #eae6dc;
+      --bg: #f6f3ec;
+      --bg-2: #ece8de;
       --surface: #ffffff;
       --surface-2: #faf9f5;
-      --line: rgba(19, 19, 17, 0.09);
-      --line-hi: rgba(19, 19, 17, 0.2);
-      --ink: #131311;
-      --ink-2: #55524a;
-      --ink-3: #868277;
+      --line: rgba(17, 17, 15, 0.09);
+      --line-hi: rgba(17, 17, 15, 0.2);
+      --ink: #11110f;
+      --ink-2: #4b4841;
+      --ink-3: #78746a;
       --green: #166534;
-      --green-soft: rgba(22, 101, 52, 0.08);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { overflow-x: clip; }
+    html, body { overflow-x: clip; }
     body {
       background: var(--bg);
       color: var(--ink);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.62;
       -webkit-font-smoothing: antialiased;
-      overflow-x: clip;
     }
-
+    h1, h2, h3, .brand-txt { font-family: "Plus Jakarta Sans", "Inter", sans-serif; }
     main, section, header, footer, article, div { min-width: 0; }
-
     .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
-    .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 clamp(18px, 3vw, 32px); }
+    .wrap { width: 100%; max-width: 880px; margin: 0 auto; padding: 0 clamp(18px, 3vw, 32px); }
 
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(244, 241, 234, 0.9);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(246, 243, 236, 0.9);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
+    .nav-inner { min-height: 62px; padding: 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
+    .brand-txt { font-size: 0.92rem; font-weight: 700; letter-spacing: -0.025em; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.82rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); font-weight: 600; }
+    @media (max-width: 640px) { .nav-links { gap: 12px; font-size: 0.77rem; } }
 
-    .nav-inner {
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-    }
-
-    .mark {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: var(--ink);
-      color: var(--surface);
-      display: grid;
-      place-items: center;
-      font-size: 0.62rem;
-      font-weight: 600;
-    }
-
-    .brand-txt { font-size: 0.88rem; font-weight: 600; letter-spacing: -0.02em; }
-
-    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.81rem; }
-    .nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
-    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
-
-    .hero {
-      padding: clamp(44px, 6.5vh, 72px) 0 36px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .kicker {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--green);
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: clamp(1.9rem, 3.6vw, 2.65rem);
-      font-weight: 500;
-      letter-spacing: -0.038em;
-      line-height: 1.1;
-      margin-bottom: 14px;
-    }
-
-    .meta {
-      font-size: 0.78rem;
-      color: var(--ink-3);
-    }
+    .hero { padding: clamp(42px, 6.5vh, 72px) 0 36px; border-bottom: 1px solid var(--line); }
+    .kicker { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--green); font-weight: 600; margin-bottom: 14px; }
+    h1 { font-size: clamp(1.9rem, 3.6vw, 2.65rem); font-weight: 600; letter-spacing: -0.038em; line-height: 1.1; margin-bottom: 14px; }
+    .meta { font-size: 0.78rem; color: var(--ink-3); }
 
     .content-band {
       background: var(--surface);
       border-bottom: 1px solid var(--line);
       padding: clamp(36px, 5.5vh, 60px) 0;
     }
-
     .summary-box {
       border-left: 2.5px solid var(--green);
       background: var(--surface-2);
@@ -128,64 +80,24 @@
       color: var(--ink-2);
       margin-bottom: 34px;
     }
-
     .summary-box strong { color: var(--ink); font-weight: 600; }
 
-    .doc-sec {
-      padding: 24px 0;
-      border-top: 1px solid var(--line);
-    }
-
+    .doc-sec { padding: 24px 0; border-top: 1px solid var(--line); }
     .doc-sec:first-of-type { border-top: none; padding-top: 0; }
-
-    h2 {
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-      color: var(--ink);
-    }
-
-    p {
-      font-size: 0.9rem;
-      color: var(--ink-2);
-      margin-bottom: 12px;
-    }
-
+    h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 10px; color: var(--ink); }
+    p { font-size: 0.9rem; color: var(--ink-2); margin-bottom: 12px; }
     p:last-child { margin-bottom: 0; }
-
-    ul {
-      margin: 10px 0 12px 18px;
-      color: var(--ink-2);
-      font-size: 0.89rem;
-    }
-
+    ul { margin: 10px 0 12px 18px; color: var(--ink-2); font-size: 0.89rem; }
     li { margin-bottom: 7px; }
     li strong { color: var(--ink); font-weight: 600; }
-
-    code {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.8rem;
-      background: var(--bg);
-      padding: 2px 6px;
-      border-radius: 5px;
-      color: var(--ink);
-    }
-
-    a.inline { color: var(--green); text-decoration: none; font-weight: 500; }
+    code { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; background: var(--bg); padding: 2px 6px; border-radius: 5px; color: var(--ink); }
+    a.inline { color: var(--green); text-decoration: none; font-weight: 600; }
     a.inline:hover { text-decoration: underline; }
 
     footer {
-      padding: 28px 0 44px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.78rem;
-      color: var(--ink-3);
+      padding: 26px 0 40px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--ink-3);
     }
-
     footer a { color: var(--ink-2); text-decoration: none; }
     footer a:hover { color: var(--ink); }
   </style>
@@ -194,11 +106,13 @@
   <header class="topbar">
     <div class="wrap nav-inner">
       <a class="brand" href="./">
-        <span class="mark">CB</span>
+        <img src="./favicon.svg" alt="Clearbrook Ops logo" width="26" height="26" style="border-radius:6px;display:block;flex-shrink:0;" />
         <span class="brand-txt">Clearbrook Ops</span>
       </a>
       <nav class="nav-links" aria-label="Secondary">
         <a href="./">Home</a>
+        <a href="./apps.html">Atlassian Apps</a>
+        <a href="./tools.html">Tools</a>
         <a href="./support.html">Support</a>
         <a class="active" href="./privacy.html">Privacy</a>
       </nav>
@@ -208,86 +122,93 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <div class="kicker mono">Legal &amp; Data Handling</div>
+        <div class="kicker mono">Legal, Security &amp; Data Handling</div>
         <h1>Privacy Policy</h1>
-        <p class="meta mono">Effective Date: November 27, 2026 · Clearbrook Ops (clearbrookops.com)</p>
+        <p class="meta mono">Effective Date: December 2, 2026 · Clearbrook Ops (clearbrookops.com)</p>
       </div>
     </section>
 
     <section class="content-band">
       <div class="wrap">
         <div class="summary-box">
-          <strong>Plain-English Summary:</strong> Clearbrook Ops collects the minimum information required for our software and services to function. Our Confluence app runs directly inside Atlassian Forge, stores scan summaries solely inside Atlassian-hosted storage, and never sends your Confluence page content or user profiles to external Clearbrook Ops servers.
+          <strong>Plain-English Summary:</strong> Clearbrook Ops collects only the minimum information needed for our software and services to work. All four of our Atlassian Cloud apps (Confluence &amp; Jira) run natively inside Atlassian Forge, verify user permissions via <code>api.asUser()</code>, store scan findings exclusively inside Atlassian-hosted <code>@forge/kvs</code>, and never store customer tenant data on external Clearbrook Ops databases. Three of our four Forge apps run with zero external network egress (<em>Runs on Atlassian</em>).
         </div>
 
         <article class="doc-sec">
           <h2>1. Dead Link &amp; Stale Page Scanner for Confluence (Atlassian Forge)</h2>
           <p>
-            Our Confluence Cloud app is built natively on Atlassian Forge. It is designed so your workspace documentation remains inside Atlassian Cloud:
+            This Confluence Cloud app runs natively on Atlassian Forge and keeps workspace records inside Atlassian Cloud:
           </p>
           <ul>
-            <li><strong>Permissions Requested:</strong> <code>read:page:confluence</code> (read page titles, last-updated dates, and outbound URLs in the selected space), <code>read:space:confluence</code> (resolve the current space), and <code>storage:app</code> (save scan results inside Atlassian Forge storage).</li>
-            <li><strong>Zero External Data Storage:</strong> Scan results (space key, counts, broken link URLs, page titles/IDs, and stale-page dates) are stored exclusively inside Atlassian-hosted Forge Key-Value Storage (<code>@forge/kvs</code>) tied to your Confluence instance. Clearbrook Ops operates no external database for Confluence customer data.</li>
-            <li><strong>Outbound Link Verification Only:</strong> To verify whether external links are live or broken, the app sends lightweight HTTP <code>HEAD</code> (or fallback <code>GET</code>) requests directly to the external URLs listed on pages in the scanned space. Only the target URL is contacted; no Confluence page body text, attachments, user names, or email addresses are transmitted.</li>
-            <li><strong>Data Retention &amp; Deletion:</strong> Any space user with access to the app can erase stored scan findings immediately by clicking <strong>Reset</strong>. Uninstalling the app removes its Forge storage in accordance with Atlassian Cloud's lifecycle policy.</li>
+            <li><strong>Permissions &amp; User Checks:</strong> Uses <code>read:page:confluence</code>, <code>read:space:confluence</code>, and <code>storage:app</code>, enforcing live caller permission checks via <code>api.asUser()</code> before scanning.</li>
+            <li><strong>Atlassian-Hosted Storage Only:</strong> Scan summaries (space key, counts, broken link URLs, page titles/IDs, and stale-page dates) reside solely inside Atlassian Forge Key-Value Storage (<code>@forge/kvs</code>). Clearbrook Ops operates no external database for Confluence tenant data.</li>
+            <li><strong>HTTPS-Only (TLS 1.2+) Link Verification:</strong> To test whether external URLs resolve cleanly, the scanner sends lightweight <strong>HTTPS-only (TLS 1.2+)</strong> <code>HEAD</code> (or fallback <code>GET</code>) requests directly to external links found on scanned pages, with private/loopback IP ranges blocked. Page body text, attachments, and user profiles are never transmitted externally.</li>
+            <li><strong>Deletion:</strong> Click <strong>Reset</strong> inside the app to purge stored results immediately, or uninstall the app to clear Forge storage per Atlassian Cloud's lifecycle policy.</li>
           </ul>
         </article>
 
         <article class="doc-sec">
-          <h2>2. Jira Cloud Forge Apps (Stale Ticket Radar &amp; Overdue Due-Date Radar)</h2>
+          <h2>2. Zero-Egress Atlassian Forge Apps (Runs on Atlassian)</h2>
           <p>
-            Both Clearbrook Ops Jira Cloud apps (<em>Stale Issue &amp; Blocked Ticket Radar</em> and <em>Overdue &amp; Due-Date Breach Radar</em>) run 100% natively on Atlassian Forge with <strong>zero external network egress</strong>:
+            Our three zero-egress Atlassian Forge apps execute <strong>100% inside Atlassian Cloud</strong> with zero external network calls, zero external servers, and <code>api.asUser()</code> permission enforcement:
           </p>
           <ul>
-            <li><strong>Minimal Permissions:</strong> Only <code>read:jira-work</code> (read open project issues via Jira REST API v3) and <code>storage:app</code> (store latest project radar findings inside Atlassian Forge storage).</li>
-            <li><strong>Zero Data Leaves Atlassian Cloud:</strong> No issue summaries, assignees, due dates, comments, or metadata are ever transmitted outside your Atlassian Cloud environment.</li>
-            <li><strong>Instant Deletion:</strong> Click <strong>Reset</strong> in either app to delete stored project results immediately, or uninstall the app to purge Forge storage.</li>
+            <li><strong>Confluence Hygiene &amp; Orphan Stub Radar (Confluence Cloud):</strong> Declares <code>read:page:confluence</code>, <code>read:space:confluence</code>, and <code>storage:app</code>. Surfaces thin/empty stubs, abandoned v1 drafts, and duplicate/untitled pages entirely inside Atlassian Forge and <code>@forge/kvs</code>.</li>
+            <li><strong>Stale Issue &amp; Blocked Ticket Radar for Jira (Jira Cloud):</strong> Declares <code>read:jira-work</code> and <code>storage:app</code>. Flags stuck In Progress tickets, untouched open issues, and unassigned high-priority items inside Atlassian Cloud.</li>
+            <li><strong>Overdue &amp; Due-Date Breach Radar for Jira (Jira Cloud):</strong> Declares <code>read:jira-work</code> and <code>storage:app</code>. Flags overdue tickets, upcoming deadlines, and unscheduled High/Highest priority issues inside Atlassian Cloud.</li>
+            <li><strong>Instant Deletion:</strong> No Jira or Confluence issue content, assignees, or metadata ever leave your Atlassian Cloud environment. Click <strong>Reset</strong> in any app to wipe stored summaries immediately, or uninstall the app.</li>
           </ul>
         </article>
 
         <article class="doc-sec">
           <h2>3. Apify Store Data Tools</h2>
           <p>
-            Our published Apify Store Actors (<em>Greenhouse, Lever &amp; Ashby Jobs Scraper + Tech-Stack Diff</em>, <em>SaaS Pricing &amp; Plan Change Monitor</em>, and <em>NIH Grants &amp; ClinicalTrials.gov v2 Biotech Funding Monitor</em>) process only public web pages and official public JSON APIs explicitly requested by the user. Run outputs are stored inside the user's own Apify account according to Apify's platform terms and retention settings. Clearbrook Ops does not harvest, resell, or independently store end-user Apify run datasets.
+            Our published Apify Store Actors (<em>Greenhouse, Lever &amp; Ashby Jobs Scraper + Tech-Stack Diff</em>, <em>SaaS Pricing &amp; Plan Change Monitor</em>, and <em>NIH Grants &amp; ClinicalTrials.gov v2 Biotech Monitor</em>) process only public web pages and official public JSON APIs explicitly requested by the user. Run outputs are stored inside the user's own Apify account under Apify's retention settings. Clearbrook Ops does not harvest or resell user run datasets.
           </p>
         </article>
 
         <article class="doc-sec">
-          <h2>4. Website &amp; Agency Services (clearbrookops.com)</h2>
+          <h2>4. Website, Browser-Local Tools &amp; Agency Services</h2>
           <ul>
-            <li><strong>Zero Ad Tracking or Cookies:</strong> This website sets no advertising cookies, behavioral trackers, or third-party retargeting pixels.</li>
-            <li><strong>Direct Email Correspondence:</strong> If you email <a class="inline" href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a> requesting a sample pack, agency partnership, or technical support, we use your email address and message solely to reply and deliver the requested work. We never sell or rent email lists.</li>
+            <li><strong>Zero Ad Tracking or Cookies:</strong> <code>clearbrookops.com</code> sets no advertising cookies, behavioral analytics trackers, or retargeting pixels.</li>
+            <li><strong>Browser-Only CSV Processing (Shiprocket Leak Calculator):</strong> All CSV parsing and math on <a class="inline" href="./shiprocket-leak-calculator.html">shiprocket-leak-calculator.html</a> run 100% locally in JavaScript inside your browser. No order rows, customer names, phone numbers, or addresses are ever uploaded to Clearbrook Ops servers.</li>
+            <li><strong>Direct Email Correspondence:</strong> If you email <a class="inline" href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a> (agency partnerships &amp; Atlassian support) or <a class="inline" href="mailto:clearbrookops@gmail.com">clearbrookops@gmail.com</a> (optional 30-day shipping CSV audits), we use your files and email solely to deliver your requested report. We recommend stripping customer name/phone/address columns before sending any shipping CSV, and we delete audit files promptly upon request.</li>
           </ul>
         </article>
 
         <article class="doc-sec">
-          <h2>5. Security &amp; Sub-Processors</h2>
-          <p>
-            Clearbrook Ops relies on established infrastructure providers for platform hosting and communication: Atlassian Cloud (Forge app compute and storage), GitHub Pages (static website hosting), Apify (cloud Actor execution), and Google Workspace (business email).
-          </p>
+          <h2>5. Vendor Identity, Sub-Processors &amp; Vulnerability Disclosure</h2>
+          <ul>
+            <li><strong>Operator:</strong> Clearbrook Ops is an independent software and technical operations studio operated by Harsh in India (<code>IST +05:30</code>).</li>
+            <li><strong>Infrastructure Sub-Processors:</strong> Atlassian Cloud (Forge compute and <code>@forge/kvs</code> storage), GitHub Pages (static website hosting), Apify (Actor cloud execution), and Google Workspace (business email).</li>
+            <li><strong>Security &amp; Vulnerability Reporting:</strong> Report any security concern or vulnerability directly to <a class="inline" href="mailto:harsh@clearbrookops.com?subject=Security%20Disclosure">harsh@clearbrookops.com</a>. We acknowledge reports within 1 business day (≤24h Mon–Fri).</li>
+          </ul>
         </article>
 
         <article class="doc-sec">
           <h2>6. Your Rights &amp; Contact</h2>
           <p>
-            You may request access to, correction of, or deletion of any email correspondence you have sent to Clearbrook Ops at any time by writing to <a class="inline" href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a>. We respond to privacy and security inquiries within 2 business days.
+            You may request access to, correction of, or deletion of any email correspondence or audit files sent to Clearbrook Ops by writing to <a class="inline" href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a>. Support hours: Mon–Fri, 09:00–18:00 IST (1 business day / ≤24h target response).
           </p>
         </article>
       </div>
     </section>
-
-    <div class="wrap">
-      <footer>
-        <span>© 2026 Clearbrook Ops</span>
-        <span>
-          <a href="./">Home</a>
-          &nbsp;·&nbsp;
-          <a href="./support.html">Support</a>
-          &nbsp;·&nbsp;
-          <a href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a>
-        </span>
-      </footer>
-    </div>
   </main>
+
+  <div class="wrap">
+    <footer>
+      <span>© 2026 Clearbrook Ops</span>
+      <span>
+        <a href="./">Home</a> ·
+        <a href="./apps.html">Atlassian Apps</a> ·
+        <a href="./tools.html">Tools</a> ·
+        <a href="./support.html">Support</a> ·
+        <a href="./privacy.html">Privacy</a> ·
+        <a href="./terms.html">Terms</a> ·
+        <a href="./terms.html">Terms</a> ·
+        <a href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a>
+      </span>
+    </footer>
+  </div>
 </body>
 </html>

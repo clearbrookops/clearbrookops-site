@@ -8,30 +8,33 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="canonical" href="https://clearbrookops.com/shiprocket-leak-calculator.html" />
   <title>Indian D2C Shiprocket Weight &amp; COD-RTO Leak Calculator — Clearbrook Ops</title>
-  <meta name="description" content="Free 100% client-side Indian D2C logistics leak calculator. Audit Shiprocket weight discrepancies (inside the 7-day auto-accept window), COD-RTO freight burn, and WhatsApp COD confirmation savings locally in your browser." />
+  <meta name="description" content="Free 100% client-side Indian D2C logistics leak calculator. Audit Shiprocket weight discrepancies (inside the 7-working-day auto-accept window), COD-RTO freight burn, and WhatsApp COD confirmation savings locally in your browser." />
   <meta property="og:title" content="Indian D2C Shiprocket Weight & COD-RTO Leak Calculator — Clearbrook Ops" />
   <meta property="og:description" content="Find hidden Shiprocket weight-slab overcharges and COD-RTO freight leaks in 30 seconds. Zero upload — 100% processed locally in your browser." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://clearbrookops.com/shiprocket-leak-calculator.html" />
+  <meta property="og:image" content="https://clearbrookops.com/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f1ea;
-      --bg-2: #eae6dc;
+      --bg: #f6f3ec;
+      --bg-2: #ece8de;
       --surface: #ffffff;
       --surface-2: #faf9f5;
       --dark: #11110f;
       --dark-2: #191916;
-      --line: rgba(19, 19, 17, 0.09);
-      --line-hi: rgba(19, 19, 17, 0.22);
-      --ink: #131311;
-      --ink-2: #55524a;
-      --ink-3: #868277;
+      --line: rgba(17, 17, 15, 0.09);
+      --line-hi: rgba(17, 17, 15, 0.22);
+      --ink: #11110f;
+      --ink-2: #4b4841;
+      --ink-3: #78746a;
       --green: #166534;
-      --green-mid: #1a7a40;
+      --green-mid: #15803d;
       --green-soft: rgba(22, 101, 52, 0.09);
       --amber: #92400e;
       --amber-soft: rgba(180, 83, 9, 0.1);
@@ -49,6 +52,7 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
+    h1, h2, h3, .brand-txt { font-family: "Plus Jakarta Sans", "Inter", sans-serif; }
     main, section, header, footer, article, aside, div { min-width: 0; }
     .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
     .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 clamp(18px, 3vw, 36px); }
@@ -56,19 +60,14 @@
     /* Sticky Header */
     .topbar {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(244, 241, 234, 0.9);
+      background: rgba(246, 243, 236, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
-    .nav-inner { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-    .mark {
-      width: 24px; height: 24px; border-radius: 6px;
-      background: var(--ink); color: var(--surface);
-      display: grid; place-items: center; font-size: 0.62rem; font-weight: 600;
-    }
-    .brand-txt { font-size: 0.88rem; font-weight: 600; letter-spacing: -0.02em; }
+    .nav-inner { min-height: 62px; padding: 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
+    .brand-txt { font-size: 0.92rem; font-weight: 700; letter-spacing: -0.025em; }
     .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.81rem; }
     .nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
     .nav-links a:hover { color: var(--ink); }
@@ -258,86 +257,94 @@
     }
     @media (max-width: 560px) {
       .kpi-grid { grid-template-columns: 1fr; }
-      .nav-links a:not(.nav-btn) { display: none; }
+      .nav-links { gap: 10px; font-size: 0.76rem; }
+      .nav-links a.hide-xs { display: none; }
+      .tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .tab-btn { padding: 8px 10px; font-size: 0.76rem; text-align: center; }
+      .quick-actions { width: 100%; }
+      .quick-actions .btn { flex: 1 1 auto; justify-content: center; font-size: 0.76rem; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap nav-inner">
-      <a class="brand" href="./index.html">
-        <img src="./favicon.svg" alt="Clearbrook Ops logo" width="24" height="24" style="border-radius:6px;display:block;flex-shrink:0;" />
+      <a class="brand" href="./">
+        <img src="./favicon.svg" alt="Clearbrook Ops logo" width="26" height="26" style="border-radius:6px;display:block;flex-shrink:0;" />
         <span class="brand-txt">Clearbrook Ops</span>
       </a>
-      <nav class="nav-links">
-        <a href="./index.html">Home</a>
-        <a href="./pricing-radar.html">Pricing Radar</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./" class="hide-xs">Home</a>
+        <a href="./tools.html">Tools</a>
+        <a href="./pricing-radar.html" class="hide-xs">Pricing Radar</a>
         <a href="#audit-cta" class="nav-btn">Free 30-Day Audit</a>
       </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="wrap">
-      <div class="badge-row">
-        <span class="kicker mono">Indian D2C Logistics Tool · Free</span>
-        <span class="privacy-pill"><span class="dot"></span>100% Local Browser Processing — Zero CSV Upload</span>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="badge-row">
+          <span class="kicker mono">Indian D2C Logistics Tool · Free</span>
+          <span class="privacy-pill"><span class="dot"></span>100% Local Browser Processing — Zero CSV Upload</span>
+        </div>
+        <h1>Shiprocket Weight Discrepancy &amp; COD-RTO Leak Calculator</h1>
+        <p class="lead">
+          Drop your Shiprocket, NimbusPost, Pickrr, or Delhivery shipping export CSV (or use the quick estimator below) to spot <strong>weight-slab overcharges before the 7-working-day auto-accept window closes</strong>, measure monthly RTO freight burn, and simulate WhatsApp COD-confirmation recovery.
+        </p>
+        <div class="mode-bar">
+          <div class="tabs" role="tablist">
+            <button id="tabCsv" class="tab-btn active" type="button" role="tab" aria-selected="true">1. Audit Shipping CSV</button>
+            <button id="tabQuick" class="tab-btn" type="button" role="tab" aria-selected="false">2. Quick Estimate (No CSV)</button>
+          </div>
+          <div class="quick-actions">
+            <button id="btnDemo" class="btn btn-primary" type="button">Load 120-Order Sample Batch</button>
+            <button id="btnSampleDl" class="btn" type="button">Download Sample CSV</button>
+          </div>
+        </div>
       </div>
-      <h1>Shiprocket Weight Discrepancy &amp; COD-RTO Leak Calculator</h1>
-      <p class="lead">
-        Drop your Shiprocket, NimbusPost, Pickrr, or Delhivery shipping export CSV (or use the quick estimator below) to spot <strong>weight-slab overcharges before the 7-working-day auto-accept window closes</strong>, measure monthly COD-RTO freight burn, and simulate WhatsApp COD-confirmation recovery.
-      </p>
-      <div class="mode-bar">
-        <div class="tabs" role="tablist">
-          <button id="tabCsv" class="tab-btn active" type="button" role="tab" aria-selected="true">1. Audit Shipping CSV</button>
-          <button id="tabQuick" class="tab-btn" type="button" role="tab" aria-selected="false">2. Quick Estimate (No CSV)</button>
-        </div>
-        <div class="quick-actions">
-          <button id="btnDemo" class="btn btn-primary" type="button">Load Demo Indian Apparel CSV (120 Orders)</button>
-          <button id="btnSampleDl" class="btn" type="button">Download Sample CSV</button>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <main class="band">
-    <div class="wrap">
-      <!-- MODE 1: CSV UPLOAD & AUDIT -->
-      <section id="panelCsv" class="panel active" aria-label="CSV Audit Mode">
-        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload shipping CSV file">
-          <input id="fileInput" type="file" accept=".csv,text/csv" style="display:none;" />
-          <div class="dz-title">Drop your Shiprocket / courier CSV here, or click to select</div>
-          <div class="dz-sub">Auto-maps Shiprocket columns: Order ID, AWB, Courier, Payment Mode (COD/Prepaid), Status (Delivered/RTO), Entered vs Charged Weight, Freight &amp; RTO Charges, State, Pincode, SKU.</div>
-          <div class="dz-meta mono">Runs 100% offline in JavaScript inside your browser · Customer PII never leaves your laptop</div>
-        </div>
+    <section class="band">
+      <div class="wrap">
+        <!-- MODE 1: CSV UPLOAD & AUDIT -->
+        <div id="panelCsv" class="panel active" aria-label="CSV Audit Mode">
+          <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">CSV Logistics Audit Results</h2>
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload shipping CSV file">
+            <input id="fileInput" type="file" accept=".csv,text/csv" style="display:none;" />
+            <div class="dz-title">Drop your Shiprocket / courier CSV here, or click to select</div>
+            <div class="dz-sub">Auto-maps Shiprocket columns: Order ID, AWB, Courier, Payment Mode (COD/Prepaid), Status (Delivered/RTO), Entered vs Charged Weight, Freight &amp; RTO Charges, State, Pincode, SKU.</div>
+            <div class="dz-meta mono">Runs 100% offline in JavaScript inside your browser · Customer PII never leaves your laptop</div>
+          </div>
 
-        <div id="csvStatus" class="status-strip">
-          <span>Showing <strong>120-order Indian D2C Apparel Demo Dataset</strong> — drop your own Shiprocket CSV above to audit your real store.</span>
-          <span class="mono" id="csvRowsTag">120 rows parsed</span>
-        </div>
+          <div id="csvStatus" class="status-strip">
+            <span>Showing <strong>120-order Indian D2C Apparel Demo Dataset</strong> — drop your own Shiprocket CSV above to audit your real store.</span>
+            <span class="mono" id="csvRowsTag">120 rows parsed</span>
+          </div>
 
-        <div class="kpi-grid" id="csvKpis">
-          <div class="kpi danger">
-            <div class="kpi-label">Est. Monthly Logistics Leak</div>
-            <div class="kpi-num mono" id="kMonthlyLeak">₹0</div>
-            <div class="kpi-sub" id="kAnnualLeak">₹0 / year annualized</div>
+          <div class="kpi-grid" id="csvKpis">
+            <div class="kpi danger">
+              <div class="kpi-label">Est. Monthly Logistics Leak</div>
+              <div class="kpi-num mono" id="kMonthlyLeak">₹0</div>
+              <div class="kpi-sub" id="kAnnualLeak">₹0 / year annualized</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Weight Discrepancy Overcharge</div>
+              <div class="kpi-num mono" id="kWeightLeak">₹0</div>
+              <div class="kpi-sub" id="kWeightCount">0 flagged (0 open &lt;7 working days)</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Total RTO Freight Burn (Incl. Prepaid)</div>
+              <div class="kpi-num mono" id="kRtoLeak">₹0</div>
+              <div class="kpi-sub" id="kRtoRate">0% COD RTO rate</div>
+            </div>
+            <div class="kpi good">
+              <div class="kpi-label">Recoverable / Mo (Disputes + WA)</div>
+              <div class="kpi-num mono" id="kRecoverable">₹0</div>
+              <div class="kpi-sub" id="kRecSub">Weight disputes + COD confirm</div>
+            </div>
           </div>
-          <div class="kpi">
-            <div class="kpi-label">Weight Discrepancy Overcharge</div>
-            <div class="kpi-num mono" id="kWeightLeak">₹0</div>
-            <div class="kpi-sub" id="kWeightCount">0 flagged orders (0 open &lt;7d)</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-label">COD-RTO Freight Burn</div>
-            <div class="kpi-num mono" id="kRtoLeak">₹0</div>
-            <div class="kpi-sub" id="kRtoRate">0% COD RTO rate</div>
-          </div>
-          <div class="kpi good">
-            <div class="kpi-label">Recoverable / Mo (Disputes + WA)</div>
-            <div class="kpi-num mono" id="kRecoverable">₹0</div>
-            <div class="kpi-sub" id="kRecSub">Weight disputes + COD confirm</div>
-          </div>
-        </div>
 
         <!-- WhatsApp COD Confirmation Recovery Simulator (linked live to CSV COD metrics) -->
         <div class="wa-box">
@@ -418,16 +425,17 @@
                 <th>SKU</th>
                 <th>Declared → Charged</th>
                 <th>Est. Overcharge</th>
-                <th>7-Day Window</th>
+                <th>7-Working-Day Window</th>
               </tr>
             </thead>
             <tbody id="disputeTbody"></tbody>
           </table>
         </div>
-      </section>
+      </div>
 
       <!-- MODE 2: QUICK ESTIMATE (NO CSV) -->
-      <section id="panelQuick" class="panel" aria-label="Quick Estimate Mode">
+      <div id="panelQuick" class="panel" aria-label="Quick Estimate Mode">
+        <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Quick Logistics Leak Estimator</h2>
         <div class="grid-2">
           <div class="card">
             <h3>Store Volume &amp; COD Profile</h3>
@@ -534,35 +542,42 @@
             <div class="bar-track"><div class="bar-fill green" id="qBarRec" style="width:0%"></div></div>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="audit-cta" class="cta-band">
+      <div class="wrap cta-flex">
+        <div>
+          <h2>Want a Free 30-Day Historical Shiprocket Leak Audit?</h2>
+          <p>
+            Send your last 30 days of Shiprocket Weight Discrepancy + Order/Remittance CSVs (strip customer phone/address columns first if you prefer). Within 48 hours we return a ready-to-file weight-dispute evidence sheet + courier &amp; pincode RTO kill-list — zero dashboard logins required.
+          </p>
+          <div class="cta-note mono">Automated 48-hr dispute protection: From ₹10,000/mo or pure No-Savings-No-Fee (25% of recovered weight disputes) · UPI / NEFT · Zero admin logins</div>
+        </div>
+        <div>
+          <a class="btn-cream" href="mailto:clearbrookops@gmail.com?subject=Free%2030-Day%20Shiprocket%20Leak%20Audit&amp;body=Hi%20Harsh%2C%0A%0AOur%20D2C%20brand%20ships%20around%20____%20orders%2Fmonth%20on%20Shiprocket%20(COD%20share%20~___%25).%20We%27d%20like%20to%20run%20the%20free%2030-day%20leak%20audit.%0A%0ABrand%20URL%3A%20">
+            Request Free 30-Day Audit →
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <section id="audit-cta" class="cta-band">
-    <div class="wrap cta-flex">
-      <div>
-        <h2>Want a Free 30-Day Historical Shiprocket Leak Audit?</h2>
-        <p>
-          Send your last 30 days of Shiprocket Weight Discrepancy + Order/Remittance CSVs (strip customer phone/address columns first if you prefer). Within 48 hours we return a ready-to-file weight-dispute evidence sheet + courier &amp; pincode RTO kill-list — zero dashboard logins required.
-        </p>
-        <div class="cta-note mono">Ongoing 48-hr automated dispute protection: ₹15,000/mo or No-Savings-No-Fee · UPI / NEFT · Zero CMS/admin access needed</div>
+  <div class="wrap">
+    <footer>
+      <div>© 2026 Clearbrook Ops · Privacy-first offline logistics &amp; B2B ops tools.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;">
+        <a href="./">Home</a>
+        <a href="./apps.html">Atlassian Apps</a>
+        <a href="./tools.html">Tools</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="mailto:clearbrookops@gmail.com">clearbrookops@gmail.com</a>
       </div>
-      <div>
-        <a class="btn-cream" href="mailto:clearbrookops@gmail.com?subject=Free%2030-Day%20Shiprocket%20Leak%20Audit&amp;body=Hi%20Harsh%2C%0A%0AOur%20D2C%20brand%20ships%20around%20____%20orders%2Fmonth%20on%20Shiprocket%20(COD%20share%20~___%25).%20We%27d%20like%20to%20run%20the%20free%2030-day%20leak%20audit.%0A%0ABrand%20URL%3A%20">
-          Request Free 30-Day Audit →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <footer class="wrap">
-    <div>© 2026 Clearbrook Ops · Privacy-first offline logistics &amp; B2B ops tools.</div>
-    <div style="display:flex;gap:18px;">
-      <a href="./index.html">Home</a>
-      <a href="./privacy.html">Privacy</a>
-      <a href="./support.html">Support</a>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <script>
     (function () {
@@ -775,7 +790,7 @@
           }
 
           const isCod = payRaw.includes("cod") || payRaw.includes("cash");
-          const isRto = statusRaw.includes("rto") || statusRaw.includes("return") || statusRaw.includes("undelivered");
+          const isRto = /\brto\b|return\s+to\s+origin/i.test(statusRaw);
 
           const fwd = cFwd ? parseNum(r[cFwd], 65) : 65;
           const rtoChg = cRtoChg ? parseNum(r[cRtoChg], isRto ? 55 : 0) : (isRto ? 55 : 0);
@@ -816,8 +831,14 @@
             let windowStatus = "Check Portal";
             let windowTone = "neutral";
             if (ageDays !== null) {
-              if (ageDays <= 9) { windowStatus = `OPEN (~${Math.max(1, 9 - ageDays)}d left)`; windowTone = "red"; }
-              else { windowStatus = `Auto-Accepted (${ageDays}d ago)`; windowTone = "amber"; }
+              if (ageDays <= 9) {
+                const wdLeft = Math.max(1, 7 - Math.floor((ageDays * 5) / 7));
+                windowStatus = `OPEN (~${wdLeft} wd left)`;
+                windowTone = "red";
+              } else {
+                windowStatus = `Auto-Accepted (${ageDays}d ago)`;
+                windowTone = "amber";
+              }
             }
             disputes.push({
               orderId, awb, courier, sku,
@@ -854,8 +875,11 @@
 
         // Update status strip
         const stEl = document.getElementById("csvStatus");
+        const isWeightOnly = (cPay === null && cStatus === null);
         stEl.className = "status-strip ok";
-        stEl.innerHTML = `<span>Audited <strong>${escapeHtml(sourceLabel)}</strong> (${daysSpan}-day span normalized to 30-day monthly run rate).</span><span class="mono">${totalOrders} rows · ${disputes.length} weight flags</span>`;
+        stEl.innerHTML = isWeightOnly
+          ? `<span>Audited <strong>${escapeHtml(sourceLabel)}</strong> as a <strong>Weight-Discrepancy CSV</strong> (upload an Orders/Remittance export to also compute COD-RTO burn).</span><span class="mono">${totalOrders} rows · ${disputes.length} weight flags</span>`
+          : `<span>Audited <strong>${escapeHtml(sourceLabel)}</strong> (${daysSpan}-day span normalized to 30-day monthly run rate).</span><span class="mono">${totalOrders} rows · ${disputes.length} weight flags</span>`;
 
         renderCsvTables(courierStats, stateStats);
         updateCsvKpisAndWa();
@@ -932,9 +956,9 @@
         document.getElementById("kMonthlyLeak").textContent = INR(totalMonthlyLeak);
         document.getElementById("kAnnualLeak").textContent = `${INR(totalMonthlyLeak * 12)} / year annualized`;
         document.getElementById("kWeightLeak").textContent = INR(monthlyWeightLeak);
-        document.getElementById("kWeightCount").textContent = `${m.disputesCount} flagged (${m.openDisputes} open in 7d window)`;
+        document.getElementById("kWeightCount").textContent = `${m.disputesCount} flagged (${m.openDisputes} open in 7-wd window)`;
         document.getElementById("kRtoLeak").textContent = INR(monthlyRtoBurn);
-        document.getElementById("kRtoRate").textContent = `${PCT(codRtoRate)} COD RTO (${Math.round(monthlyRtoOrders)} RTOs/mo)`;
+        document.getElementById("kRtoRate").textContent = `${PCT(codRtoRate)} COD RTO (${Math.round(monthlyRtoOrders)} total RTOs/mo)`;
         document.getElementById("kRecoverable").textContent = INR(totalRecoverable);
         document.getElementById("kRecSub").textContent = `${INR(weightRecovered)} disputes + ${INR(netWaSave)} WA confirm`;
 

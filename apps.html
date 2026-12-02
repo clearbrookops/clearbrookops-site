@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="canonical" href="https://clearbrookops.com/apps.html" />
+  <title>Atlassian Cloud Apps — Forge Documentation &amp; Security | Clearbrook Ops</title>
+  <meta name="description" content="Enterprise-ready Atlassian Forge apps for Confluence Cloud and Jira Cloud by Clearbrook Ops. Built for minimal permissions, user-scoped access checks, and zero external data storage." />
+  <meta property="og:title" content="Atlassian Cloud Apps — Clearbrook Ops" />
+  <meta property="og:description" content="Four Atlassian Forge apps for Confluence Cloud and Jira Cloud with native @forge/kvs storage and Runs on Atlassian zero-egress options." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://clearbrookops.com/apps.html" />
+  <meta property="og:image" content="https://clearbrookops.com/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --bg-2: #ece8de;
+      --surface: #ffffff;
+      --surface-2: #faf9f5;
+      --dark: #11110f;
+      --line: rgba(17, 17, 15, 0.09);
+      --line-hi: rgba(17, 17, 15, 0.22);
+      --ink: #11110f;
+      --ink-2: #4b4841;
+      --ink-3: #78746a;
+      --green: #166534;
+      --green-soft: rgba(22, 101, 52, 0.09);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: clip; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .brand-txt { font-family: "Plus Jakarta Sans", "Inter", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+    main, section, header, footer, article, div { min-width: 0; }
+    .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 clamp(18px, 3vw, 32px); }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(246, 243, 236, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { min-height: 62px; padding: 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
+    .brand-txt { font-size: 0.92rem; font-weight: 700; letter-spacing: -0.025em; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.82rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); font-weight: 600; }
+    @media (max-width: 640px) {
+      .nav-links { gap: 12px; font-size: 0.77rem; }
+      .brand-txt { font-size: 0.86rem; }
+    }
+
+    .hero { padding: clamp(42px, 6.5vh, 72px) 0 38px; border-bottom: 1px solid var(--line); }
+    .kicker { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--green); font-weight: 600; margin-bottom: 14px; }
+    h1 { font-size: clamp(1.95rem, 3.6vw, 2.75rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.09; margin-bottom: 14px; max-width: 760px; }
+    .lead { font-size: 0.96rem; color: var(--ink-2); max-width: 660px; margin-bottom: 22px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 17px;
+      border-radius: 8px; font-size: 0.83rem; font-weight: 600; text-decoration: none;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-dark { background: var(--ink); color: var(--surface); }
+    .btn-dark:hover { background: #292924; }
+    .btn-line { background: var(--surface); color: var(--ink); border-color: var(--line-hi); }
+    .btn-line:hover { border-color: var(--ink); }
+
+    .band-white { background: var(--surface); border-bottom: 1px solid var(--line); padding: clamp(40px, 6vh, 64px) 0; }
+    .band-stone { padding: clamp(40px, 6vh, 64px) 0; border-bottom: 1px solid var(--line); }
+    .sec-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink-3); margin-bottom: 8px; }
+    h2 { font-size: clamp(1.4rem, 2.5vw, 1.85rem); font-weight: 600; letter-spacing: -0.03em; margin-bottom: 22px; }
+
+    .app-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    @media (max-width: 760px) { .app-grid { grid-template-columns: 1fr; } }
+
+    .app-card {
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .app-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .app-plat { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-3); font-weight: 600; }
+    .pill { font-size: 0.68rem; font-weight: 600; padding: 3px 9px; border-radius: 99px; }
+    .pill.green { background: var(--green-soft); color: var(--green); }
+    .pill.neutral { background: var(--bg-2); color: var(--ink-2); }
+    .app-card h3 { font-size: 1.08rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .app-card p { font-size: 0.86rem; color: var(--ink-2); margin-bottom: 12px; }
+    .scope-row { font-size: 0.74rem; color: var(--ink-3); }
+    code { font-family: "JetBrains Mono", monospace; font-size: 0.76rem; background: var(--bg); padding: 2px 6px; border-radius: 5px; color: var(--ink); }
+    .link-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.8rem; padding-top: 12px; border-top: 1px solid var(--line); }
+    .link-row a { color: var(--green); text-decoration: none; font-weight: 600; }
+    .link-row a:hover { text-decoration: underline; }
+
+    .sec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 760px) { .sec-grid { grid-template-columns: 1fr; } }
+    .sec-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+    .sec-card h3 { font-size: 0.96rem; font-weight: 600; margin-bottom: 6px; }
+    .sec-card p { font-size: 0.84rem; color: var(--ink-2); }
+
+    footer {
+      padding: 26px 0 40px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--ink-3);
+    }
+    footer a { color: var(--ink-2); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./">
+        <img src="./favicon.svg" alt="Clearbrook Ops logo" width="26" height="26" style="border-radius:6px;display:block;flex-shrink:0;" />
+        <span class="brand-txt">Clearbrook Ops</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./">Home</a>
+        <a class="active" href="./apps.html">Atlassian Apps</a>
+        <a href="./tools.html">Tools</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker mono">Atlassian Marketplace · Built on Forge</div>
+        <h1>Atlassian Cloud Apps for Confluence &amp; Jira</h1>
+        <p class="lead">
+          Lightweight, read-only hygiene and deadline radars built natively on Atlassian Forge. Every app verifies user permissions via <code>api.asUser()</code> before scanning, stores findings solely inside Atlassian-hosted <code>@forge/kvs</code>, and runs with minimal scopes.
+        </p>
+        <div class="actions">
+          <a class="btn btn-dark" href="./support.html">Support &amp; Quick Start</a>
+          <a class="btn btn-line" href="./privacy.html">Security &amp; Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-white">
+      <div class="wrap">
+        <div class="sec-tag mono">4 Forge Applications</div>
+        <h2>Confluence Cloud &amp; Jira Cloud Suite</h2>
+
+        <div class="app-grid">
+          <article class="app-card">
+            <div>
+              <div class="app-top">
+                <span class="app-plat mono">Confluence Cloud</span>
+                <span class="pill green mono">Zero-Egress Forge · Runs on Atlassian Eligible</span>
+              </div>
+              <h3>Confluence Hygiene &amp; Orphan Stub Radar</h3>
+              <p>Detects empty/thin stub pages (&lt;25 / &lt;50 / &lt;100 words), abandoned single-version drafts (90d / 180d / 365d), and duplicate or untitled clutter across any space with CSV export.</p>
+              <div class="scope-row mono">Scopes: <code>read:page:confluence</code> · <code>read:space:confluence</code> · <code>storage:app</code></div>
+            </div>
+            <div class="link-row mono">
+              <a href="./confluence-hygiene.html">Documentation →</a>
+              <a href="./privacy.html">Privacy Policy →</a>
+            </div>
+          </article>
+
+          <article class="app-card">
+            <div>
+              <div class="app-top">
+                <span class="app-plat mono">Confluence Cloud</span>
+                <span class="pill neutral mono">Atlassian Forge · TLS 1.2+ Checks</span>
+              </div>
+              <h3>Dead Link &amp; Stale Page Scanner</h3>
+              <p>Audits outbound HTTPS links (TLS 1.2+) inside Confluence spaces in async 8-page batches, flags definitive 400/404/410/5xx/DNS failures and stale pages (90–365d), and exports clean CSVs.</p>
+              <div class="scope-row mono">Scopes: <code>read:page:confluence</code> · <code>read:space:confluence</code> · <code>storage:app</code></div>
+            </div>
+            <div class="link-row mono">
+              <a href="./dead-link-scanner.html">Documentation →</a>
+              <a href="./privacy.html">Privacy Policy →</a>
+            </div>
+          </article>
+
+          <article class="app-card">
+            <div>
+              <div class="app-top">
+                <span class="app-plat mono">Jira Cloud</span>
+                <span class="pill green mono">Zero-Egress Forge · Runs on Atlassian Eligible</span>
+              </div>
+              <h3>Stale Issue &amp; Blocked Ticket Radar</h3>
+              <p>Surfaces stuck In Progress tickets, untouched open backlog issues (14d / 30d / 60d), and unassigned High/Highest priority risks inside any Jira project sidebar.</p>
+              <div class="scope-row mono">Scopes: <code>read:jira-work</code> · <code>storage:app</code></div>
+            </div>
+            <div class="link-row mono">
+              <a href="./jira-radar.html">Documentation →</a>
+              <a href="./privacy.html">Privacy Policy →</a>
+            </div>
+          </article>
+
+          <article class="app-card">
+            <div>
+              <div class="app-top">
+                <span class="app-plat mono">Jira Cloud</span>
+                <span class="pill green mono">Zero-Egress Forge · Runs on Atlassian Eligible</span>
+              </div>
+              <h3>Overdue &amp; Due-Date Breach Radar</h3>
+              <p>Tracks overdue open tickets, upcoming deadlines (3 / 7 / 14 days), and unscheduled High/Highest priority issues with instant click-through and CSV export.</p>
+              <div class="scope-row mono">Scopes: <code>read:jira-work</code> · <code>storage:app</code></div>
+            </div>
+            <div class="link-row mono">
+              <a href="./due-date-radar.html">Documentation →</a>
+              <a href="./privacy.html">Privacy Policy →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-stone">
+      <div class="wrap">
+        <div class="sec-tag mono">Enterprise Architecture</div>
+        <h2>Security &amp; Support Standards</h2>
+        <div class="sec-grid">
+          <div class="sec-card">
+            <h3>User-Scoped Access</h3>
+            <p>Every resolver verifies the caller's live Jira project or Confluence space permissions via <code>api.asUser()</code> prior to reading workspace data.</p>
+          </div>
+          <div class="sec-card">
+            <h3>Atlassian-Hosted Storage</h3>
+            <p>Scan summaries reside exclusively inside Atlassian Forge <code>@forge/kvs</code>. No external Clearbrook Ops databases store customer tenant records.</p>
+          </div>
+          <div class="sec-card">
+            <h3>Direct Support SLA</h3>
+            <p>Email <a href="mailto:harsh@clearbrookops.com" style="color:var(--green);font-weight:600;text-decoration:none;">harsh@clearbrookops.com</a> — Mon–Fri, 09:00–18:00 IST (1 business day / ≤24h target response).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <span>© 2026 Clearbrook Ops</span>
+      <span>
+        <a href="./">Home</a> ·
+        <a href="./apps.html">Atlassian Apps</a> ·
+        <a href="./tools.html">Tools</a> ·
+        <a href="./support.html">Support</a> ·
+        <a href="./privacy.html">Privacy</a> ·
+        <a href="./terms.html">Terms</a> ·
+        <a href="./terms.html">Terms</a> ·
+        <a href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

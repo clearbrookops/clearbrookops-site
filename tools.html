@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="canonical" href="https://clearbrookops.com/tools.html" />
+  <title>Public Tools &amp; Data Monitors — Clearbrook Ops</title>
+  <meta name="description" content="Free live B2B SaaS Pricing Radar, offline browser-side Indian D2C Shiprocket Leak Calculator, and pay-per-run Apify Store monitoring actors built by Clearbrook Ops." />
+  <meta property="og:title" content="Public Tools & Data Monitors — Clearbrook Ops" />
+  <meta property="og:description" content="Live B2B SaaS Pricing Radar, browser-only D2C Shiprocket Leak Calculator, and 3 Apify Store monitors." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://clearbrookops.com/tools.html" />
+  <meta property="og:image" content="https://clearbrookops.com/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --bg-2: #ece8de;
+      --surface: #ffffff;
+      --surface-2: #faf9f5;
+      --dark: #11110f;
+      --line: rgba(17, 17, 15, 0.09);
+      --line-hi: rgba(17, 17, 15, 0.22);
+      --ink: #11110f;
+      --ink-2: #4b4841;
+      --ink-3: #78746a;
+      --green: #166534;
+      --green-soft: rgba(22, 101, 52, 0.09);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: clip; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .brand-txt { font-family: "Plus Jakarta Sans", "Inter", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+    main, section, header, footer, article, div { min-width: 0; }
+    .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 clamp(18px, 3vw, 32px); }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(246, 243, 236, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { min-height: 62px; padding: 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
+    .brand-txt { font-size: 0.92rem; font-weight: 700; letter-spacing: -0.025em; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.82rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); font-weight: 600; }
+    @media (max-width: 640px) { .nav-links { gap: 12px; font-size: 0.77rem; } }
+
+    .hero { padding: clamp(42px, 6.5vh, 72px) 0 38px; border-bottom: 1px solid var(--line); }
+    .kicker { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--green); font-weight: 600; margin-bottom: 14px; }
+    h1 { font-size: clamp(1.95rem, 3.6vw, 2.75rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.09; margin-bottom: 14px; max-width: 760px; }
+    .lead { font-size: 0.96rem; color: var(--ink-2); max-width: 650px; }
+
+    .band-white { background: var(--surface); border-bottom: 1px solid var(--line); padding: clamp(40px, 6vh, 64px) 0; }
+    .band-stone { padding: clamp(40px, 6vh, 64px) 0; border-bottom: 1px solid var(--line); }
+    .sec-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink-3); margin-bottom: 8px; }
+    h2 { font-size: clamp(1.4rem, 2.5vw, 1.85rem); font-weight: 600; letter-spacing: -0.03em; margin-bottom: 22px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .card-white { background: var(--surface); }
+    .pill { display: inline-block; font-size: 0.68rem; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--green-soft); color: var(--green); margin-bottom: 10px; }
+    .card h3 { font-size: 1.06rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .card p { font-size: 0.86rem; color: var(--ink-2); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px;
+      border-radius: 8px; font-size: 0.81rem; font-weight: 600; text-decoration: none;
+      background: var(--ink); color: var(--surface); align-self: flex-start;
+    }
+    .btn:hover { background: #292924; }
+    .link-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.8rem; padding-top: 12px; border-top: 1px solid var(--line); }
+    .link-row a { color: var(--green); text-decoration: none; font-weight: 600; }
+    .link-row a:hover { text-decoration: underline; }
+
+    footer {
+      padding: 26px 0 40px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--ink-3);
+    }
+    footer a { color: var(--ink-2); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./">
+        <img src="./favicon.svg" alt="Clearbrook Ops logo" width="26" height="26" style="border-radius:6px;display:block;flex-shrink:0;" />
+        <span class="brand-txt">Clearbrook Ops</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./">Home</a>
+        <a href="./apps.html">Atlassian Apps</a>
+        <a class="active" href="./tools.html">Tools</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker mono">Free Web Utilities &amp; Public Data Monitors</div>
+        <h1>Public Tools Built by Clearbrook Ops</h1>
+        <p class="lead">
+          Alongside white-label AI-search agency packs and Atlassian Cloud apps, we publish browser-first diagnostic utilities and fast HTTP/JSON data monitors on Apify Store.
+        </p>
+      </div>
+    </section>
+
+    <section class="band-white">
+      <div class="wrap">
+        <div class="sec-tag mono">Free Interactive Web Tools</div>
+        <h2>Live Utilities (Zero Login Required)</h2>
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <span class="pill mono">Weekly Snapshot</span>
+              <h3>Live B2B SaaS Pricing Radar</h3>
+              <p>Automated weekly tracker indexing public <code>/pricing</code> pages, plan tiers, and free/enterprise flags across leading B2B SaaS vendors.</p>
+            </div>
+            <a class="btn" href="./pricing-radar.html">Open Pricing Radar →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="pill mono">100% Browser-Side · India D2C</span>
+              <h3>Shiprocket Weight &amp; COD-RTO Leak Calculator</h3>
+              <p>Audit Shiprocket/courier CSVs locally inside your browser (zero server upload) to catch 7-day weight slab disputes, worst RTO couriers, and WhatsApp COD confirmation savings.</p>
+            </div>
+            <a class="btn" href="./shiprocket-leak-calculator.html">Open Leak Calculator →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-stone">
+      <div class="wrap">
+        <div class="sec-tag mono">Apify Store · Pay-Per-Run &amp; MCP Ready</div>
+        <h2>Automated B2B Signal Monitors</h2>
+        <div class="grid-3">
+          <article class="card card-white">
+            <div>
+              <h3>Jobs &amp; Tech-Stack Diff Monitor</h3>
+              <p>Extracts live roles from Greenhouse, Lever, and Ashby career boards, detects 30+ stack keywords, and diffs new vs. reposted openings.</p>
+            </div>
+            <div class="link-row mono">
+              <a href="https://apify.com/clearbrookops/greenhouse-lever-ashby-jobs-scraper-tech-stack-diff" target="_blank" rel="noopener">Apify Store ↗</a>
+              <a href="https://github.com/clearbrookops/multi-ats-hiring-diff/issues" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="card card-white">
+            <div>
+              <h3>SaaS Pricing &amp; Plan Change Monitor</h3>
+              <p>Monitors competitor SaaS pricing pages via fast HTTP parsing, extracts normalized plans, and emits structured diff alerts.</p>
+            </div>
+            <div class="link-row mono">
+              <a href="https://apify.com/clearbrookops/saas-pricing-plan-change-monitor" target="_blank" rel="noopener">Apify Store ↗</a>
+              <a href="https://github.com/clearbrookops/saas-pricing-plan-change-monitor/issues" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="card card-white">
+            <div>
+              <h3>NIH &amp; ClinicalTrials Biotech Monitor</h3>
+              <p>Queries official US Federal JSON APIs to track newly funded commercial NIH SBIR/STTR startups and active industry clinical trials.</p>
+            </div>
+            <div class="link-row mono">
+              <a href="https://apify.com/clearbrookops/nih-clinicaltrials-biotech-funding-monitor" target="_blank" rel="noopener">Apify Store ↗</a>
+              <a href="https://github.com/clearbrookops/nih-clinicaltrials-biotech-funding-monitor/issues" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <span>© 2026 Clearbrook Ops</span>
+      <span>
+        <a href="./">Home</a> ·
+        <a href="./apps.html">Atlassian Apps</a> ·
+        <a href="./tools.html">Tools</a> ·
+        <a href="./support.html">Support</a> ·
+        <a href="./privacy.html">Privacy</a> ·
+        <a href="./terms.html">Terms</a> ·
+        <a href="./terms.html">Terms</a> ·
+        <a href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

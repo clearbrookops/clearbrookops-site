@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-30 UTC",
-  "count": 28,
+  "updatedAt": "2026-12-02 UTC",
+  "count": 27,
   "vendors": [
     {
       "vendor": "Loom",
@@ -30,11 +30,11 @@
       "url": "https://clerk.com/pricing",
       "prices": [
         "$0/mo",
-        "$1/mo",
-        "$5",
         "$10/mo",
         "$20/mo",
-        "$25/mo"
+        "$25/mo",
+        "$35/mo",
+        "$48/mo"
       ],
       "tiers": [
         "Hobby",
@@ -45,7 +45,7 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
-      "fingerprint": "e829343ca4d8",
+      "fingerprint": "a67d1e9306a7",
       "status": "LIVE"
     },
     {
@@ -59,7 +59,7 @@
       "tiers": [
         "Organization"
       ],
-      "hasFreeTier": false,
+      "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
       "fingerprint": "467e53385fe5",
@@ -70,12 +70,12 @@
       "category": "Design & Prototyping",
       "url": "https://www.figma.com/pricing/",
       "prices": [
-        "$3/mo",
         "$5/mo",
         "$12/mo",
         "$16/mo",
         "$25/mo",
-        "$35/mo"
+        "$35/mo",
+        "$55/mo"
       ],
       "tiers": [
         "Free",
@@ -86,7 +86,7 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
-      "fingerprint": "e52c6779f738",
+      "fingerprint": "752e84dbcbfc",
       "status": "LIVE"
     },
     {
@@ -95,11 +95,10 @@
       "url": "https://neon.com/pricing",
       "prices": [
         "$0/mo",
-        "$1.50",
         "$5",
         "$15/mo",
         "$85",
-        "$100"
+        "$701/mo"
       ],
       "tiers": [
         "Free",
@@ -108,7 +107,7 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": false,
       "hasAnnualDiscount": false,
-      "fingerprint": "8263eada78c8",
+      "fingerprint": "c12dc31b7a86",
       "status": "LIVE"
     },
     {
@@ -117,11 +116,11 @@
       "url": "https://railway.com/pricing",
       "prices": [
         "$0",
-        "$1",
-        "$4.5",
         "$5",
         "$20",
-        "$50"
+        "$50",
+        "$300",
+        "$1,000"
       ],
       "tiers": [
         "Free",
@@ -132,7 +131,7 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
-      "fingerprint": "ed15cdd7abdf",
+      "fingerprint": "23f34941066e",
       "status": "LIVE"
     },
     {
@@ -141,11 +140,11 @@
       "url": "https://render.com/pricing",
       "prices": [
         "$0/mo",
-        "$1.00",
-        "$1.50",
-        "$2.50",
         "$5",
-        "$6/mo"
+        "$6/mo",
+        "$7/mo",
+        "$10/mo",
+        "$19/mo"
       ],
       "tiers": [
         "Free",
@@ -155,7 +154,7 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
-      "fingerprint": "51dafb83a887",
+      "fingerprint": "af570c8c1813",
       "status": "LIVE"
     },
     {
@@ -164,7 +163,6 @@
       "url": "https://resend.com/pricing",
       "prices": [
         "$0",
-        "$1",
         "$20",
         "$30",
         "$90",
@@ -179,7 +177,7 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
-      "fingerprint": "f0a2cd5e6c14",
+      "fingerprint": "f82365ce5d44",
       "status": "LIVE"
     },
     {
@@ -188,11 +186,11 @@
       "url": "https://supabase.com/pricing",
       "prices": [
         "$0/mo",
-        "$2",
-        "$2.50",
-        "$3.00",
         "$5",
-        "$10/mo"
+        "$10/mo",
+        "$15",
+        "$25/mo",
+        "$60"
       ],
       "tiers": [
         "Free",
@@ -205,7 +203,7 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
-      "fingerprint": "65dc02a2d728",
+      "fingerprint": "6627ac1a4ea0",
       "status": "LIVE"
     },
     {
@@ -214,11 +212,11 @@
       "url": "https://vercel.com/pricing",
       "prices": [
         "$0/mo",
-        "$1",
-        "$1.20",
-        "$2",
-        "$3",
-        "$4"
+        "$10",
+        "$20/mo",
+        "$50",
+        "$100",
+        "$200"
       ],
       "tiers": [
         "Scale"
@@ -226,7 +224,7 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
-      "fingerprint": "6b66b9ad8055",
+      "fingerprint": "d6dfdf49b4b2",
       "status": "LIVE"
     },
     {
@@ -258,7 +256,6 @@
       "url": "https://www.klaviyo.com/pricing",
       "prices": [
         "$0",
-        "$1/mo",
         "$5",
         "$10",
         "$20/mo",
@@ -271,7 +268,7 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
-      "fingerprint": "e773581ac8e0",
+      "fingerprint": "de3621921419",
       "status": "LIVE"
     },
     {
@@ -279,24 +276,21 @@
       "category": "Email & E-Com Marketing",
       "url": "https://mailchimp.com/pricing/marketing/",
       "prices": [
-        "$0/mo",
-        "$13",
-        "$20",
-        "$299",
-        "$350"
+        "$299"
       ],
       "tiers": [
         "Free",
         "Basic",
         "Essentials",
         "Standard",
-        "Growth"
+        "Growth",
+        "Scale"
       ],
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
-      "fingerprint": "b92ad75c8504",
-      "status": "CHANGED"
+      "fingerprint": "56d44d1a37b9",
+      "status": "LIVE"
     },
     {
       "vendor": "Omnisend",
@@ -305,10 +299,10 @@
       "prices": [
         "$0/mo",
         "$10",
-        "$11.20/mo",
         "$15",
         "$20",
-        "$25"
+        "$25",
+        "$30"
       ],
       "tiers": [
         "Free",
@@ -318,7 +312,7 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": false,
       "hasAnnualDiscount": true,
-      "fingerprint": "1173ec6ad314",
+      "fingerprint": "0de93510dd64",
       "status": "LIVE"
     },
     {
@@ -327,11 +321,11 @@
       "url": "https://retool.com/pricing",
       "prices": [
         "$0",
-        "$4/mo",
         "$5/mo",
         "$6/mo",
         "$8/mo",
-        "$10/mo"
+        "$10/mo",
+        "$15/mo"
       ],
       "tiers": [
         "Free",
@@ -342,7 +336,7 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
-      "fingerprint": "7dd86b1a1d39",
+      "fingerprint": "650e9f0867b4",
       "status": "LIVE"
     },
     {
@@ -350,20 +344,21 @@
       "category": "Monitoring & Observability",
       "url": "https://betterstack.com/pricing",
       "prices": [
-        "$0",
-        "$1",
-        "$1.75",
-        "$4",
+        "$0.00",
         "$5",
+        "$6",
+        "$7",
+        "$8",
         "$9"
       ],
       "tiers": [
+        "Free",
         "Enterprise"
       ],
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
-      "fingerprint": "10987552d064",
+      "fingerprint": "5d327e7e8bc9",
       "status": "LIVE"
     },
     {
@@ -372,10 +367,8 @@
       "url": "https://sentry.io/pricing/",
       "prices": [
         "$0",
-        "$1.00",
         "$26/mo",
-        "$80/mo",
-        "$312.00/yr"
+        "$80/mo"
       ],
       "tiers": [
         "Team",
@@ -386,32 +379,8 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
-      "fingerprint": "3f7e754e82b0",
+      "fingerprint": "116a99246914",
       "status": "LIVE"
-    },
-    {
-      "vendor": "Stripe",
-      "category": "Payments & Billing",
-      "url": "https://stripe.com/pricing",
-      "prices": [
-        "$0.00",
-        "$1.00",
-        "$1.50",
-        "$2.00",
-        "$2.50",
-        "$3.50"
-      ],
-      "tiers": [
-        "Starter",
-        "Basic",
-        "Standard",
-        "Custom"
-      ],
-      "hasFreeTier": true,
-      "hasEnterpriseTier": true,
-      "hasAnnualDiscount": false,
-      "fingerprint": "82366a9ac1b8",
-      "status": "CHANGED"
     },
     {
       "vendor": "Linear",
@@ -462,7 +431,6 @@
       "url": "https://posthog.com/pricing",
       "prices": [
         "$0",
-        "$2",
         "$5",
         "$20",
         "$25",
@@ -474,7 +442,7 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
-      "fingerprint": "8816c9ef4047",
+      "fingerprint": "3d0ed045062c",
       "status": "LIVE"
     },
     {
@@ -536,7 +504,7 @@
       "tiers": [
         "Enterprise"
       ],
-      "hasFreeTier": false,
+      "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
       "fingerprint": "7ca637c6c861",
@@ -573,11 +541,11 @@
       "url": "https://webflow.com/pricing",
       "prices": [
         "$0/mo",
-        "$2",
         "$6",
         "$9/mo",
         "$15/mo",
-        "$16/mo"
+        "$16/mo",
+        "$19/mo"
       ],
       "tiers": [
         "Free",
@@ -590,7 +558,7 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
-      "fingerprint": "c970c60dd579",
+      "fingerprint": "50d159c1944b",
       "status": "LIVE"
     },
     {
@@ -617,24 +585,17 @@
       "url": "https://zapier.com/pricing",
       "prices": [
         "$0/mo",
-        "$13.33/mo",
-        "$19.99/mo",
-        "$33.33/mo",
-        "$66.67/mo",
         "$69/mo"
       ],
       "tiers": [
         "Free",
-        "Pro",
         "Team",
-        "Scale",
-        "Enterprise",
-        "Custom"
+        "Enterprise"
       ],
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
-      "fingerprint": "ae8e85bc9c8b",
+      "fingerprint": "88e195e7e940",
       "status": "LIVE"
     }
   ]

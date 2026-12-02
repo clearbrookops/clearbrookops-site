@@ -8,21 +8,27 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="canonical" href="https://clearbrookops.com/jira-radar.html" />
   <title>Stale Issue &amp; Blocked Ticket Radar for Jira — Documentation | Clearbrook Ops</title>
-  <meta name="description" content="Setup guide, JQL scan behavior, security posture, and FAQ for Stale Issue &amp; Blocked Ticket Radar for Jira Cloud by Clearbrook Ops." />
+  <meta name="description" content="Setup guide, JQL scan behavior, zero-egress security posture, and FAQ for Stale Issue &amp; Blocked Ticket Radar for Jira Cloud by Clearbrook Ops." />
+  <meta property="og:title" content="Stale Issue & Blocked Ticket Radar for Jira — Clearbrook Ops" />
+  <meta property="og:description" content="Zero-egress Atlassian Forge app spotting stuck In Progress issues and stale backlog tickets in Jira Cloud." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://clearbrookops.com/jira-radar.html" />
+  <meta property="og:image" content="https://clearbrookops.com/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f1ea;
+      --bg: #f6f3ec;
       --surface: #ffffff;
       --surface-2: #faf9f5;
-      --line: rgba(19, 19, 17, 0.09);
-      --line-hi: rgba(19, 19, 17, 0.2);
-      --ink: #131311;
-      --ink-2: #55524a;
-      --ink-3: #868277;
+      --line: rgba(17, 17, 15, 0.09);
+      --ink: #11110f;
+      --ink-2: #4b4841;
+      --ink-3: #78746a;
       --green: #166534;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,27 +40,29 @@
       line-height: 1.62;
       -webkit-font-smoothing: antialiased;
     }
+    h1, h2, h3, .brand-txt { font-family: "Plus Jakarta Sans", "Inter", sans-serif; }
     main, section, header, footer, article, div { min-width: 0; }
     .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
     .wrap { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 clamp(18px, 3vw, 32px); }
     .topbar {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(244, 241, 234, 0.9);
+      background: rgba(246, 243, 236, 0.9);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
-    .nav-inner { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-    .mark { width: 24px; height: 24px; border-radius: 6px; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-size: 0.62rem; font-weight: 600; }
-    .brand-txt { font-size: 0.88rem; font-weight: 600; letter-spacing: -0.02em; }
-    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.81rem; }
-    .nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
-    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
-    .hero { padding: clamp(44px, 6.5vh, 72px) 0 36px; border-bottom: 1px solid var(--line); }
-    .kicker { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--green); margin-bottom: 14px; }
-    h1 { font-size: clamp(1.85rem, 3.5vw, 2.55rem); font-weight: 500; letter-spacing: -0.038em; line-height: 1.1; margin-bottom: 14px; }
+    .nav-inner { min-height: 62px; padding: 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
+    .brand-txt { font-size: 0.92rem; font-weight: 700; letter-spacing: -0.025em; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.82rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; white-space: nowrap; }
+    .nav-links a:hover { color: var(--ink); }
+    @media (max-width: 640px) { .nav-links { gap: 12px; font-size: 0.77rem; } }
+    .hero { padding: clamp(42px, 6.5vh, 72px) 0 36px; border-bottom: 1px solid var(--line); }
+    .kicker { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--green); font-weight: 600; margin-bottom: 14px; }
+    h1 { font-size: clamp(1.85rem, 3.5vw, 2.55rem); font-weight: 600; letter-spacing: -0.038em; line-height: 1.1; margin-bottom: 14px; }
     .lead { font-size: 0.94rem; color: var(--ink-2); max-width: 640px; }
     .band { background: var(--surface); border-bottom: 1px solid var(--line); padding: clamp(36px, 5.5vh, 60px) 0; }
+    .sec-sub { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.025em; margin-bottom: 16px; }
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
     @media (max-width: 740px) { .steps { grid-template-columns: 1fr; } }
     .card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
@@ -68,9 +76,9 @@
     li { margin-bottom: 6px; }
     li strong { color: var(--ink); }
     code { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; background: var(--bg); padding: 2px 6px; border-radius: 5px; color: var(--ink); }
-    a.inline { color: var(--green); text-decoration: none; font-weight: 500; }
+    a.inline { color: var(--green); text-decoration: none; font-weight: 600; }
     a.inline:hover { text-decoration: underline; }
-    footer { padding: 28px 0 44px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--ink-3); }
+    footer { padding: 26px 0 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--ink-3); }
     footer a { color: var(--ink-2); text-decoration: none; }
     footer a:hover { color: var(--ink); }
   </style>
@@ -78,9 +86,13 @@
 <body>
   <header class="topbar">
     <div class="wrap nav-inner">
-      <a class="brand" href="./"><span class="mark">CB</span><span class="brand-txt">Clearbrook Ops</span></a>
+      <a class="brand" href="./">
+        <img src="./favicon.svg" alt="Clearbrook Ops logo" width="26" height="26" style="border-radius:6px;display:block;flex-shrink:0;" />
+        <span class="brand-txt">Clearbrook Ops</span>
+      </a>
       <nav class="nav-links" aria-label="Secondary">
         <a href="./">Home</a>
+        <a href="./apps.html">Atlassian Apps</a>
         <a href="./support.html">Support</a>
         <a href="./privacy.html">Privacy</a>
       </nav>
@@ -90,7 +102,7 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <div class="kicker mono">Jira Cloud Documentation · Runs on Atlassian</div>
+        <div class="kicker mono">Jira Cloud Documentation · Zero-Egress Forge (Runs on Atlassian Eligible)</div>
         <h1>Stale Issue &amp; Blocked Ticket Radar</h1>
         <p class="lead">
           Zero-egress Atlassian Forge app for Jira Cloud. Spot stuck In Progress tickets, untouched backlog issues, and unowned high-priority risks inside any project sidebar—with one-click CSV audit export.
@@ -100,6 +112,7 @@
 
     <section class="band">
       <div class="wrap">
+        <h2 class="sec-sub">Quick Start</h2>
         <div class="steps">
           <div class="card">
             <div class="step-n mono">STEP 01</div>
@@ -130,35 +143,36 @@
         <article class="doc-sec">
           <h2>Security, Permissions &amp; Data Residency</h2>
           <ul>
-            <li><strong>Zero External Egress (Runs on Atlassian):</strong> This app declares no external fetch permissions. All compute and storage execute strictly inside Atlassian Cloud.</li>
-            <li><strong>Minimal Scopes:</strong> Only <code>read:jira-work</code> (read project issues via Jira REST API v3) and <code>storage:app</code> (store latest project radar summary in Forge KVS).</li>
+            <li><strong>Zero External Egress (Runs on Atlassian Eligible):</strong> Declares no external fetch permissions. All compute and storage execute strictly inside Atlassian Cloud.</li>
+            <li><strong>User-Scoped Access &amp; Minimal Scopes:</strong> Verifies project browse permissions via <code>api.asUser()</code> before reading issues and uses only <code>read:jira-work</code> and <code>storage:app</code> (<code>@forge/kvs</code>).</li>
             <li><strong>Instant Deletion:</strong> Click <strong>Reset</strong> inside any project to purge its stored scan summary immediately, or uninstall the app. Full details in our <a class="inline" href="./privacy.html">Privacy Policy</a>.</li>
           </ul>
         </article>
 
         <article class="doc-sec">
-          <h2>Need Help?</h2>
+          <h2>Support</h2>
           <p>
-            Email <a class="inline" href="mailto:harsh@clearbrookops.com?subject=Jira%20Stale%20Ticket%20Radar%20Support">harsh@clearbrookops.com</a> (Mon–Fri, 09:00–18:00 IST, 24-hour target response) or visit our <a class="inline" href="./support.html">Support Portal</a>.
+            Email <a class="inline" href="mailto:harsh@clearbrookops.com?subject=Jira%20Stale%20Ticket%20Radar%20Support">harsh@clearbrookops.com</a> (Mon–Fri, 09:00–18:00 IST · 1 business day / ≤24h target response) or visit our <a class="inline" href="./support.html">Support Portal</a>.
           </p>
         </article>
       </div>
     </section>
-
-    <div class="wrap">
-      <footer>
-        <span>© 2026 Clearbrook Ops</span>
-        <span>
-          <a href="./">Home</a>
-          &nbsp;·&nbsp;
-          <a href="./support.html">Support</a>
-          &nbsp;·&nbsp;
-          <a href="./privacy.html">Privacy</a>
-          &nbsp;·&nbsp;
-          <a href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a>
-        </span>
-      </footer>
-    </div>
   </main>
+
+  <div class="wrap">
+    <footer>
+      <span>© 2026 Clearbrook Ops</span>
+      <span>
+        <a href="./">Home</a> ·
+        <a href="./apps.html">Atlassian Apps</a> ·
+        <a href="./tools.html">Tools</a> ·
+        <a href="./support.html">Support</a> ·
+        <a href="./privacy.html">Privacy</a> ·
+        <a href="./terms.html">Terms</a> ·
+        <a href="./terms.html">Terms</a> ·
+        <a href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a>
+      </span>
+    </footer>
+  </div>
 </body>
 </html>
