@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="canonical" href="https://clearbrookops.com/vibeguard.html" />
+  <title>VibeGuard — Browser-Local Lovable &amp; Supabase RLS &amp; Secret Quick-Check | Clearbrook Ops</title>
+  <meta name="description" content="Free 100% browser-local Lovable, Bolt, Cursor, and Supabase security quick-check. Detect exposed service_role keys, client secret leaks, disabled RLS tables, permissive USING (true) policies, and unsafe views without uploading code or probing prod DBs." />
+  <meta property="og:title" content="VibeGuard — Browser-Local Supabase RLS &amp; Secret Quick-Check" />
+  <meta property="og:description" content="Audit .env files, client JS bundles, and Supabase SQL migrations 100% offline in your browser. Zero secret uploads, zero active prod DB probing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://clearbrookops.com/vibeguard.html" />
+  <meta property="og:image" content="https://clearbrookops.com/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VibeGuard — Lovable &amp; Supabase RLS &amp; Secret Quick-Check" />
+  <meta name="twitter:description" content="100% browser-local scanner for exposed service_role keys, client API secrets, missing RLS, and permissive Postgres policies." />
+  <meta name="twitter:image" content="https://clearbrookops.com/og-card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VibeGuard — Lovable & Supabase RLS & Secret Quick-Check",
+    "url": "https://clearbrookops.com/vibeguard.html",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser",
+    "description": "100% browser-local security quick-check for Lovable, Bolt, Cursor, and Supabase applications. Detects exposed service_role JWTs, client-side API secrets, missing Row-Level Security, and permissive policies offline without uploading secrets.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Clearbrook Ops",
+      "url": "https://clearbrookops.com/"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Browser-Local Quick-Check",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Continuous PR & Deploy-Drift Monitor (Early Access)",
+        "price": "29",
+        "priceCurrency": "USD"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --bg-2: #ece8de;
+      --surface: #ffffff;
+      --surface-2: #faf9f5;
+      --dark: #11110f;
+      --dark-2: #191916;
+      --dark-3: #22221e;
+      --line: rgba(17, 17, 15, 0.09);
+      --line-hi: rgba(17, 17, 15, 0.22);
+      --line-dark: rgba(246, 243, 236, 0.14);
+      --ink: #11110f;
+      --ink-2: #4b4841;
+      --ink-3: #78746a;
+      --green: #166534;
+      --green-mid: #15803d;
+      --green-soft: rgba(22, 101, 52, 0.09);
+      --green-dark: #4ab97a;
+      --amber: #92400e;
+      --amber-soft: rgba(180, 83, 9, 0.1);
+      --red: #991b1b;
+      --red-soft: rgba(153, 27, 27, 0.09);
+      --blue: #1e40af;
+      --blue-soft: rgba(30, 64, 175, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: clip; scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .brand-txt { font-family: "Plus Jakarta Sans", "Inter", -apple-system, sans-serif; }
+    main, section, header, footer, article, aside, div { min-width: 0; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 clamp(18px, 3vw, 36px); }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(246, 243, 236, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { min-height: 62px; padding: 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
+    .brand-txt { font-size: 0.92rem; font-weight: 700; letter-spacing: -0.025em; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.81rem; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; white-space: nowrap; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-btn {
+      padding: 7px 14px; border-radius: 7px;
+      background: var(--ink); color: var(--surface) !important; font-size: 0.77rem; font-weight: 600;
+    }
+    .nav-btn:hover { background: #292924; }
+
+    /* Hero */
+    .hero { padding: clamp(36px, 5.5vh, 62px) 0 30px; border-bottom: 1px solid var(--line); }
+    .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .kicker {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.09em;
+      color: var(--green); font-weight: 600;
+    }
+    .privacy-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 500; color: var(--green);
+      background: var(--green-soft); border: 1px solid rgba(22, 101, 52, 0.22);
+      padding: 3px 10px; border-radius: 99px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-mid); flex-shrink: 0; }
+    h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.7rem); font-weight: 600;
+      letter-spacing: -0.04em; line-height: 1.09; margin-bottom: 14px; max-width: 840px;
+    }
+    .lead { font-size: 0.95rem; color: var(--ink-2); max-width: 740px; margin-bottom: 22px; }
+
+    /* Mode Bar & Controls */
+    .mode-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .tabs {
+      display: inline-flex; flex-wrap: wrap; background: var(--bg-2); padding: 4px;
+      border-radius: 9px; border: 1px solid var(--line); gap: 2px;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--ink-2);
+      font-family: inherit; font-size: 0.8rem; font-weight: 500;
+      padding: 8px 13px; border-radius: 6px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active { background: var(--ink); color: var(--surface); font-weight: 600; }
+    .quick-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 13px; border-radius: 8px; font-family: inherit;
+      font-size: 0.79rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      border: 1px solid var(--line-hi); background: var(--surface); color: var(--ink);
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--ink); background: var(--surface-2); }
+    .btn-primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+    .btn-primary:hover { background: #292924; }
+    .btn-green { background: var(--green); color: #ffffff; border-color: var(--green); }
+    .btn-green:hover { background: var(--green-mid); }
+
+    /* Main Workspace Band */
+    .band { background: var(--surface); border-bottom: 1px solid var(--line); padding: 30px 0 48px; }
+
+    /* Status & KPI Strip */
+    .status-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: 9px; margin-bottom: 18px;
+      background: var(--bg); border: 1px solid var(--line); font-size: 0.8rem; color: var(--ink-2);
+    }
+    .status-strip strong { color: var(--ink); }
+    .status-strip.danger { background: var(--red-soft); border-color: rgba(153, 27, 27, 0.25); color: var(--red); }
+    .status-strip.danger strong { color: var(--red); }
+    .status-strip.ok { background: var(--green-soft); border-color: rgba(22, 101, 52, 0.25); color: var(--green); }
+    .status-strip.ok strong { color: var(--green); }
+    .status-strip.warn { background: var(--amber-soft); border-color: rgba(180, 83, 9, 0.25); color: var(--amber); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    .kpi {
+      background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 11px; padding: 15px 17px;
+    }
+    .kpi.danger { background: var(--red-soft); border-color: rgba(153, 27, 27, 0.24); }
+    .kpi.warn { background: var(--amber-soft); border-color: rgba(180, 83, 9, 0.24); }
+    .kpi.good { background: var(--green-soft); border-color: rgba(22, 101, 52, 0.24); }
+    .kpi-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-3); margin-bottom: 6px; font-weight: 600; }
+    .kpi.danger .kpi-label { color: var(--red); }
+    .kpi.warn .kpi-label { color: var(--amber); }
+    .kpi.good .kpi-label { color: var(--green); }
+    .kpi-num { font-size: clamp(1.35rem, 2.2vw, 1.8rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+    .kpi.danger .kpi-num { color: var(--red); }
+    .kpi.warn .kpi-num { color: var(--amber); }
+    .kpi.good .kpi-num { color: var(--green); }
+    .kpi-sub { font-size: 0.74rem; color: var(--ink-2); margin-top: 6px; }
+
+    /* Panels */
+    .panel { display: none; margin-bottom: 24px; }
+    .panel.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card {
+      background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 11px; padding: 18px 20px;
+    }
+    .card-white { background: var(--surface); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-head h2, .card-head h3 {
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--ink-3); font-weight: 600;
+    }
+
+    /* Dropzone + Inputs */
+    .dropzone {
+      border: 1.5px dashed var(--line-hi); border-radius: 11px;
+      background: var(--surface); padding: 18px 16px;
+      text-align: center; cursor: pointer; transition: all 0.15s ease;
+      margin-bottom: 14px;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--green); background: rgba(22, 101, 52, 0.04); }
+    .dz-title { font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
+    .dz-sub { font-size: 0.76rem; color: var(--ink-2); }
+
+    textarea.code-input {
+      width: 100%; min-height: 225px; padding: 14px;
+      border: 1px solid var(--line-hi); border-radius: 9px;
+      background: var(--dark); color: #edeae0;
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.76rem; line-height: 1.55;
+      resize: vertical; outline: none;
+    }
+    textarea.code-input:focus { border-color: var(--green); }
+    .input-foot {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 10px; margin-top: 10px; font-size: 0.74rem; color: var(--ink-3);
+    }
+
+    /* Collapsible Helper */
+    details.helper-box {
+      margin-top: 12px; border: 1px solid var(--line); border-radius: 9px;
+      background: var(--surface); padding: 10px 14px;
+    }
+    details.helper-box summary {
+      cursor: pointer; font-size: 0.8rem; font-weight: 600; color: var(--ink);
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    details.helper-box summary::-webkit-details-marker { display: none; }
+    details.helper-box summary::after { content: "+"; font-family: "JetBrains Mono", monospace; color: var(--ink-3); }
+    details.helper-box[open] summary::after { content: "−"; color: var(--green); }
+    .helper-body { margin-top: 10px; font-size: 0.78rem; color: var(--ink-2); }
+    .mini-pre {
+      margin-top: 8px; background: var(--dark); color: #e9e5da; border-radius: 8px;
+      padding: 12px 14px; font-size: 0.72rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+
+    /* Filter Bar + Findings */
+    .findings-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin: 24px 0 14px;
+    }
+    .findings-bar h2 { font-size: 1.08rem; font-weight: 600; letter-spacing: -0.02em; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-pill {
+      border: 1px solid var(--line-hi); background: var(--surface); color: var(--ink-2);
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 600;
+      padding: 5px 10px; border-radius: 99px; cursor: pointer; transition: all 0.14s ease;
+    }
+    .filter-pill:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-pill.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+    .export-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+    .jwt-strip {
+      display: none; flex-wrap: wrap; align-items: center; gap: 8px;
+      padding: 10px 14px; border-radius: 9px; margin-bottom: 16px;
+      background: var(--surface-2); border: 1px solid var(--line); font-size: 0.77rem;
+    }
+    .jwt-strip.show { display: flex; }
+    .jwt-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.71rem; font-weight: 600;
+      background: var(--bg-2); color: var(--ink);
+    }
+    .jwt-chip.crit { background: var(--red-soft); color: var(--red); }
+    .jwt-chip.safe { background: var(--green-soft); color: var(--green); }
+
+    .findings-list { display: flex; flex-direction: column; gap: 12px; }
+    .finding {
+      border: 1px solid var(--line); border-left: 3.5px solid var(--ink-3);
+      border-radius: 10px; background: var(--surface); padding: 16px 18px;
+    }
+    .finding.critical { border-left-color: #b91c1c; }
+    .finding.high { border-left-color: #c2410c; }
+    .finding.medium { border-left-color: #b45309; }
+    .finding.info { border-left-color: var(--green); }
+    .finding-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .finding-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sev-pill {
+      display: inline-block; font-size: 0.67rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 2px 8px; border-radius: 99px;
+    }
+    .sev-pill.critical { background: var(--red-soft); color: var(--red); }
+    .sev-pill.high { background: rgba(194, 65, 12, 0.11); color: #9a3412; }
+    .sev-pill.medium { background: var(--amber-soft); color: var(--amber); }
+    .sev-pill.info { background: var(--green-soft); color: var(--green); }
+    .rule-id { font-size: 0.71rem; color: var(--ink-3); font-weight: 600; }
+    .finding-loc { font-size: 0.71rem; color: var(--ink-3); }
+    .finding h3 { font-size: 0.96rem; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 6px; }
+    .finding p { font-size: 0.84rem; color: var(--ink-2); margin-bottom: 8px; }
+    .snippet-box {
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 7px;
+      padding: 8px 11px; font-size: 0.74rem; color: var(--ink);
+      overflow-wrap: anywhere; margin-bottom: 8px;
+    }
+    .fix-note {
+      font-size: 0.8rem; color: var(--ink); background: var(--green-soft);
+      border-radius: 7px; padding: 8px 11px;
+    }
+    .fix-note strong { color: var(--green); }
+
+    /* Remediation SQL Box */
+    .sql-box {
+      margin-top: 24px; border: 1px solid var(--line); border-radius: 11px;
+      background: var(--surface-2); padding: 18px 20px;
+    }
+    .sql-warn {
+      font-size: 0.78rem; color: var(--amber); background: var(--amber-soft);
+      border: 1px solid rgba(180, 83, 9, 0.25); border-radius: 8px;
+      padding: 9px 12px; margin-bottom: 12px;
+    }
+
+    /* Checklist (Tab 3) */
+    .chk-list { display: flex; flex-direction: column; gap: 10px; }
+    .chk-item {
+      display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center;
+      padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+    }
+    .chk-title { font-size: 0.87rem; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+    .chk-desc { font-size: 0.77rem; color: var(--ink-2); }
+    .chk-btns { display: inline-flex; gap: 4px; background: var(--bg-2); padding: 3px; border-radius: 8px; }
+    .chk-btn {
+      border: none; background: transparent; color: var(--ink-2);
+      font-family: "JetBrains Mono", monospace; font-size: 0.71rem; font-weight: 600;
+      padding: 6px 10px; border-radius: 6px; cursor: pointer;
+    }
+    .chk-btn.yes.active { background: var(--green); color: #ffffff; }
+    .chk-btn.no.active { background: var(--red); color: #ffffff; }
+    .chk-btn.unsure.active { background: var(--amber); color: #ffffff; }
+
+    /* Dark Obsidian CTA Band */
+    .cta-band { background: var(--dark); color: #f6f3ec; padding: clamp(46px, 6.5vh, 72px) 0; }
+    .cta-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 26px;
+    }
+    .cta-head .kicker { color: var(--green-dark); margin-bottom: 8px; }
+    .cta-head h2 { font-size: clamp(1.45rem, 2.6vw, 2rem); color: #ffffff; letter-spacing: -0.03em; max-width: 600px; }
+    .cta-head p { font-size: 0.87rem; color: #a8a499; max-width: 460px; }
+    .offer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .offer-card {
+      background: var(--dark-2); border: 1px solid var(--line-dark); border-radius: 12px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .offer-card.highlight { border-color: rgba(74, 185, 122, 0.45); }
+    .offer-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .offer-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #a8a499; font-weight: 600; }
+    .offer-pill { font-size: 0.69rem; color: var(--green-dark); background: rgba(74, 185, 122, 0.12); padding: 3px 9px; border-radius: 6px; font-weight: 600; }
+    .offer-price { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.85rem; font-weight: 700; color: #ffffff; letter-spacing: -0.03em; margin-bottom: 4px; }
+    .offer-price span { font-size: 0.82rem; font-weight: 500; color: #a8a499; }
+    .offer-card h3 { font-size: 1.08rem; color: #ffffff; margin-bottom: 8px; }
+    .offer-card p { font-size: 0.84rem; color: #b9b5aa; margin-bottom: 14px; }
+    .offer-list { list-style: none; border-top: 1px solid var(--line-dark); padding-top: 12px; display: flex; flex-direction: column; gap: 7px; font-size: 0.81rem; color: #e2dfd5; }
+    .offer-list li::before { content: "— "; color: var(--green-dark); font-family: "JetBrains Mono", monospace; }
+    .offer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-cream {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 16px; border-radius: 8px; background: #f4f1ea; color: #11110f;
+      text-decoration: none; font-size: 0.82rem; font-weight: 600; border: 1px solid transparent; cursor: pointer; font-family: inherit;
+    }
+    .btn-cream:hover { background: #ffffff; }
+    .btn-dark-line {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 15px; border-radius: 8px; background: transparent; color: #f4f1ea;
+      text-decoration: none; font-size: 0.82rem; font-weight: 600; border: 1px solid var(--line-dark); cursor: pointer; font-family: inherit;
+    }
+    .btn-dark-line:hover { border-color: rgba(246, 243, 236, 0.4); }
+
+    footer {
+      padding: 24px 0 38px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.77rem; color: var(--ink-3);
+    }
+    footer a { color: var(--ink-2); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .offer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 10px; font-size: 0.76rem; }
+      .nav-links a.hide-xs { display: none; }
+      .tabs { width: 100%; display: grid; grid-template-columns: 1fr; }
+      .tab-btn { text-align: left; }
+      .chk-item { grid-template-columns: 1fr; }
+      .quick-actions { width: 100%; }
+      .quick-actions .btn { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./">
+        <img src="./favicon.svg" alt="Clearbrook Ops logo" width="26" height="26" style="border-radius:6px;display:block;flex-shrink:0;" />
+        <span class="brand-txt">Clearbrook Ops</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./" class="hide-xs">Home</a>
+        <a href="./tools.html">Tools</a>
+        <a href="./apps.html" class="hide-xs">Atlassian Apps</a>
+        <a href="#monitor-cta" class="nav-btn">Get Continuous Guard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="badge-row">
+          <span class="kicker mono">VibeGuard · Lovable / Bolt / Cursor &amp; Supabase</span>
+          <span class="privacy-pill"><span class="dot"></span>100% Browser-Local · Zero Secrets Uploaded · Zero Active DB Probing</span>
+        </div>
+        <h1>Lovable &amp; Supabase Exposed-Key &amp; RLS Quick-Check</h1>
+        <p class="lead">
+          Paste your <code>.env</code>, frontend bundle, or Supabase SQL migrations (or drop files locally) to catch leaked <code>service_role</code> keys, client-side LLM/Stripe secrets, missing Row-Level Security, and permissive <code>USING (true)</code> policies in 30 seconds — completely offline inside your browser.
+        </p>
+        <div class="mode-bar">
+          <div class="tabs" role="tablist" aria-label="VibeGuard scan modes">
+            <button id="tabBundle" class="tab-btn active" type="button" role="tab" aria-selected="true">1. Secrets &amp; Bundle Scan</button>
+            <button id="tabSql" class="tab-btn" type="button" role="tab" aria-selected="false">2. SQL &amp; RLS Analyzer</button>
+            <button id="tabChecklist" class="tab-btn" type="button" role="tab" aria-selected="false">3. Pre-Launch Checklist</button>
+          </div>
+          <div class="quick-actions">
+            <button id="btnDemoVuln" class="btn btn-primary" type="button">Load Vulnerable Demo</button>
+            <button id="btnDemoClean" class="btn" type="button">Load Hardened Demo</button>
+            <button id="btnClear" class="btn" type="button">Clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div id="statusStrip" class="status-strip danger">
+          <span id="statusMsg"><strong>Showing Synthetic Vulnerable Lovable SaaS Demo</strong> — paste your own <code>.env</code>, JS/TS bundle, or SQL migrations below to scan your app offline.</span>
+          <span class="mono" id="statusMeta">Static offline scan · 0 bytes uploaded</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi danger" id="kpiScoreCard">
+            <div class="kpi-label">Security Readiness Score</div>
+            <div class="kpi-num mono" id="kScore">0 / 100</div>
+            <div class="kpi-sub" id="kGrade">Grade F · Review blockers</div>
+          </div>
+          <div class="kpi danger" id="kpiCritCard">
+            <div class="kpi-label">Critical Exposure Risks</div>
+            <div class="kpi-num mono" id="kCrit">0</div>
+            <div class="kpi-sub" id="kCritSub">Secrets &amp; open tables</div>
+          </div>
+          <div class="kpi warn" id="kpiHighCard">
+            <div class="kpi-label">High &amp; Medium Warnings</div>
+            <div class="kpi-num mono" id="kHighMed">0</div>
+            <div class="kpi-sub" id="kHighMedSub">Auth, views &amp; client checks</div>
+          </div>
+          <div class="kpi" id="kpiTablesCard">
+            <div class="kpi-label">Tables Audited (SQL/JSON)</div>
+            <div class="kpi-num mono" id="kTables">0 / 0</div>
+            <div class="kpi-sub" id="kTablesSub">RLS-protected vs. total</div>
+          </div>
+        </div>
+
+        <!-- TAB 1: SECRETS & BUNDLE SCANNER -->
+        <div id="panelBundle" class="panel active" role="tabpanel" aria-labelledby="tabBundle">
+          <div class="card">
+            <div class="card-head">
+              <h2>1. Paste or Drop Client Bundle / .env / Frontend Code</h2>
+              <span class="mono" style="font-size:0.72rem;color:var(--ink-3);" id="bundleFileTag">Target: demo_lovable_app.env + src/lib/supabase.ts</span>
+            </div>
+            <div id="bundleDrop" class="dropzone" tabindex="0" role="button" aria-label="Drop .env or frontend JS/TS files to scan locally">
+              <input id="bundleFileInput" type="file" multiple accept=".env,.txt,.js,.jsx,.ts,.tsx,.mjs,.cjs,.json,.toml,.html" style="display:none;" />
+              <div class="dz-title">Drop <code>.env</code>, <code>dist/assets/*.js</code>, or <code>src/*.ts</code> files here (or click to select)</div>
+              <div class="dz-sub">Scans decoded JWT roles (<code>service_role</code> vs <code>anon</code>), <code>VITE_</code>/<code>NEXT_PUBLIC_</code> secret leaks, Stripe/LLM/Resend/AWS keys, and browser-side AI SDK flags.</div>
+            </div>
+            <textarea id="bundleInput" class="code-input" spellcheck="false" aria-label="Paste .env or client JavaScript/TypeScript code"></textarea>
+            <div class="input-foot">
+              <span>All secrets detected are automatically masked in exports (<code>prefix...[REDACTED]...last4</code>).</span>
+              <button id="btnScanNow" class="btn btn-green" type="button">Run Instant Scan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: SQL & RLS ANALYZER -->
+        <div id="panelSql" class="panel" role="tabpanel" aria-labelledby="tabSql">
+          <div class="card">
+            <div class="card-head">
+              <h2>2. Paste Supabase SQL Migrations or Read-Only Schema JSON</h2>
+              <span class="mono" style="font-size:0.72rem;color:var(--ink-3);" id="sqlFileTag">Target: supabase/migrations/001_init.sql</span>
+            </div>
+            <div id="sqlDrop" class="dropzone" tabindex="0" role="button" aria-label="Drop SQL migration files or read-only metadata JSON">
+              <input id="sqlFileInput" type="file" multiple accept=".sql,.json,.txt" style="display:none;" />
+              <div class="dz-title">Drop <code>supabase/migrations/*.sql</code> or Read-Only Metadata JSON here</div>
+              <div class="dz-sub">Checks tables without <code>ENABLE ROW LEVEL SECURITY</code>, permissive <code>USING (true)</code> policies, <code>user_metadata</code> auth checks, unsafe views, and public storage buckets.</div>
+            </div>
+            <textarea id="sqlInput" class="code-input" spellcheck="false" aria-label="Paste Supabase SQL migrations or Read-Only Metadata JSON"></textarea>
+            <div class="input-foot">
+              <span>Commented-out SQL (<code>-- ENABLE ROW LEVEL SECURITY</code>) is stripped before analysis so false fixes never pass.</span>
+              <button id="btnScanSqlNow" class="btn btn-green" type="button">Analyze SQL &amp; RLS</button>
+            </div>
+
+            <details class="helper-box">
+              <summary>Need to inspect an existing Supabase project safely? Copy this Read-Only Metadata Query (Zero Row Data)</summary>
+              <div class="helper-body">
+                <p>Run this in your own Supabase Dashboard → SQL Editor, export/copy the JSON result, and paste it above. It reads <strong>only</strong> schema metadata (<code>pg_tables</code>, <code>pg_policies</code>, <code>pg_views</code>, <code>pg_proc</code>, <code>storage.buckets</code>) — zero customer rows or PII.</p>
+                <div style="margin-top:8px;">
+                  <button id="btnCopyMetaQuery" class="btn" type="button">Copy Read-Only Inspector SQL</button>
+                </div>
+                <pre class="mini-pre mono" id="metaQueryPre">SELECT json_build_object(
+  'tables', (SELECT coalesce(json_agg(json_build_object('schema', schemaname, 'name', tablename, 'rls_enabled', rowsecurity)), '[]'::json)
+             FROM pg_tables WHERE schemaname = 'public'),
+  'policies', (SELECT coalesce(json_agg(json_build_object('schema', schemaname, 'table', tablename, 'name', policyname, 'cmd', cmd, 'qual', qual, 'with_check', with_check)), '[]'::json)
+               FROM pg_policies WHERE schemaname IN ('public', 'storage')),
+  'views', (SELECT coalesce(json_agg(json_build_object('schema', schemaname, 'name', viewname, 'definition', definition)), '[]'::json)
+            FROM pg_views WHERE schemaname = 'public'),
+  'buckets', (SELECT coalesce(json_agg(json_build_object('id', id, 'name', name, 'public', public)), '[]'::json)
+              FROM storage.buckets)
+) AS vibeguard_metadata;</pre>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- TAB 3: PRE-LAUNCH CHECKLIST -->
+        <div id="panelChecklist" class="panel" role="tabpanel" aria-labelledby="tabChecklist">
+          <div class="card">
+            <div class="card-head">
+              <h2>3. 10-Point Vibe-Coded App Launch &amp; Auth Drift Checklist</h2>
+              <span class="mono" style="font-size:0.78rem;color:var(--green);font-weight:600;" id="chkScoreTag">Checklist: 0 / 100</span>
+            </div>
+            <p style="font-size:0.83rem;color:var(--ink-2);margin-bottom:14px;">
+              Static scans catch leaked secrets and SQL gaps, while operational checks below catch auth/webhook/deploy drift before real users hit production.
+            </p>
+            <div id="checklistRows" class="chk-list"></div>
+            <div class="input-foot" style="margin-top:14px;">
+              <span id="chkSummaryTxt">Mark each control Yes, No, or Unsure to compute your operational readiness score.</span>
+              <button id="btnCopyChecklist" class="btn" type="button">Copy Checklist Summary</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULTS & FINDINGS -->
+        <div class="findings-bar">
+          <h2>Findings &amp; Decoded Signals (<span id="findingsCount" class="mono">0</span>)</h2>
+          <div class="filter-row" role="group" aria-label="Filter findings by severity">
+            <button class="filter-pill active" data-sev="all" type="button">All (<span id="cntAll">0</span>)</button>
+            <button class="filter-pill" data-sev="critical" type="button">Critical (<span id="cntCritical">0</span>)</button>
+            <button class="filter-pill" data-sev="high" type="button">High (<span id="cntHigh">0</span>)</button>
+            <button class="filter-pill" data-sev="medium" type="button">Medium (<span id="cntMedium">0</span>)</button>
+            <button class="filter-pill" data-sev="info" type="button">Info (<span id="cntInfo">0</span>)</button>
+          </div>
+        </div>
+
+        <div id="jwtStrip" class="jwt-strip"></div>
+
+        <div class="export-row">
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy Redacted Markdown Report</button>
+          <button id="btnDlJson" class="btn" type="button">Download JSON Report</button>
+          <button id="btnCopySqlTop" class="btn" type="button">Copy Fix SQL Script</button>
+        </div>
+
+        <div id="findingsList" class="findings-list"></div>
+
+        <div id="remediationWrap" class="sql-box">
+          <div class="card-head">
+            <h3>Auto-Generated PostgreSQL / Supabase Remediation SQL</h3>
+            <button id="btnCopySql" class="btn" type="button">Copy Fix SQL</button>
+          </div>
+          <div class="sql-warn">
+            <strong>Staging-First Safety Warning:</strong> Review every <code>ALTER TABLE</code>, view option, and policy against your app's exact auth model and test in a staging/branch project before running against production. Enabling RLS on a table without an explicit <code>SELECT/INSERT</code> policy causes immediate default-deny empty responses.
+          </div>
+          <pre class="mini-pre mono" id="remediationPre"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="monitor-cta" class="cta-band">
+      <div class="wrap">
+        <div class="cta-head">
+          <div>
+            <div class="kicker mono">Continuous Protection · Zero Production DB Access Required</div>
+            <h2>Stop shipping Lovable &amp; Cursor deploys blind.</h2>
+          </div>
+          <p>
+            Need continuous PR checks before secrets or un-RLS'd migrations hit production, or want a human-verified read-only diagnostic on your repo? Pick either track below.
+          </p>
+        </div>
+
+        <div class="offer-grid">
+          <article class="offer-card highlight">
+            <div>
+              <div class="offer-top">
+                <span class="offer-tag mono">Continuous Deploy-Drift Monitor</span>
+                <span class="offer-pill mono">Early Access</span>
+              </div>
+              <div class="offer-price">$29 <span>/ month · per app</span></div>
+              <h3>Continuous PR &amp; Deploy-Drift Monitor</h3>
+              <p>Automated GitHub PR checks + scheduled public-bundle &amp; migration drift alerts sent to Slack or email whenever a new table ships without RLS or a secret creeps into <code>VITE_*</code>.</p>
+              <ul class="offer-list">
+                <li>Runs on every Pull Request &amp; weekly scheduled bundle check</li>
+                <li>Flags new tables missing <code>ENABLE ROW LEVEL SECURITY</code></li>
+                <li>Alerts on permissive <code>USING (true)</code> &amp; exposed LLM/Stripe keys</li>
+                <li>Zero production DB credentials or admin write access needed</li>
+              </ul>
+            </div>
+            <div class="offer-actions">
+              <a class="btn-cream" href="mailto:harsh@clearbrookops.com?subject=VibeGuard%20Early%20Access%20(%2429%2Fmo)&amp;body=Hi%20Harsh%2C%0A%0APlease%20add%20me%20to%20early%20access%20for%20the%20%2429%2Fmo%20VibeGuard%20PR%20%26%20Deploy-Drift%20Monitor.%0A%0AStack%20(Lovable%2FBolt%2FCursor%2FSupabase)%3A%20%0ARepo%20or%20app%20stage%3A%20">Join $29/mo Early Access →</a>
+              <button class="btn-dark-line mono" id="btnCopyEmail" type="button">Copy Email</button>
+            </div>
+          </article>
+
+          <article class="offer-card">
+            <div>
+              <div class="offer-top">
+                <span class="offer-tag mono">One-Off Offline Audit</span>
+                <span class="offer-pill mono">48-Hour Delivery</span>
+              </div>
+              <div class="offer-price">$490 <span>one-off · read-only repo</span></div>
+              <h3>Read-Only Security Diagnostic PDF</h3>
+              <p>Send a read-only repo snapshot or exported migrations + schema metadata JSON (never live production database access). Within 48 hours receive a full findings PDF + staging-ready SQL patch pack.</p>
+              <ul class="offer-list">
+                <li>Line-by-line review of RLS policies, views, Edge Functions &amp; auth flows</li>
+                <li>Exact copy-paste SQL migration patches tested offline</li>
+                <li>100% read-only scope — zero live production DB mutations</li>
+                <li>Mutual NDA ready · Wise / Skydo invoice</li>
+              </ul>
+            </div>
+            <div class="offer-actions">
+              <a class="btn-dark-line" href="mailto:harsh@clearbrookops.com?subject=VibeGuard%20Read-Only%20Security%20Diagnostic%20(%24490)&amp;body=Hi%20Harsh%2C%0A%0AWe%27d%20like%20a%2048-hour%20%24490%20Read-Only%20Security%20Diagnostic%20PDF.%0A%0AApp%20%2F%20Stack%3A%20%0ACurrent%20stage%20(pre-launch%20%2F%20live)%3A%20">Request $490 Read-Only Diagnostic →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <span>© 2026 Clearbrook Ops · Operated by Harsh (IST)</span>
+      <span>
+        <a href="./">Home</a> ·
+        <a href="./tools.html">Tools</a> ·
+        <a href="./apps.html">Atlassian Apps</a> ·
+        <a href="./support.html">Support</a> ·
+        <a href="./privacy.html">Privacy</a> ·
+        <a href="./terms.html">Terms</a> ·
+        <a href="mailto:harsh@clearbrookops.com">harsh@clearbrookops.com</a>
+      </span>
+    </footer>
+  </div>
+
+  <script id="vg-engine">
+    (function (root) {
+      "use strict";
+
+      const SENSITIVE_TABLE_RE = /^(users|profiles|leads|orders|payments|invoices|subscriptions|messages|customers|clients|bookings|tickets|api_keys|secrets|submissions|contacts|organizations|tenants)$/i;
+      const CLIENT_ENV_PREFIX_RE = /^(?:VITE_|NEXT_PUBLIC_|PUBLIC_|REACT_APP_)/;
+      const SECRET_ENV_NAME_RE = /(SERVICE_ROLE|SECRET|PRIVATE|ADMIN|OPENAI|ANTHROPIC|GEMINI|RESEND|STRIPE_SECRET|WEBHOOK_SECRET|DATABASE_URL|JWT_SECRET|DB_PASS|SMTP_PASS)/i;
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function maskSecret(str) {
+        const s = String(str || "").trim();
+        if (!s) return "";
+        if (s.length <= 12) return s.slice(0, 3) + "...[REDACTED]";
+        const headLen = s.startsWith("eyJ") ? 10 : Math.min(8, Math.max(4, Math.floor(s.length * 0.2)));
+        return s.slice(0, headLen) + "...[REDACTED]..." + s.slice(-4);
+      }
+
+      function decodeBase64Url(segment) {
+        try {
+          let b64 = String(segment || "").replace(/-/g, "+").replace(/_/g, "/");
+          const pad = b64.length % 4;
+          if (pad === 2) b64 += "==";
+          else if (pad === 3) b64 += "=";
+          else if (pad === 1) return null;
+
+          let jsonStr = "";
+          if (typeof atob === "function") {
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            if (typeof TextDecoder === "function") {
+              jsonStr = new TextDecoder("utf-8", { fatal: false }).decode(bytes);
+            } else {
+              jsonStr = bin;
+            }
+          } else if (typeof Buffer !== "undefined") {
+            jsonStr = Buffer.from(b64, "base64").toString("utf8");
+          } else {
+            return null;
+          }
+          return JSON.parse(jsonStr);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function lineNumberAt(text, index) {
+        if (index <= 0) return 1;
+        return text.slice(0, index).split(/\r?\n/).length;
+      }
+
+      function isPlaceholderValue(val) {
+        const v = String(val || "").trim().replace(/^['"`]|['"`]$/g, "");
+        if (!v || v.length < 6) return true;
+        return /^(?:your[_-]|example[_-]?secret|placeholder|changeme|replace[_-]?me|xxx+|dummy[_-]|<[^>]+>|\$\{[^}]+\})/i.test(v) || /placeholder/i.test(v);
+      }
+
+      function scanBundleAndSecrets(text, filename) {
+        const src = String(text || "");
+        const fname = filename || "pasted-input";
+        const findings = [];
+        const decodedJwts = [];
+        const seenKeys = new Set();
+
+        function pushFinding(f) {
+          const dedupeKey = [f.ruleId, f.line || 0, f.evidence || ""].join("::");
+          if (seenKeys.has(dedupeKey)) return;
+          seenKeys.add(dedupeKey);
+          findings.push(f);
+        }
+
+        // 1. JWT Inspection (eyJ... tokens)
+        const jwtRe = /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{4,}\b/g;
+        let m;
+        while ((m = jwtRe.exec(src)) !== null) {
+          const rawJwt = m[0];
+          const parts = rawJwt.split(".");
+          const header = decodeBase64Url(parts[0]);
+          const payload = decodeBase64Url(parts[1]);
+          const line = lineNumberAt(src, m.index);
+          const masked = maskSecret(rawJwt);
+
+          if (payload && typeof payload === "object") {
+            const role = String(payload.role || "").toLowerCase();
+            const meta = {
+              role: payload.role || "unknown",
+              iss: payload.iss || "—",
+              ref: payload.ref || "—",
+              exp: payload.exp ? new Date(payload.exp * 1000).toISOString().slice(0, 10) : "—",
+              alg: header && header.alg ? header.alg : "—",
+              masked,
+              line
+            };
+            decodedJwts.push(meta);
+
+            if (role === "service_role") {
+              pushFinding({
+                ruleId: "VG-JWT-001",
+                severity: "critical",
+                title: "Exposed Supabase service_role JWT",
+                location: fname + ":" + line,
+                line,
+                evidence: masked + " (iss=" + meta.iss + ", ref=" + meta.ref + ", role=service_role)",
+                description: "A Supabase service_role JWT bypasses ALL Row-Level Security (RLS) policies and grants full read/write/delete admin access to your database and storage.",
+                fix: "Rotate the service_role key immediately in Supabase Dashboard → Settings → API. Keep service_role strictly inside server-side Edge Functions or backend APIs (never in VITE_*, NEXT_PUBLIC_*, or browser bundles)."
+              });
+            } else if (role === "anon" || payload.iss === "supabase") {
+              pushFinding({
+                ruleId: "VG-JWT-002",
+                severity: "info",
+                title: "Public Supabase " + (payload.role || "anon") + " JWT detected (safe ONLY with RLS)",
+                location: fname + ":" + line,
+                line,
+                evidence: masked + " (iss=" + meta.iss + ", ref=" + meta.ref + ", role=" + (payload.role || "anon") + ")",
+                description: "Supabase publishable/anon keys are designed for browser clients — but anyone with this key can query your PostgREST endpoints directly unless strict RLS policies are enabled on every public table.",
+                fix: "Run Tab 2 (SQL & RLS Analyzer) on all migrations to confirm zero public tables lack RLS or use permissive USING (true) policies."
+              });
+            }
+          }
+        }
+
+        // 2. Supabase opaque secret & publishable keys (new format)
+        const sbSecretRe = /\bsb_secret_[A-Za-z0-9_-]{12,}\b/g;
+        while ((m = sbSecretRe.exec(src)) !== null) {
+          const line = lineNumberAt(src, m.index);
+          pushFinding({
+            ruleId: "VG-KEY-001",
+            severity: "critical",
+            title: "Exposed Supabase secret key (sb_secret_*)",
+            location: fname + ":" + line,
+            line,
+            evidence: maskSecret(m[0]),
+            description: "Supabase sb_secret_* keys carry full administrative privileges equivalent to service_role and bypass Row-Level Security.",
+            fix: "Revoke this key in Supabase Project Settings → API Keys and move privileged calls behind a server-side endpoint or Edge Function."
+          });
+        }
+
+        const sbPubRe = /\bsb_publishable_[A-Za-z0-9_-]{12,}\b/g;
+        while ((m = sbPubRe.exec(src)) !== null) {
+          const line = lineNumberAt(src, m.index);
+          pushFinding({
+            ruleId: "VG-JWT-002",
+            severity: "info",
+            title: "Supabase publishable key (sb_publishable_*) detected",
+            location: fname + ":" + line,
+            line,
+            evidence: maskSecret(m[0]),
+            description: "Publishable keys are safe in frontend code only when every table and storage bucket enforces strict Row-Level Security.",
+            fix: "Verify every table in Tab 2 (SQL & RLS Analyzer) has RLS enabled and scoped policies."
+          });
+        }
+
+        // 3. Postgres Connection URI & SUPABASE_JWT_SECRET
+        const pgUriRe = /\bpostgres(?:ql)?:\/\/[^:\s'"`]+:[^@\s'"`]+@[^\s'"`]+/gi;
+        while ((m = pgUriRe.exec(src)) !== null) {
+          const line = lineNumberAt(src, m.index);
+          pushFinding({
+            ruleId: "VG-JWT-003",
+            severity: "critical",
+            title: "Database connection string with embedded password",
+            location: fname + ":" + line,
+            line,
+            evidence: maskSecret(m[0]),
+            description: "Postgres connection URLs with credentials grant direct database access outside PostgREST and RLS.",
+            fix: "Rotate the database password in Supabase → Database Settings and store DATABASE_URL exclusively in server-only secrets."
+          });
+        }
+
+        const jwtSecretEnvRe = /^\s*(?:export\s+)?([A-Z0-9_]*SUPABASE_JWT_SECRET)\s*=\s*(.+)$/gm;
+        while ((m = jwtSecretEnvRe.exec(src)) !== null) {
+          if (!isPlaceholderValue(m[2])) {
+            const line = lineNumberAt(src, m.index);
+            pushFinding({
+              ruleId: "VG-JWT-003",
+              severity: "critical",
+              title: "SUPABASE_JWT_SECRET exposed in configuration",
+              location: fname + ":" + line,
+              line,
+              evidence: m[1] + "=" + maskSecret(m[2].trim()),
+              description: "Anyone with your Supabase JWT signing secret can forge valid auth tokens for any user ID or admin role.",
+              fix: "Remove SUPABASE_JWT_SECRET from client/shared configs and rotate the JWT secret if this file was ever committed or bundled."
+            });
+          }
+        }
+
+        // 4. Client-exposed env vars (VITE_, NEXT_PUBLIC_, PUBLIC_, REACT_APP_)
+        const envLineRe = /^\s*(?:export\s+)?((?:VITE|NEXT_PUBLIC|PUBLIC|REACT_APP)_[A-Z0-9_]+)\s*=\s*(.+)$/gm;
+        while ((m = envLineRe.exec(src)) !== null) {
+          const varName = m[1];
+          const varVal = m[2].trim().replace(/^['"]|['"]$/g, "");
+          if (SECRET_ENV_NAME_RE.test(varName) && !isPlaceholderValue(varVal)) {
+            const line = lineNumberAt(src, m.index);
+            pushFinding({
+              ruleId: "VG-ENV-001",
+              severity: "critical",
+              title: "Sensitive secret bundled into client-exposed env var (" + varName + ")",
+              location: fname + ":" + line,
+              line,
+              evidence: varName + "=" + maskSecret(varVal),
+              description: "Frameworks like Vite, Next.js, Astro, and CRA inline any variable starting with VITE_, NEXT_PUBLIC_, PUBLIC_, or REACT_APP_ straight into public browser JavaScript.",
+              fix: "Rename " + varName + " without the public prefix, rotate the credential, and call the API from a backend route or Supabase Edge Function."
+            });
+          }
+        }
+
+        // Also catch import.meta.env.VITE_*SECRET or process.env.NEXT_PUBLIC_*SECRET in JS/TS code
+        const codeEnvRefRe = /\b(?:import\.meta\.env|process\.env)\.((?:VITE|NEXT_PUBLIC|PUBLIC|REACT_APP)_[A-Z0-9_]+)\b/g;
+        while ((m = codeEnvRefRe.exec(src)) !== null) {
+          const varName = m[1];
+          if (SECRET_ENV_NAME_RE.test(varName)) {
+            const line = lineNumberAt(src, m.index);
+            pushFinding({
+              ruleId: "VG-ENV-001",
+              severity: "critical",
+              title: "Frontend code reads privileged public env var (" + varName + ")",
+              location: fname + ":" + line,
+              line,
+              evidence: m[0],
+              description: "Reading a secret-named public environment variable in browser code exposes the underlying credential in the compiled client bundle.",
+              fix: "Move this logic to a server route / Edge Function and remove the VITE_/NEXT_PUBLIC_ variable."
+            });
+          }
+        }
+
+        // 5. Stripe keys
+        const stripePatterns = [
+          { re: /\b(?:sk_live|rk_live)_[A-Za-z0-9]{12,}\b/g, sev: "critical", label: "Stripe live secret/restricted key" },
+          { re: /\bwhsec_[A-Za-z0-9]{12,}\b/g, sev: "medium", label: "Stripe webhook signing secret (whsec_*)" },
+          { re: /\bsk_test_[A-Za-z0-9]{12,}\b/g, sev: "medium", label: "Stripe test secret key (sk_test_*)" }
+        ];
+        stripePatterns.forEach((p) => {
+          while ((m = p.re.exec(src)) !== null) {
+            const line = lineNumberAt(src, m.index);
+            pushFinding({
+              ruleId: "VG-SEC-001",
+              severity: p.sev,
+              title: p.label + " detected",
+              location: fname + ":" + line,
+              line,
+              evidence: maskSecret(m[0]),
+              description: p.sev === "critical"
+                ? "Exposed Stripe live secret keys allow attackers to issue refunds, create charges, or read customer billing records."
+                : "Stripe webhook/test secrets belong strictly on backend webhook handlers, never in frontend files.",
+              fix: "Rotate the key in Stripe Dashboard → Developers → API Keys and keep it exclusively in server/Edge Function secrets."
+            });
+          }
+        });
+
+        // 6. Third-party LLM & Cloud API keys
+        const thirdPartyPatterns = [
+          { re: /\bsk-(?:proj|svcacct)-[A-Za-z0-9_-]{16,}\b/g, label: "OpenAI Project / Service Account API key" },
+          { re: /\bsk-[A-Za-z0-9]{32,}\b/g, label: "OpenAI API key" },
+          { re: /\bsk-ant-api03-[A-Za-z0-9_-]{16,}\b/g, label: "Anthropic API key" },
+          { re: /\bsk-or-v1-[A-Za-z0-9]{16,}\b/g, label: "OpenRouter API key" },
+          { re: /\bAIzaSy[0-9A-Za-z_-]{20,}\b/g, label: "Google AI / Firebase API key" },
+          { re: /\bgsk_[A-Za-z0-9]{16,}\b/g, label: "Groq API key" },
+          { re: /\bre_[A-Za-z0-9_]{16,}\b/g, label: "Resend API key" },
+          { re: /\b(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b/g, label: "GitHub Personal Access Token" },
+          { re: /\bAKIA[0-9A-Z]{16}\b/g, label: "AWS Access Key ID" }
+        ];
+        thirdPartyPatterns.forEach((p) => {
+          while ((m = p.re.exec(src)) !== null) {
+            const tok = m[0];
+            // Skip Anthropic/OpenRouter prefixes when already captured by more specific rule
+            if (p.label === "OpenAI API key" && (tok.startsWith("sk-ant-") || tok.startsWith("sk-or-") || tok.startsWith("sk-proj-") || tok.startsWith("sk-svcacct-"))) {
+              continue;
+            }
+            const line = lineNumberAt(src, m.index);
+            pushFinding({
+              ruleId: "VG-SEC-002",
+              severity: "critical",
+              title: "Exposed " + p.label,
+              location: fname + ":" + line,
+              line,
+              evidence: maskSecret(tok),
+              description: "Any third-party API key shipped in .env public vars or client JS can be extracted from DevTools and drained on your billing card within minutes.",
+              fix: "Revoke/rotate this key immediately at the provider dashboard and proxy requests through a rate-limited server endpoint or Edge Function."
+            });
+          }
+        });
+
+        // 7. Direct browser fetch/axios to paid LLM/billing/email APIs with Authorization header
+        const browserApiRe = /(?:fetch|axios(?:\.\w+)?)\s*\([^)]*https:\/\/api\.(openai|anthropic|stripe|resend)\.com[^)]*Authorization/gis;
+        while ((m = browserApiRe.exec(src)) !== null) {
+          const line = lineNumberAt(src, m.index);
+          pushFinding({
+            ruleId: "VG-CODE-001",
+            severity: "high",
+            title: "Direct client-side call to api." + m[1].toLowerCase() + ".com with Authorization header",
+            location: fname + ":" + line,
+            line,
+            evidence: m[0].slice(0, 120).replace(/\s+/g, " "),
+            description: "Calling paid LLM, email, or billing APIs directly from browser code leaks bearer tokens in the Network tab.",
+            fix: "Move the API call into a Supabase Edge Function or backend API route that authenticates the caller via supabase.auth.getUser()."
+          });
+        }
+
+        // 8. dangerouslyAllowBrowser / createClient with service role
+        const dangerBrowserRe = /\bdangerouslyAllowBrowser\s*:\s*true\b/g;
+        while ((m = dangerBrowserRe.exec(src)) !== null) {
+          const line = lineNumberAt(src, m.index);
+          pushFinding({
+            ruleId: "VG-CODE-002",
+            severity: "high",
+            title: "SDK instantiated with dangerouslyAllowBrowser: true",
+            location: fname + ":" + line,
+            line,
+            evidence: m[0],
+            description: "Lovable/AI-generated demos often enable dangerouslyAllowBrowser: true to silence OpenAI/Anthropic SDK warnings, exposing your API key to every visitor.",
+            fix: "Remove dangerouslyAllowBrowser: true and proxy completions through a server route or Edge Function."
+          });
+        }
+
+        const createClientServiceRe = /\bcreateClient\s*\([^)]*(?:service_?role|SERVICE_ROLE|sb_secret_)[^)]*\)/gi;
+        while ((m = createClientServiceRe.exec(src)) !== null) {
+          const line = lineNumberAt(src, m.index);
+          pushFinding({
+            ruleId: "VG-CODE-002",
+            severity: "high",
+            title: "Supabase createClient() initialized with service-role variable",
+            location: fname + ":" + line,
+            line,
+            evidence: m[0].slice(0, 110).replace(/\s+/g, " "),
+            description: "Passing a service_role key into createClient() disables RLS for every query executed by that client instance.",
+            fix: "Use the public anon/publishable key in frontend code, and restrict service_role clients strictly to verified server/Edge Function contexts."
+          });
+        }
+
+        // 9. auth.getSession() used without auth.getUser()
+        const getSessionRe = /\bauth\.getSession\s*\(\s*\)/g;
+        if (getSessionRe.test(src) && !/\bauth\.getUser\s*\(\s*\)/.test(src)) {
+          getSessionRe.lastIndex = 0;
+          const gm = getSessionRe.exec(src);
+          const line = lineNumberAt(src, gm.index);
+          pushFinding({
+            ruleId: "VG-CODE-003",
+            severity: "medium",
+            title: "auth.getSession() used without server-verified auth.getUser()",
+            location: fname + ":" + line,
+            line,
+            evidence: "supabase.auth.getSession()",
+            description: "Supabase warns that getSession() reads raw local storage/cookies without re-validating the JWT signature against the Auth server, making it unsafe for server/middleware authorization checks.",
+            fix: "Use await supabase.auth.getUser() on any protected server route, middleware, or Edge Function before trusting user identity."
+          });
+        }
+
+        // 10. Client-side admin email check or permissive CORS + auth
+        const clientAdminRe = /\b(?:user|session\.user)\.email\s*===?\s*['"][^'"]+@[^'"]+['"]/g;
+        while ((m = clientAdminRe.exec(src)) !== null) {
+          const line = lineNumberAt(src, m.index);
+          pushFinding({
+            ruleId: "VG-CODE-004",
+            severity: "medium",
+            title: "Client-side hardcoded admin email check",
+            location: fname + ":" + line,
+            line,
+            evidence: m[0],
+            description: "Checking an admin email in React/Vue state only hides UI buttons — attackers can still call your API or PostgREST tables directly.",
+            fix: "Enforce admin permissions inside Postgres RLS policies (via app_metadata or an admin_roles table) and backend endpoints."
+          });
+        }
+
+        const wildcardCorsRe = /['"]Access-Control-Allow-Origin['"]\s*:\s*['"]\*['"]/gi;
+        if (wildcardCorsRe.test(src) && /\bAuthorization\b/i.test(src)) {
+          wildcardCorsRe.lastIndex = 0;
+          const cm = wildcardCorsRe.exec(src);
+          const line = lineNumberAt(src, cm.index);
+          pushFinding({
+            ruleId: "VG-CODE-004",
+            severity: "medium",
+            title: "Wildcard CORS (Access-Control-Allow-Origin: *) paired with Authorization",
+            location: fname + ":" + line,
+            line,
+            evidence: cm[0],
+            description: "Allowing any origin (*) on authenticated Edge Functions lets arbitrary third-party sites invoke endpoints from a user's browser context.",
+            fix: "Restrict Access-Control-Allow-Origin to an explicit allowlist of your production and staging app domains."
+          });
+        }
+
+        return { findings, decodedJwts };
+      }
+
+      function stripSqlCommentsPreserveNewlines(sql) {
+        let out = "";
+        let i = 0;
+        const n = sql.length;
+        let inSingle = false;
+        let inDouble = false;
+        let inBlockComment = false;
+        let inLineComment = false;
+
+        while (i < n) {
+          const ch = sql[i];
+          const next = i + 1 < n ? sql[i + 1] : "";
+
+          if (inLineComment) {
+            if (ch === "\n") {
+              inLineComment = false;
+              out += "\n";
+            } else {
+              out += " ";
+            }
+            i++;
+            continue;
+          }
+
+          if (inBlockComment) {
+            if (ch === "*" && next === "/") {
+              inBlockComment = false;
+              out += "  ";
+              i += 2;
+            } else {
+              out += ch === "\n" ? "\n" : " ";
+              i++;
+            }
+            continue;
+          }
+
+          if (!inSingle && !inDouble) {
+            if (ch === "-" && next === "-") {
+              inLineComment = true;
+              out += "  ";
+              i += 2;
+              continue;
+            }
+            if (ch === "/" && next === "*") {
+              inBlockComment = true;
+              out += "  ";
+              i += 2;
+              continue;
+            }
+          }
+
+          if (ch === "'" && !inDouble) {
+            inSingle = !inSingle;
+            out += ch;
+            i++;
+            continue;
+          }
+          if (ch === '"' && !inSingle) {
+            inDouble = !inDouble;
+            out += ch;
+            i++;
+            continue;
+          }
+          out += ch;
+          i++;
+        }
+        return out;
+      }
+
+      function normalizeTableName(rawSchema, rawName) {
+        const clean = (s) => String(s || "").replace(/^"|"$/g, "").trim();
+        const schema = clean(rawSchema).toLowerCase() || "public";
+        const name = clean(rawName).toLowerCase();
+        return { schema, name, full: schema + "." + name };
+      }
+
+      function scanMetadataJson(parsed) {
+        const findings = [];
+        const remediation = [];
+        const tables = Array.isArray(parsed.tables) ? parsed.tables : [];
+        const policies = Array.isArray(parsed.policies) ? parsed.policies : [];
+        const views = Array.isArray(parsed.views) ? parsed.views : [];
+        const buckets = Array.isArray(parsed.buckets) ? parsed.buckets : [];
+
+        const policyCountByTable = new Map();
+        let rlsEnabledCount = 0;
+
+        tables.forEach((t) => {
+          const schema = String(t.schema || "public").toLowerCase();
+          const name = String(t.name || "").toLowerCase();
+          if (!name) return;
+          const full = schema + "." + name;
+          if (t.rls_enabled === true || t.rls_enabled === "true" || t.rls_enabled === "t") {
+            rlsEnabledCount++;
+          } else {
+            findings.push({
+              ruleId: "VG-RLS-001",
+              severity: "critical",
+              title: "Table '" + full + "' has Row-Level Security DISABLED",
+              location: "metadata:" + full,
+              evidence: full + " (rls_enabled = false)",
+              description: "Any client with your public Supabase anon/publishable key can query or mutate rows in '" + full + "' via PostgREST.",
+              fix: "Enable RLS and add scoped policies using auth.uid()."
+            });
+            remediation.push('ALTER TABLE ' + schema + '."' + name + '" ENABLE ROW LEVEL SECURITY;');
+          }
+        });
+
+        policies.forEach((p) => {
+          const schema = String(p.schema || "public").toLowerCase();
+          const tbl = String(p.table || "").toLowerCase();
+          const full = schema + "." + tbl;
+          policyCountByTable.set(full, (policyCountByTable.get(full) || 0) + 1);
+
+          const cmd = String(p.cmd || "ALL").toUpperCase();
+          const qual = String(p.qual || "").trim();
+          const wc = String(p.with_check || "").trim();
+          const combined = (qual + " " + wc).toLowerCase();
+
+          if (/^(?:true|\(\s*true\s*\))$/i.test(qual) || /^(?:true|\(\s*true\s*\))$/i.test(wc)) {
+            const isWrite = /INSERT|UPDATE|DELETE|ALL/.test(cmd);
+            const isSens = SENSITIVE_TABLE_RE.test(tbl);
+            const sev = (isWrite || isSens) ? "critical" : "medium";
+            findings.push({
+              ruleId: "VG-RLS-002",
+              severity: sev,
+              title: "Permissive RLS policy '" + (p.name || "unnamed") + "' on '" + full + "' (" + cmd + ")",
+              location: "metadata:" + full,
+              evidence: "cmd=" + cmd + ", qual=" + (qual || "—") + ", with_check=" + (wc || "—"),
+              description: isWrite
+                ? "Permissive write policy allows unauthenticated or arbitrary users to insert/update/delete rows."
+                : "Permissive SELECT policy exposes every row in '" + full + "' to anyone holding the public anon key.",
+              fix: "Replace true with an explicit ownership or role predicate such as (SELECT auth.uid()) = user_id."
+            });
+          }
+
+          if (/\b(?:user_metadata|raw_user_meta_data)\b/.test(combined)) {
+            findings.push({
+              ruleId: "VG-RLS-004",
+              severity: "high",
+              title: "RLS policy '" + (p.name || "unnamed") + "' trusts user_metadata",
+              location: "metadata:" + full,
+              evidence: combined.slice(0, 140),
+              description: "End users can overwrite their own user_metadata via supabase.auth.updateUser(), enabling privilege escalation if a policy checks user_metadata.role.",
+              fix: "Switch policy checks to auth.jwt() -> 'app_metadata' or a server-managed roles table."
+            });
+          }
+
+          if (schema === "storage" && tbl === "objects" && /^(?:true|\(\s*true\s*\))$/i.test(qual || wc)) {
+            findings.push({
+              ruleId: "VG-STR-001",
+              severity: "high",
+              title: "Permissive storage.objects policy '" + (p.name || "unnamed") + "'",
+              location: "metadata:storage.objects",
+              evidence: "qual=" + (qual || "—") + " with_check=" + (wc || "—"),
+              description: "An unrestricted storage.objects policy allows public listing, reading, or overwriting of uploaded files.",
+              fix: "Scope storage.objects policies by bucket_id and (storage.foldername(name))[1] = auth.uid()::text."
+            });
+          }
+        });
+
+        tables.forEach((t) => {
+          const schema = String(t.schema || "public").toLowerCase();
+          const name = String(t.name || "").toLowerCase();
+          const full = schema + "." + name;
+          if ((t.rls_enabled === true || t.rls_enabled === "true" || t.rls_enabled === "t") && !policyCountByTable.get(full)) {
+            findings.push({
+              ruleId: "VG-RLS-003",
+              severity: "high",
+              title: "Table '" + full + "' has RLS enabled with 0 policies (default-deny)",
+              location: "metadata:" + full,
+              evidence: "rls_enabled=true, policy_count=0",
+              description: "With RLS enabled and zero policies, anon/authenticated clients silently receive empty arrays, which often tempts builders into leaking service_role keys to bypass it.",
+              fix: "Add explicit least-privilege SELECT/INSERT/UPDATE/DELETE policies scoped to auth.uid()."
+            });
+          }
+        });
+
+        views.forEach((v) => {
+          const def = String(v.definition || "");
+          if (!/security_invoker\s*=\s*true/i.test(def)) {
+            const full = (v.schema || "public") + "." + v.name;
+            findings.push({
+              ruleId: "VG-RLS-005",
+              severity: "high",
+              title: "View '" + full + "' may bypass RLS (security_invoker not confirmed)",
+              location: "metadata:" + full,
+              evidence: "View in public schema without security_invoker = true",
+              description: "Standard Postgres views execute as the view owner and bypass caller RLS unless created WITH (security_invoker = true).",
+              fix: "Recreate the view with WITH (security_invoker = true) on Postgres 15+."
+            });
+            remediation.push("ALTER VIEW " + full + " SET (security_invoker = true);");
+          }
+        });
+
+        buckets.forEach((b) => {
+          if (b.public === true || b.public === "true") {
+            findings.push({
+              ruleId: "VG-STR-001",
+              severity: "high",
+              title: "Public Supabase Storage bucket '" + (b.name || b.id) + "'",
+              location: "metadata:storage.buckets",
+              evidence: "bucket=" + (b.name || b.id) + ", public=true",
+              description: "Public storage buckets expose objects via predictable URLs without signed tokens.",
+              fix: "Set public = false for user uploads, invoices, or private assets and serve via signed URLs."
+            });
+          }
+        });
+
+        return {
+          mode: "metadata-json",
+          findings,
+          tablesTotal: tables.length,
+          tablesRlsEnabled: rlsEnabledCount,
+          remediationSql: remediation.length
+            ? "-- Review in staging before running in production\n" + remediation.join("\n")
+            : "-- No automatic SQL patches generated."
+        };
+      }
+
+      function scanSqlAndRls(input, filename) {
+        const raw = String(input || "").trim();
+        const fname = filename || "migrations.sql";
+        if (!raw) {
+          return { mode: "empty", findings: [], tablesTotal: 0, tablesRlsEnabled: 0, remediationSql: "" };
+        }
+
+        if (raw.startsWith("{") || raw.startsWith("[")) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object" && (Array.isArray(parsed.tables) || Array.isArray(parsed.policies) || Array.isArray(parsed.buckets))) {
+              return scanMetadataJson(parsed);
+            }
+          } catch (e) {
+            // Fall through to SQL parser if not valid JSON
+          }
+        }
+
+        const cleanSql = stripSqlCommentsPreserveNewlines(raw);
+        const findings = [];
+        const remediation = [];
+        const tablesMap = new Map(); // full -> { schema, name, full, line, rlsEnabled, policyCount }
+
+        // 1. Collect CREATE TABLE statements
+        const createTableRe = /\bCREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:("?[\w]+"?)\.)?("?[\w]+"?)\s*\(/gi;
+        let m;
+        while ((m = createTableRe.exec(cleanSql)) !== null) {
+          const info = normalizeTableName(m[1] || "public", m[2]);
+          if (info.schema === "auth" || info.schema === "storage" || info.schema === "pg_catalog") continue;
+          const line = lineNumberAt(cleanSql, m.index);
+          if (!tablesMap.has(info.full)) {
+            tablesMap.set(info.full, {
+              schema: info.schema,
+              name: info.name,
+              full: info.full,
+              line,
+              rlsEnabled: false,
+              policyCount: 0
+            });
+          }
+        }
+
+        // 2. Collect ALTER TABLE ... ENABLE ROW LEVEL SECURITY
+        const enableRlsRe = /\bALTER\s+TABLE\s+(?:ONLY\s+)?(?:("?[\w]+"?)\.)?("?[\w]+"?)\s+ENABLE\s+ROW\s+LEVEL\s+SECURITY\b/gi;
+        while ((m = enableRlsRe.exec(cleanSql)) !== null) {
+          const info = normalizeTableName(m[1] || "public", m[2]);
+          if (tablesMap.has(info.full)) {
+            tablesMap.get(info.full).rlsEnabled = true;
+          } else if (info.schema !== "storage" && info.schema !== "auth") {
+            tablesMap.set(info.full, {
+              schema: info.schema,
+              name: info.name,
+              full: info.full,
+              line: lineNumberAt(cleanSql, m.index),
+              rlsEnabled: true,
+              policyCount: 0
+            });
+          }
+        }
+
+        // 3. Parse CREATE POLICY statements
+        const policyStmtRe = /\bCREATE\s+POLICY\s+("?[^"\n;]+"?|[\w]+)\s+ON\s+(?:("?[\w]+"?)\.)?("?[\w]+"?)([\s\S]*?);/gi;
+        while ((m = policyStmtRe.exec(cleanSql)) !== null) {
+          const policyName = m[1].replace(/^"|"$/g, "").trim();
+          const info = normalizeTableName(m[2] || "public", m[3]);
+          const body = m[4] || "";
+          const line = lineNumberAt(cleanSql, m.index);
+
+          if (tablesMap.has(info.full)) {
+            tablesMap.get(info.full).policyCount += 1;
+          }
+
+          const forMatch = /\bFOR\s+(SELECT|INSERT|UPDATE|DELETE|ALL)\b/i.exec(body);
+          const cmd = forMatch ? forMatch[1].toUpperCase() : "ALL";
+
+          const usingMatch = /\bUSING\s*\(\s*true\s*\)/i.test(body);
+          const withCheckMatch = /\bWITH\s+CHECK\s*\(\s*true\s*\)/i.test(body);
+
+          if (info.schema === "storage" && info.name === "objects" && (usingMatch || withCheckMatch)) {
+            findings.push({
+              ruleId: "VG-STR-001",
+              severity: "high",
+              title: "Permissive storage.objects policy '" + policyName + "'",
+              location: fname + ":" + line,
+              line,
+              evidence: "CREATE POLICY \"" + policyName + "\" ON storage.objects ... " + (usingMatch ? "USING (true)" : "WITH CHECK (true)"),
+              description: "Allowing unrestricted access on storage.objects lets anonymous users read, overwrite, or enumerate files across your bucket.",
+              fix: "Restrict storage.objects policies to a specific bucket_id and (storage.foldername(name))[1] = auth.uid()::text."
+            });
+          } else if (usingMatch || withCheckMatch) {
+            const isWrite = cmd === "INSERT" || cmd === "UPDATE" || cmd === "DELETE" || cmd === "ALL";
+            const isSens = SENSITIVE_TABLE_RE.test(info.name);
+            const sev = (isWrite || isSens) ? "critical" : "medium";
+            findings.push({
+              ruleId: "VG-RLS-002",
+              severity: sev,
+              title: "Permissive RLS policy '" + policyName + "' on '" + info.full + "' (FOR " + cmd + ")",
+              location: fname + ":" + line,
+              line,
+              evidence: "ON " + info.full + " FOR " + cmd + " ... " + (usingMatch ? "USING (true)" : "WITH CHECK (true)"),
+              description: isWrite
+                ? "Using (true) / WITH CHECK (true) on write operations allows arbitrary authenticated or anonymous API callers to tamper with rows."
+                : "USING (true) exposes every row in '" + info.full + "' to anyone holding the public anon key.",
+              fix: "Replace (true) with a strict ownership check such as ((SELECT auth.uid()) = user_id)."
+            });
+          }
+
+          if (/\b(?:user_metadata|raw_user_meta_data)\b/i.test(body)) {
+            findings.push({
+              ruleId: "VG-RLS-004",
+              severity: "high",
+              title: "RLS policy '" + policyName + "' checks user_metadata (client-editable)",
+              location: fname + ":" + line,
+              line,
+              evidence: body.trim().slice(0, 140).replace(/\s+/g, " "),
+              description: "Supabase users can modify their own user_metadata via supabase.auth.updateUser(), allowing privilege escalation if policies trust user_metadata.",
+              fix: "Move roles/permissions into app_metadata (service-only) or a server-managed user_roles table."
+            });
+          }
+        }
+
+        // 4. Flag tables missing RLS or enabled with 0 policies
+        let rlsEnabledCount = 0;
+        tablesMap.forEach((t) => {
+          if (!t.rlsEnabled) {
+            findings.push({
+              ruleId: "VG-RLS-001",
+              severity: "critical",
+              title: "Table '" + t.full + "' created without ENABLE ROW LEVEL SECURITY",
+              location: fname + ":" + t.line,
+              line: t.line,
+              evidence: "CREATE TABLE " + t.full + " (no active ALTER TABLE ... ENABLE ROW LEVEL SECURITY)",
+              description: "Without Row-Level Security enabled, Supabase exposes '" + t.full + "' over PostgREST to anyone holding your public anon/publishable key.",
+              fix: "Run ALTER TABLE " + t.full + " ENABLE ROW LEVEL SECURITY; and add explicit scoped policies."
+            });
+            remediation.push('ALTER TABLE ' + t.schema + '."' + t.name + '" ENABLE ROW LEVEL SECURITY;');
+            remediation.push('-- Example owner-scoped policy for ' + t.full + ' (verify user_id column before running):');
+            remediation.push('-- CREATE POLICY "' + t.name + '_owner_all" ON ' + t.full + ' FOR ALL TO authenticated USING ((SELECT auth.uid()) = user_id) WITH CHECK ((SELECT auth.uid()) = user_id);');
+          } else {
+            rlsEnabledCount++;
+            if (t.policyCount === 0) {
+              findings.push({
+                ruleId: "VG-RLS-003",
+                severity: "high",
+                title: "Table '" + t.full + "' has RLS enabled but 0 policies defined",
+                location: fname + ":" + t.line,
+                line: t.line,
+                evidence: "ENABLE ROW LEVEL SECURITY present, 0 CREATE POLICY statements found",
+                description: "RLS with zero policies defaults to deny-all for anon/authenticated clients, often causing silent empty [] bugs or tempting builders to expose service_role in frontend code.",
+                fix: "Define explicit least-privilege SELECT/INSERT/UPDATE/DELETE policies for '" + t.full + "'."
+              });
+            }
+          }
+        });
+
+        // 5. SECURITY DEFINER functions without SET search_path
+        const secDefRe = /\bCREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\s+(?:("?[\w]+"?)\.)?("?[\w]+"?)[\s\S]*?\bSECURITY\s+DEFINER\b([\s\S]*?)(?:\$\$;|\$body\$;|\$function\$;|LANGUAGE\s+\w+\s*;)/gi;
+        while ((m = secDefRe.exec(cleanSql)) !== null) {
+          const fnInfo = normalizeTableName(m[1] || "public", m[2]);
+          const fullMatch = m[0];
+          if (!/\bSET\s+search_path\b/i.test(fullMatch)) {
+            const line = lineNumberAt(cleanSql, m.index);
+            findings.push({
+              ruleId: "VG-RLS-005",
+              severity: "high",
+              title: "SECURITY DEFINER function '" + fnInfo.full + "' missing SET search_path",
+              location: fname + ":" + line,
+              line,
+              evidence: "FUNCTION " + fnInfo.full + " ... SECURITY DEFINER (no SET search_path)",
+              description: "A SECURITY DEFINER function runs with creator privileges and is vulnerable to search_path hijacking unless SET search_path = '' (or pg_catalog, public) is pinned.",
+              fix: "Add SET search_path = '' right after SECURITY DEFINER and schema-qualify table references inside the function body."
+            });
+            remediation.push("ALTER FUNCTION " + fnInfo.full + "(/* args */) SET search_path = '';");
+          }
+        }
+
+        // 6. Views without security_invoker = true
+        const viewRe = /\bCREATE\s+(?:OR\s+REPLACE\s+)?VIEW\s+(?:("?[\w]+"?)\.)?("?[\w]+"?)([\s\S]*?)\bAS\b/gi;
+        while ((m = viewRe.exec(cleanSql)) !== null) {
+          const vInfo = normalizeTableName(m[1] || "public", m[2]);
+          const opts = m[3] || "";
+          if (!/\bsecurity_invoker\s*=\s*true\b/i.test(opts)) {
+            const line = lineNumberAt(cleanSql, m.index);
+            findings.push({
+              ruleId: "VG-RLS-005",
+              severity: "high",
+              title: "View '" + vInfo.full + "' missing WITH (security_invoker = true)",
+              location: fname + ":" + line,
+              line,
+              evidence: "CREATE VIEW " + vInfo.full + " (runs with view creator permissions by default)",
+              description: "Postgres views default to SECURITY DEFINER semantics, bypassing underlying table RLS policies for API callers.",
+              fix: "Add WITH (security_invoker = true) to the view definition on Postgres 15+."
+            });
+            remediation.push("ALTER VIEW " + vInfo.full + " SET (security_invoker = true);");
+          }
+        }
+
+        // 7. Public storage buckets in SQL
+        const bucketInsertRe = /\bINSERT\s+INTO\s+storage\.buckets\b[\s\S]*?;/gi;
+        while ((m = bucketInsertRe.exec(cleanSql)) !== null) {
+          const stmt = m[0];
+          if (/\btrue\b/i.test(stmt)) {
+            const line = lineNumberAt(cleanSql, m.index);
+            findings.push({
+              ruleId: "VG-STR-001",
+              severity: "high",
+              title: "Public storage bucket created via SQL (storage.buckets)",
+              location: fname + ":" + line,
+              line,
+              evidence: stmt.slice(0, 140).replace(/\s+/g, " "),
+              description: "Creating a storage bucket with public = true exposes every file URL directly without signed URL authorization.",
+              fix: "Set public = false for private or user-uploaded files and issue short-lived signed URLs from authenticated endpoints."
+            });
+          }
+        }
+
+        // 8. Overbroad GRANT ALL to anon / authenticated
+        const grantAllRe = /\bGRANT\s+ALL(?:\s+PRIVILEGES)?\s+ON\s+[\s\S]*?\bTO\s+(?:anon|authenticated)\b[^;]*;/gi;
+        while ((m = grantAllRe.exec(cleanSql)) !== null) {
+          const line = lineNumberAt(cleanSql, m.index);
+          findings.push({
+            ruleId: "VG-RLS-006",
+            severity: "medium",
+            title: "Overbroad GRANT ALL granted to anon/authenticated role",
+            location: fname + ":" + line,
+            line,
+            evidence: m[0].slice(0, 130).replace(/\s+/g, " "),
+            description: "Granting ALL privileges (including TRUNCATE/REFERENCES/TRIGGER) to client roles expands blast radius beyond minimal SELECT/INSERT/UPDATE/DELETE.",
+            fix: "Grant only the specific table operations your application requires and rely on RLS for row filtering."
+          });
+        }
+
+        return {
+          mode: "sql",
+          findings,
+          tablesTotal: tablesMap.size,
+          tablesRlsEnabled: rlsEnabledCount,
+          remediationSql: remediation.length
+            ? "-- Review in staging before running in production\n" + remediation.join("\n")
+            : "-- No missing RLS or view/function patches required."
+        };
+      }
+
+      const CHECKLIST_ITEMS = [
+        { id: "c1", weight: 12, title: "Supabase service_role & secret keys isolated to server/Edge Functions only", desc: "Zero VITE_*, NEXT_PUBLIC_*, or client bundle exposure." },
+        { id: "c2", weight: 14, title: "Row-Level Security (RLS) enabled on 100% of public tables", desc: "Every newly created migration includes ENABLE ROW LEVEL SECURITY." },
+        { id: "c3", weight: 12, title: "No permissive USING (true) / WITH CHECK (true) on private or write tables", desc: "Policies scope rows via (SELECT auth.uid()) = user_id or org membership." },
+        { id: "c4", weight: 10, title: "Server routes validate caller identity via auth.getUser()", desc: "Never trust auth.getSession() alone or client-sent user_id fields." },
+        { id: "c5", weight: 10, title: "Admin/role checks use app_metadata or server role tables (not user_metadata)", desc: "Prevents users elevating privileges via auth.updateUser()." },
+        { id: "c6", weight: 10, title: "LLM, Stripe & email API keys proxied behind authenticated backend routes", desc: "Browser never sends Authorization: Bearer sk-... directly to third-party APIs." },
+        { id: "c7", weight: 8,  title: "Stripe/webhook endpoints verify cryptographic signatures on raw body", desc: "Reject forged billing/subscription webhook payloads." },
+        { id: "c8", weight: 8,  title: "Edge Functions restrict CORS origins & rate-limit expensive AI calls", desc: "No wildcard * CORS with credentials or unthrottled AI completions." },
+        { id: "c9", weight: 8,  title: "Postgres views use security_invoker = true & SECURITY DEFINER pins search_path", desc: "Prevents accidental RLS bypass through helper views or RPCs." },
+        { id: "c10", weight: 8, title: "Private user uploads stored in non-public buckets with signed URLs", desc: "Avoid public = true buckets for user invoices, IDs, or private docs." }
+      ];
+
+      function scoreChecklist(answers) {
+        const ans = answers || {};
+        let earned = 0;
+        let max = 0;
+        const blockers = [];
+        CHECKLIST_ITEMS.forEach((item) => {
+          max += item.weight;
+          const val = ans[item.id] || "unsure";
+          if (val === "yes") earned += item.weight;
+          else if (val === "unsure") earned += item.weight * 0.25;
+          else blockers.push(item.title);
+        });
+        const score = max > 0 ? Math.round((earned / max) * 100) : 0;
+        let grade = "F";
+        if (score >= 90) grade = "A";
+        else if (score >= 75) grade = "B";
+        else if (score >= 60) grade = "C";
+        else if (score >= 40) grade = "D";
+        return { score, grade, blockers, total: CHECKLIST_ITEMS.length };
+      }
+
+      function computeOverallReport(bundleRes, sqlRes) {
+        const bFindings = (bundleRes && Array.isArray(bundleRes.findings)) ? bundleRes.findings : [];
+        const sFindings = (sqlRes && Array.isArray(sqlRes.findings)) ? sqlRes.findings : [];
+        const all = bFindings.concat(sFindings);
+        const counts = { critical: 0, high: 0, medium: 0, info: 0 };
+        all.forEach((f) => {
+          const sev = (f.severity || "info").toLowerCase();
+          if (counts[sev] !== undefined) counts[sev]++;
+        });
+
+        const penalty = counts.critical * 22 + counts.high * 12 + counts.medium * 5;
+        const score = Math.max(0, Math.min(100, 100 - penalty));
+        let grade = "A";
+        if (counts.critical > 0 && score > 59) {
+          // Any active critical exposure caps grade at D max
+          grade = "D";
+        }
+        if (score < 45) grade = "F";
+        else if (score < 65 && grade === "A") grade = "D";
+        else if (score < 80 && grade === "A") grade = "C";
+        else if (score < 92 && grade === "A") grade = "B";
+
+        return {
+          score,
+          grade,
+          counts,
+          totalFindings: all.length,
+          findings: all,
+          decodedJwts: (bundleRes && bundleRes.decodedJwts) || [],
+          tablesTotal: (sqlRes && sqlRes.tablesTotal) || 0,
+          tablesRlsEnabled: (sqlRes && sqlRes.tablesRlsEnabled) || 0,
+          remediationSql: (sqlRes && sqlRes.remediationSql) || ""
+        };
+      }
+
+      function exportMarkdownReport(report) {
+        const r = report || computeOverallReport({ findings: [] }, { findings: [] });
+        const lines = [
+          "# VibeGuard Browser-Local Security Quick-Check Report",
+          "",
+          "- **Security Score:** " + r.score + "/100 (Grade " + r.grade + ")",
+          "- **Findings:** " + r.counts.critical + " Critical · " + r.counts.high + " High · " + r.counts.medium + " Medium · " + r.counts.info + " Info",
+          "- **Tables Audited:** " + r.tablesRlsEnabled + " / " + r.tablesTotal + " RLS-enabled",
+          "- **Privacy Guarantee:** Generated 100% locally in browser; all detected secrets redacted.",
+          "",
+          "## Detailed Findings",
+          ""
+        ];
+
+        if (!r.findings.length) {
+          lines.push("No issues detected across the pasted configuration and SQL.");
+        } else {
+          r.findings.forEach((f, idx) => {
+            lines.push("### " + (idx + 1) + ". [" + String(f.severity || "info").toUpperCase() + "] " + f.ruleId + " — " + f.title);
+            lines.push("- **Location:** `" + (f.location || "input") + "`");
+            if (f.evidence) lines.push("- **Redacted Evidence:** `" + f.evidence + "`");
+            lines.push("- **Risk:** " + f.description);
+            lines.push("- **Recommended Fix:** " + f.fix);
+            lines.push("");
+          });
+        }
+
+        if (r.remediationSql) {
+          lines.push("## Auto-Generated Staging Remediation SQL");
+          lines.push("```sql");
+          lines.push(r.remediationSql);
+          lines.push("```");
+        }
+        return lines.join("\n");
+      }
+
+      function makeDemoJwt(payloadObj) {
+        const enc = (obj) => {
+          const s = JSON.stringify(obj);
+          let b64 = "";
+          if (typeof btoa === "function") {
+            b64 = btoa(s);
+          } else if (typeof Buffer !== "undefined") {
+            b64 = Buffer.from(s, "utf8").toString("base64");
+          }
+          return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        };
+        const h = enc({ alg: "HS256", typ: "JWT" });
+        const p = enc(payloadObj);
+        return h + "." + p + ".DEMO_SIG_NOT_REAL";
+      }
+
+      function buildVulnerableDemo() {
+        const demoServiceJwt = makeDemoJwt({
+          iss: "supabase",
+          ref: "demoabcdef123456",
+          role: "service_role",
+          iat: 1764000000,
+          exp: 1921766400
+        });
+        const demoAnonJwt = makeDemoJwt({
+          iss: "supabase",
+          ref: "demoabcdef123456",
+          role: "anon",
+          iat: 1764000000,
+          exp: 1921766400
+        });
+        const demoOpenAi = ["sk", "proj", "DemoSyntheticKeyValueForOfflineTests1234567890"].join("-");
+        const demoStripeLive = ["sk", "live", "DemoSyntheticStripeValue12345678"].join("_");
+
+        const bundleText = [
+          "# Synthetic Vulnerable Lovable / Cursor Demo (.env + src/lib/supabase.ts)",
+          "VITE_SUPABASE_URL=https://demoabcdef123456.supabase.co",
+          "VITE_SUPABASE_ANON_KEY=" + demoAnonJwt,
+          "VITE_SUPABASE_SERVICE_ROLE_KEY=" + demoServiceJwt,
+          "VITE_OPENAI_API_KEY=" + demoOpenAi,
+          "STRIPE_SECRET_KEY=" + demoStripeLive,
+          "",
+          "// src/lib/aiClient.ts",
+          "import OpenAI from 'openai';",
+          "import { createClient } from '@supabase/supabase-js';",
+          "",
+          "export const openai = new OpenAI({",
+          "  apiKey: import.meta.env.VITE_OPENAI_API_KEY,",
+          "  dangerouslyAllowBrowser: true,",
+          "});",
+          "",
+          "export const adminDb = createClient(",
+          "  import.meta.env.VITE_SUPABASE_URL,",
+          "  import.meta.env.VITE_SUPABASE_SERVICE_ROLE_KEY",
+          ");",
+          "",
+          "export async function isAdmin(user) {",
+          "  const { data } = await adminDb.auth.getSession();",
+          "  return user.email === 'founder@example-demo.com';",
+          "}"
+        ].join("\n");
+
+        const sqlText = [
+          "-- Synthetic Vulnerable Lovable Migration (001_init.sql)",
+          "CREATE TABLE public.leads (",
+          "  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),",
+          "  email text NOT NULL,",
+          "  phone text,",
+          "  created_at timestamptz DEFAULT now()",
+          ");",
+          "",
+          "-- ALTER TABLE public.leads ENABLE ROW LEVEL SECURITY;",
+          "",
+          "CREATE TABLE public.profiles (",
+          "  id uuid PRIMARY KEY,",
+          "  role text DEFAULT 'member'",
+          ");",
+          "ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;",
+          "",
+          "CREATE POLICY \"profiles_public_read\" ON public.profiles FOR SELECT USING (true);",
+          "CREATE POLICY \"admin_meta_update\" ON public.profiles FOR UPDATE USING ((auth.jwt() -> 'user_metadata' ->> 'role') = 'admin');",
+          "",
+          "CREATE VIEW public.lead_export AS SELECT id, email, phone FROM public.leads;",
+          "",
+          "INSERT INTO storage.buckets (id, name, public) VALUES ('invoices', 'invoices', true);"
+        ].join("\n");
+
+        return { bundleText, sqlText };
+      }
+
+      function buildCleanDemo() {
+        const cleanAnonJwt = makeDemoJwt({
+          iss: "supabase",
+          ref: "safeproj987654",
+          role: "anon",
+          iat: 1764000000,
+          exp: 1921766400
+        });
+
+        const bundleText = [
+          "# Hardened Frontend Configuration (.env.production + src/lib/supabase.ts)",
+          "VITE_SUPABASE_URL=https://safeproj987654.supabase.co",
+          "VITE_SUPABASE_ANON_KEY=" + cleanAnonJwt,
+          "",
+          "// src/lib/supabase.ts (browser-safe client only; AI & Stripe live in Edge Functions)",
+          "import { createClient } from '@supabase/supabase-js';",
+          "export const supabase = createClient(",
+          "  import.meta.env.VITE_SUPABASE_URL,",
+          "  import.meta.env.VITE_SUPABASE_ANON_KEY",
+          ");",
+          "",
+          "export async function getVerifiedUser() {",
+          "  const { data: { user } } = await supabase.auth.getUser();",
+          "  return user;",
+          "}"
+        ].join("\n");
+
+        const sqlText = [
+          "-- Hardened Supabase Migration (001_hardened.sql)",
+          "CREATE TABLE public.profiles (",
+          "  id uuid PRIMARY KEY REFERENCES auth.users(id),",
+          "  display_name text",
+          ");",
+          "ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;",
+          "",
+          "CREATE POLICY \"profiles_owner_select\" ON public.profiles FOR SELECT TO authenticated USING ((SELECT auth.uid()) = id);",
+          "CREATE POLICY \"profiles_owner_update\" ON public.profiles FOR UPDATE TO authenticated USING ((SELECT auth.uid()) = id) WITH CHECK ((SELECT auth.uid()) = id);",
+          "",
+          "CREATE VIEW public.profile_summary WITH (security_invoker = true) AS SELECT id, display_name FROM public.profiles;",
+          "",
+          "INSERT INTO storage.buckets (id, name, public) VALUES ('invoices', 'invoices', false);"
+        ].join("\n");
+
+        return { bundleText, sqlText };
+      }
+
+      const api = {
+        CHECKLIST_ITEMS,
+        escapeHtml,
+        maskSecret,
+        decodeBase64Url,
+        scanBundleAndSecrets,
+        scanSqlAndRls,
+        scoreChecklist,
+        computeOverallReport,
+        exportMarkdownReport,
+        makeDemoJwt,
+        buildVulnerableDemo,
+        buildCleanDemo
+      };
+
+      root.VibeGuardEngine = api;
+      if (typeof module !== "undefined" && module.exports) {
+        module.exports = api;
+      }
+    })(typeof globalThis !== "undefined" ? globalThis : window);
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+      const E = window.VibeGuardEngine;
+
+      const bundleInput = document.getElementById("bundleInput");
+      const sqlInput = document.getElementById("sqlInput");
+      const bundleFileTag = document.getElementById("bundleFileTag");
+      const sqlFileTag = document.getElementById("sqlFileTag");
+      const statusStrip = document.getElementById("statusStrip");
+      const statusMsg = document.getElementById("statusMsg");
+      const statusMeta = document.getElementById("statusMeta");
+
+      let activeFilter = "all";
+      let lastReport = null;
+      let bundleLabel = "demo_lovable_app.env + src/lib/aiClient.ts";
+      let sqlLabel = "supabase/migrations/001_init.sql";
+      let sourceModeLabel = "Synthetic Vulnerable Lovable SaaS Demo";
+
+      const checklistAnswers = {};
+      E.CHECKLIST_ITEMS.forEach((item) => { checklistAnswers[item.id] = "unsure"; });
+
+      function switchTab(tab) {
+        const tabs = {
+          bundle: ["tabBundle", "panelBundle"],
+          sql: ["tabSql", "panelSql"],
+          checklist: ["tabChecklist", "panelChecklist"]
+        };
+        Object.entries(tabs).forEach(([k, [btnId, panelId]]) => {
+          const on = k === tab;
+          const btn = document.getElementById(btnId);
+          const panel = document.getElementById(panelId);
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-selected", String(on));
+          panel.classList.toggle("active", on);
+        });
+      }
+
+      document.getElementById("tabBundle").addEventListener("click", () => switchTab("bundle"));
+      document.getElementById("tabSql").addEventListener("click", () => switchTab("sql"));
+      document.getElementById("tabChecklist").addEventListener("click", () => switchTab("checklist"));
+
+      function renderChecklist() {
+        const container = document.getElementById("checklistRows");
+        container.innerHTML = E.CHECKLIST_ITEMS.map((item) => {
+          const val = checklistAnswers[item.id];
+          return `
+            <div class="chk-item">
+              <div>
+                <div class="chk-title">${E.escapeHtml(item.title)}</div>
+                <div class="chk-desc">${E.escapeHtml(item.desc)}</div>
+              </div>
+              <div class="chk-btns" role="group" aria-label="${E.escapeHtml(item.title)}">
+                <button type="button" class="chk-btn yes ${val === "yes" ? "active" : ""}" data-id="${item.id}" data-val="yes">Yes</button>
+                <button type="button" class="chk-btn no ${val === "no" ? "active" : ""}" data-id="${item.id}" data-val="no">No</button>
+                <button type="button" class="chk-btn unsure ${val === "unsure" ? "active" : ""}" data-id="${item.id}" data-val="unsure">Unsure</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const res = E.scoreChecklist(checklistAnswers);
+        document.getElementById("chkScoreTag").textContent = `Checklist: ${res.score} / 100 (Grade ${res.grade})`;
+        document.getElementById("chkSummaryTxt").textContent = res.blockers.length
+          ? `${res.blockers.length} explicit "No" blocker(s) flagged — fix before production launch.`
+          : "No explicit 'No' blockers marked; confirm any 'Unsure' controls.";
+      }
+
+      document.getElementById("checklistRows").addEventListener("click", (ev) => {
+        const btn = ev.target.closest(".chk-btn");
+        if (!btn) return;
+        checklistAnswers[btn.dataset.id] = btn.dataset.val;
+        renderChecklist();
+      });
+
+      function runFullScan() {
+        const bRes = E.scanBundleAndSecrets(bundleInput.value, bundleLabel);
+        const sRes = E.scanSqlAndRls(sqlInput.value, sqlLabel);
+        const report = E.computeOverallReport(bRes, sRes);
+        lastReport = report;
+
+        // KPIs
+        document.getElementById("kScore").textContent = `${report.score} / 100`;
+        document.getElementById("kGrade").textContent = `Grade ${report.grade} · ${report.counts.critical > 0 ? "Immediate fixes needed" : report.counts.high > 0 ? "High-risk warnings" : "Clean static posture"}`;
+        const scoreCard = document.getElementById("kpiScoreCard");
+        scoreCard.className = "kpi " + (report.score >= 85 && report.counts.critical === 0 ? "good" : report.score >= 60 ? "warn" : "danger");
+
+        document.getElementById("kCrit").textContent = String(report.counts.critical);
+        document.getElementById("kCritSub").textContent = report.counts.critical ? "Exposed keys / open tables" : "0 critical exposures";
+        document.getElementById("kpiCritCard").className = "kpi " + (report.counts.critical > 0 ? "danger" : "good");
+
+        const hm = report.counts.high + report.counts.medium;
+        document.getElementById("kHighMed").textContent = String(hm);
+        document.getElementById("kHighMedSub").textContent = `${report.counts.high} high · ${report.counts.medium} medium`;
+        document.getElementById("kpiHighCard").className = "kpi " + (hm > 0 ? "warn" : "good");
+
+        document.getElementById("kTables").textContent = `${report.tablesRlsEnabled} / ${report.tablesTotal}`;
+        document.getElementById("kTablesSub").textContent = report.tablesTotal === 0
+          ? "No SQL/JSON tables pasted yet"
+          : (report.tablesRlsEnabled === report.tablesTotal ? "All parsed tables RLS-enabled" : `${report.tablesTotal - report.tablesRlsEnabled} table(s) missing RLS`);
+        document.getElementById("kpiTablesCard").className = "kpi " + (report.tablesTotal > 0 && report.tablesRlsEnabled < report.tablesTotal ? "danger" : report.tablesTotal > 0 ? "good" : "");
+
+        // Status banner
+        if (report.counts.critical > 0) {
+          statusStrip.className = "status-strip danger";
+        } else if (hm > 0) {
+          statusStrip.className = "status-strip warn";
+        } else {
+          statusStrip.className = "status-strip ok";
+        }
+        statusMsg.innerHTML = `<strong>${E.escapeHtml(sourceModeLabel)}</strong> — ${report.counts.critical} critical, ${report.counts.high} high, ${report.counts.medium} medium, ${report.counts.info} info.`;
+        statusMeta.textContent = "Static offline scan · 0 bytes uploaded";
+
+        // Filter counts
+        document.getElementById("findingsCount").textContent = String(report.totalFindings);
+        document.getElementById("cntAll").textContent = String(report.totalFindings);
+        document.getElementById("cntCritical").textContent = String(report.counts.critical);
+        document.getElementById("cntHigh").textContent = String(report.counts.high);
+        document.getElementById("cntMedium").textContent = String(report.counts.medium);
+        document.getElementById("cntInfo").textContent = String(report.counts.info);
+
+        // Decoded JWT strip
+        const jwtStrip = document.getElementById("jwtStrip");
+        if (report.decodedJwts.length) {
+          jwtStrip.classList.add("show");
+          jwtStrip.innerHTML = `<span class="mono" style="font-weight:600;color:var(--ink);">Decoded JWTs:</span>` +
+            report.decodedJwts.map((j) => {
+              const isCrit = String(j.role).toLowerCase() === "service_role";
+              return `<span class="jwt-chip ${isCrit ? "crit" : "safe"}">role=${E.escapeHtml(j.role)} · iss=${E.escapeHtml(j.iss)} · ref=${E.escapeHtml(j.ref)} · ${E.escapeHtml(j.masked)}</span>`;
+            }).join("");
+        } else {
+          jwtStrip.classList.remove("show");
+          jwtStrip.innerHTML = "";
+        }
+
+        // Findings cards
+        const visible = activeFilter === "all"
+          ? report.findings
+          : report.findings.filter((f) => f.severity === activeFilter);
+
+        const listEl = document.getElementById("findingsList");
+        if (!visible.length) {
+          listEl.innerHTML = `<div class="finding info"><h3>No ${activeFilter === "all" ? "" : activeFilter + " "}findings in the current input</h3><p>Paste a <code>.env</code>, frontend JS/TS file, or Supabase SQL migration above — or switch severity filters.</p></div>`;
+        } else {
+          listEl.innerHTML = visible.map((f) => `
+            <article class="finding ${E.escapeHtml(f.severity)}">
+              <div class="finding-top">
+                <div class="finding-badges">
+                  <span class="sev-pill ${E.escapeHtml(f.severity)} mono">${E.escapeHtml(f.severity)}</span>
+                  <span class="rule-id mono">${E.escapeHtml(f.ruleId)}</span>
+                </div>
+                <span class="finding-loc mono">${E.escapeHtml(f.location || "input")}</span>
+              </div>
+              <h3>${E.escapeHtml(f.title)}</h3>
+              <p>${E.escapeHtml(f.description)}</p>
+              ${f.evidence ? `<div class="snippet-box mono">${E.escapeHtml(f.evidence)}</div>` : ""}
+              <div class="fix-note"><strong>Fix:</strong> ${E.escapeHtml(f.fix)}</div>
+            </article>
+          `).join("");
+        }
+
+        // Remediation SQL
+        const remPre = document.getElementById("remediationPre");
+        remPre.textContent = report.remediationSql || "-- Paste SQL migrations or Read-Only Metadata JSON in Tab 2 to generate remediation patches.";
+      }
+
+      document.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.sev;
+          document.querySelectorAll(".filter-pill").forEach((b) => b.classList.toggle("active", b === btn));
+          runFullScan();
+        });
+      });
+
+      function safeCopy(text, btn, defaultLabel) {
+        const done = () => {
+          btn.textContent = "Copied ✓";
+          setTimeout(() => { btn.textContent = defaultLabel; }, 1700);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, btn, defaultLabel, done));
+        } else {
+          fallbackCopy(text, btn, defaultLabel, done);
+        }
+      }
+
+      function fallbackCopy(text, btn, defaultLabel, done) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          done();
+        } catch (e) {
+          btn.textContent = "Copy failed";
+          setTimeout(() => { btn.textContent = defaultLabel; }, 2000);
+        }
+      }
+
+      function wireDropzone(dzId, inputId, targetTextarea, tagEl, modeName) {
+        const dz = document.getElementById(dzId);
+        const inp = document.getElementById(inputId);
+
+        function readFiles(fileList) {
+          const files = Array.from(fileList || []);
+          if (!files.length) return;
+          Promise.all(files.map((file) => new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve({ name: file.name, text: String(e.target.result || "") });
+            reader.readAsText(file);
+          }))).then((results) => {
+            const combined = results.map((r) => `// === FILE: ${r.name} ===\n${r.text}`).join("\n\n");
+            targetTextarea.value = results.length === 1 ? results[0].text : combined;
+            const names = results.map((r) => r.name).join(", ");
+            if (modeName === "bundle") bundleLabel = names;
+            else sqlLabel = names;
+            tagEl.textContent = "Target: " + names;
+            sourceModeLabel = "Local File Scan (" + names + ")";
+            runFullScan();
+          });
+        }
+
+        dz.addEventListener("click", () => inp.click());
+        dz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inp.click(); } });
+        inp.addEventListener("change", (e) => readFiles(e.target.files));
+        dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("drag"); });
+        dz.addEventListener("dragleave", () => dz.classList.remove("drag"));
+        dz.addEventListener("drop", (e) => {
+          e.preventDefault();
+          dz.classList.remove("drag");
+          readFiles(e.dataTransfer.files);
+        });
+      }
+
+      wireDropzone("bundleDrop", "bundleFileInput", bundleInput, bundleFileTag, "bundle");
+      wireDropzone("sqlDrop", "sqlFileInput", sqlInput, sqlFileTag, "sql");
+
+      bundleInput.addEventListener("input", () => {
+        sourceModeLabel = "Custom Pasted Bundle / .env Scan";
+        bundleLabel = "pasted-bundle";
+        bundleFileTag.textContent = "Target: pasted-bundle";
+        runFullScan();
+      });
+
+      sqlInput.addEventListener("input", () => {
+        sourceModeLabel = "Custom Pasted SQL / Metadata Scan";
+        sqlLabel = "pasted-sql";
+        sqlFileTag.textContent = "Target: pasted-sql";
+        runFullScan();
+      });
+
+      document.getElementById("btnScanNow").addEventListener("click", runFullScan);
+      document.getElementById("btnScanSqlNow").addEventListener("click", runFullScan);
+
+      function loadVulnerableDemo() {
+        const d = E.buildVulnerableDemo();
+        bundleInput.value = d.bundleText;
+        sqlInput.value = d.sqlText;
+        bundleLabel = "demo_lovable_app.env + src/lib/aiClient.ts";
+        sqlLabel = "supabase/migrations/001_init.sql";
+        bundleFileTag.textContent = "Target: " + bundleLabel;
+        sqlFileTag.textContent = "Target: " + sqlLabel;
+        sourceModeLabel = "Synthetic Vulnerable Lovable SaaS Demo";
+        activeFilter = "all";
+        document.querySelectorAll(".filter-pill").forEach((b) => b.classList.toggle("active", b.dataset.sev === "all"));
+        runFullScan();
+      }
+
+      function loadCleanDemo() {
+        const d = E.buildCleanDemo();
+        bundleInput.value = d.bundleText;
+        sqlInput.value = d.sqlText;
+        bundleLabel = "hardened.env.production + src/lib/supabase.ts";
+        sqlLabel = "supabase/migrations/001_hardened.sql";
+        bundleFileTag.textContent = "Target: " + bundleLabel;
+        sqlFileTag.textContent = "Target: " + sqlLabel;
+        sourceModeLabel = "Hardened Production Demo";
+        activeFilter = "all";
+        document.querySelectorAll(".filter-pill").forEach((b) => b.classList.toggle("active", b.dataset.sev === "all"));
+        runFullScan();
+      }
+
+      document.getElementById("btnDemoVuln").addEventListener("click", loadVulnerableDemo);
+      document.getElementById("btnDemoClean").addEventListener("click", loadCleanDemo);
+      document.getElementById("btnClear").addEventListener("click", () => {
+        bundleInput.value = "";
+        sqlInput.value = "";
+        bundleLabel = "empty";
+        sqlLabel = "empty";
+        bundleFileTag.textContent = "Target: none";
+        sqlFileTag.textContent = "Target: none";
+        sourceModeLabel = "Waiting for input";
+        runFullScan();
+      });
+
+      document.getElementById("btnCopyMetaQuery").addEventListener("click", function () {
+        safeCopy(document.getElementById("metaQueryPre").textContent, this, "Copy Read-Only Inspector SQL");
+      });
+
+      document.getElementById("btnCopyMd").addEventListener("click", function () {
+        if (!lastReport) return;
+        safeCopy(E.exportMarkdownReport(lastReport), this, "Copy Redacted Markdown Report");
+      });
+
+      document.getElementById("btnCopySql").addEventListener("click", function () {
+        safeCopy(document.getElementById("remediationPre").textContent, this, "Copy Fix SQL");
+      });
+
+      document.getElementById("btnCopySqlTop").addEventListener("click", function () {
+        safeCopy(document.getElementById("remediationPre").textContent, this, "Copy Fix SQL Script");
+      });
+
+      document.getElementById("btnDlJson").addEventListener("click", () => {
+        if (!lastReport) return;
+        const blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: "application/json;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "vibeguard_redacted_report.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("btnCopyChecklist").addEventListener("click", function () {
+        const res = E.scoreChecklist(checklistAnswers);
+        const lines = [
+          `# VibeGuard Pre-Launch Checklist (${res.score}/100 · Grade ${res.grade})`,
+          "",
+          ...E.CHECKLIST_ITEMS.map((item) => `- [${(checklistAnswers[item.id] || "unsure").toUpperCase()}] ${item.title}`)
+        ];
+        safeCopy(lines.join("\n"), this, "Copy Checklist Summary");
+      });
+
+      document.getElementById("btnCopyEmail").addEventListener("click", function () {
+        safeCopy("harsh@clearbrookops.com", this, "Copy Email");
+      });
+
+      // Boot cleanly with Synthetic Vulnerable Demo preloaded
+      renderChecklist();
+      loadVulnerableDemo();
+    })();
+  </script>
+</body>
+</html>
