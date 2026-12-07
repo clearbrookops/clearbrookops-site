@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02 UTC",
+  "updatedAt": "2026-12-07 UTC",
   "count": 27,
   "vendors": [
     {
@@ -257,40 +257,46 @@
       "prices": [
         "$0",
         "$5",
+        "$7",
         "$10",
         "$20/mo",
         "$25"
       ],
       "tiers": [
         "Free",
+        "Standard",
+        "Enterprise",
         "Custom"
       ],
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
-      "hasAnnualDiscount": false,
-      "fingerprint": "de3621921419",
-      "status": "LIVE"
+      "hasAnnualDiscount": true,
+      "fingerprint": "6435f2f4e649",
+      "status": "CHANGED"
     },
     {
       "vendor": "Mailchimp",
       "category": "Email & E-Com Marketing",
       "url": "https://mailchimp.com/pricing/marketing/",
       "prices": [
-        "$299"
+        "$0/mo",
+        "$13",
+        "$20",
+        "$299",
+        "$350"
       ],
       "tiers": [
         "Free",
         "Basic",
         "Essentials",
         "Standard",
-        "Growth",
-        "Scale"
+        "Growth"
       ],
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
-      "fingerprint": "56d44d1a37b9",
-      "status": "LIVE"
+      "fingerprint": "b92ad75c8504",
+      "status": "CHANGED"
     },
     {
       "vendor": "Omnisend",
@@ -432,8 +438,8 @@
       "prices": [
         "$0",
         "$5",
+        "$10",
         "$20",
-        "$25",
         "$80"
       ],
       "tiers": [
@@ -442,8 +448,8 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
-      "fingerprint": "3d0ed045062c",
-      "status": "LIVE"
+      "fingerprint": "50d71b1554e5",
+      "status": "CHANGED"
     },
     {
       "vendor": "Basecamp",
@@ -516,11 +522,11 @@
       "url": "https://www.framer.com/pricing",
       "prices": [
         "$0",
+        "$6",
         "$10",
         "$20",
         "$30",
-        "$40",
-        "$50"
+        "$40"
       ],
       "tiers": [
         "Free",
@@ -532,8 +538,8 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
-      "fingerprint": "7ceb70e44a8c",
-      "status": "LIVE"
+      "fingerprint": "7463ef92a086",
+      "status": "CHANGED"
     },
     {
       "vendor": "Webflow",
