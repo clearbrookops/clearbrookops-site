@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07 UTC",
+  "updatedAt": "2026-12-14 UTC",
   "count": 27,
   "vendors": [
     {
@@ -117,10 +117,10 @@
       "prices": [
         "$0",
         "$5",
+        "$8",
         "$20",
-        "$50",
-        "$300",
-        "$1,000"
+        "$40",
+        "$300"
       ],
       "tiers": [
         "Free",
@@ -131,8 +131,8 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
-      "fingerprint": "23f34941066e",
-      "status": "LIVE"
+      "fingerprint": "eacc91a7caba",
+      "status": "CHANGED"
     },
     {
       "vendor": "Render",
@@ -257,10 +257,10 @@
       "prices": [
         "$0",
         "$5",
-        "$7",
         "$10",
         "$20/mo",
-        "$25"
+        "$25",
+        "$40"
       ],
       "tiers": [
         "Free",
@@ -271,7 +271,7 @@
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
-      "fingerprint": "6435f2f4e649",
+      "fingerprint": "9ef0ed6d3f25",
       "status": "CHANGED"
     },
     {
@@ -296,7 +296,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
       "fingerprint": "b92ad75c8504",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Omnisend",
@@ -372,21 +372,21 @@
       "category": "Monitoring & Observability",
       "url": "https://sentry.io/pricing/",
       "prices": [
-        "$0",
-        "$26/mo",
-        "$80/mo"
+        "$0.00",
+        "$5",
+        "$29/mo",
+        "$89/mo"
       ],
       "tiers": [
         "Team",
         "Business",
-        "Enterprise",
-        "Custom"
+        "Enterprise"
       ],
       "hasFreeTier": true,
       "hasEnterpriseTier": true,
-      "hasAnnualDiscount": true,
-      "fingerprint": "116a99246914",
-      "status": "LIVE"
+      "hasAnnualDiscount": false,
+      "fingerprint": "09f9bb5b94ff",
+      "status": "CHANGED"
     },
     {
       "vendor": "Linear",
@@ -449,7 +449,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": false,
       "fingerprint": "50d71b1554e5",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Basecamp",
@@ -539,7 +539,7 @@
       "hasEnterpriseTier": true,
       "hasAnnualDiscount": true,
       "fingerprint": "7463ef92a086",
-      "status": "CHANGED"
+      "status": "LIVE"
     },
     {
       "vendor": "Webflow",
